@@ -140,7 +140,7 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                 src={sfLogo}
                 alt="SportFusion"
                 style={{
-                  height: 64,
+                  height: 75,
                   width: "auto",
                   objectFit: "contain",
                   filter: "drop-shadow(0 0 8px rgba(124,252,137,0.25))",
