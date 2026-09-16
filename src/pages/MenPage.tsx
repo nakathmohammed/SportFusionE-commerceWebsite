@@ -12,36 +12,129 @@ interface Props {
   onAddToCart: (product: Product, size: string) => void;
 }
 
-const CATEGORY_TABS = ["All Products", "Shoes", "Apparel", "Accessories"] as const;
-const SPORTS = ["All", "Running", "Basketball", "Golf", "Tennis", "Baseball"] as const;
-const BRANDS = ["Nike", "Adidas", "Puma", "Under Armour", "Reebok"] as const;
+const CATEGORY_OPTIONS = ["All", "Shoes", "Apparel", "Accessories"] as const;
+const SPORT_OPTIONS = ["All Sports", "Running", "Basketball", "Golf", "Tennis", "Baseball"] as const;
+const BRAND_OPTIONS = ["All Brands", "Nike", "Adidas", "Puma", "Under Armour", "Reebok", "New Balance"] as const;
 
 const SORT_OPTIONS = [
   { value: "bestselling", label: "Best Selling" },
   { value: "newest", label: "Newest" },
-  { value: "priceasc", label: "Price: Low to High" },
-  { value: "pricedesc", label: "Price: High to Low" },
+  { value: "priceasc", label: "Price: Low → High" },
+  { value: "pricedesc", label: "Price: High → Low" },
   { value: "rating", label: "Top Rated" },
 ];
 
-const brandColors: Record<string, string> = {
-  Nike: "#FF6B35",
-  Adidas: "#ffffff",
-  Puma: "#E31837",
-  "Under Armour": "#1976D2",
-  Reebok: "#CC0000",
+// Category tab labels that map to category filter
+const TAB_CATEGORY_MAP: Record<string, string> = {
+  "All Products": "All",
+  Shoes: "Shoes",
+  "Apparel / Clothing": "Apparel",
+  Accessories: "Accessories",
 };
+const TABS = Object.keys(TAB_CATEGORY_MAP);
 
 const allMen = products.filter((p) => p.gender === "men");
 
+/* ─── small helpers ─────────────────────────────────────────────────── */
+const RadioDot = ({ active }: { active: boolean }) => (
+  <span
+    style={{
+      width: 16,
+      height: 16,
+      borderRadius: "50%",
+      border: active ? "2px solid #35943D" : "2px solid rgba(255,255,255,0.22)",
+      background: "transparent",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      flexShrink: 0,
+      transition: "border-color 0.15s",
+    }}
+  >
+    {active && (
+      <span
+        style={{
+          width: 7,
+          height: 7,
+          borderRadius: "50%",
+          background: "#35943D",
+        }}
+      />
+    )}
+  </span>
+);
+
+const Checkbox = ({ checked, color = "#35943D" }: { checked: boolean; color?: string }) => (
+  <span
+    style={{
+      width: 16,
+      height: 16,
+      borderRadius: 3,
+      border: checked ? `2px solid ${color}` : "2px solid rgba(255,255,255,0.22)",
+      background: checked ? `${color}22` : "transparent",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      flexShrink: 0,
+      transition: "all 0.15s",
+    }}
+  >
+    {checked && (
+      <svg width="9" height="7" viewBox="0 0 9 7" fill="none">
+        <path d="M1 3.5L3.5 6L8 1" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    )}
+  </span>
+);
+
+const SectionHeading = ({ children }: { children: string }) => (
+  <p
+    style={{
+      fontFamily: "'Kantumruy Pro', sans-serif",
+      fontSize: "0.68rem",
+      color: "rgba(255,255,255,0.35)",
+      letterSpacing: "0.2em",
+      textTransform: "uppercase",
+      marginBottom: 10,
+      marginTop: 0,
+    }}
+  >
+    {children}
+  </p>
+);
+
+const brandAccent: Record<string, string> = {
+  Nike: "#FF6B35",
+  Adidas: "#aaaaaa",
+  Puma: "#E31837",
+  "Under Armour": "#1976D2",
+  Reebok: "#CC0000",
+  "New Balance": "#E3000B",
+};
+
 export default function MenPage({ navigate, onProductClick, onAddToCart }: Props) {
-  const [activeTab, setActiveTab] = useState<string>("All Products");
-  const [activeSport, setActiveSport] = useState<string>("All");
-  // multi-select brand set — empty means "all brands"
+  // top tab (synced with category)
+  const [activeTab, setActiveTab] = useState("All Products");
+  // sidebar category — kept in sync with tab
+  const [category, setCategory] = useState("All");
+  const [sport, setSport] = useState("All Sports");
   const [selectedBrands, setSelectedBrands] = useState<Set<string>>(new Set());
-  const [sortBy, setSortBy] = useState("bestselling");
   const [priceMax, setPriceMax] = useState(300);
   const [saleOnly, setSaleOnly] = useState(false);
+  const [sortBy, setSortBy] = useState("bestselling");
+
+  /* ── sync tab → sidebar category ── */
+  const handleTabClick = (tab: string) => {
+    setActiveTab(tab);
+    setCategory(TAB_CATEGORY_MAP[tab]);
+  };
+
+  /* ── sync sidebar category → tab ── */
+  const handleSidebarCategory = (cat: string) => {
+    setCategory(cat);
+    const matchingTab = TABS.find((t) => TAB_CATEGORY_MAP[t] === cat) ?? "All Products";
+    setActiveTab(matchingTab);
+  };
 
   const toggleBrand = (brand: string) => {
     setSelectedBrands((prev) => {
@@ -52,67 +145,57 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
     });
   };
 
-  const filtered = useMemo(() => {
-    let list = allMen.filter((p) => {
-      if (activeTab !== "All Products" && p.category !== activeTab) return false;
-      if (activeSport !== "All" && p.sport !== activeSport) return false;
-      if (selectedBrands.size > 0 && !selectedBrands.has(p.brand)) return false;
-      if (p.price > priceMax) return false;
-      if (saleOnly && !p.isSale) return false;
-      return true;
-    });
-
-    list = [...list].sort((a, b) => {
-      if (sortBy === "priceasc") return a.price - b.price;
-      if (sortBy === "pricedesc") return b.price - a.price;
-      if (sortBy === "rating") return b.rating - a.rating;
-      if (sortBy === "newest") return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
-      return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-    });
-
-    return list;
-  }, [activeTab, activeSport, selectedBrands, sortBy, priceMax, saleOnly]);
-
-  const saleItems = allMen.filter((p) => p.isSale);
-  const hasFilter = selectedBrands.size > 0 || activeSport !== "All" || activeTab !== "All Products" || saleOnly;
-
   const clearAll = () => {
     setActiveTab("All Products");
-    setActiveSport("All");
+    setCategory("All");
+    setSport("All Sports");
     setSelectedBrands(new Set());
     setPriceMax(300);
     setSaleOnly(false);
     setSortBy("bestselling");
   };
 
+  const filtered = useMemo(() => {
+    let list = allMen.filter((p) => {
+      if (category !== "All" && p.category !== category) return false;
+      if (sport !== "All Sports" && p.sport !== sport) return false;
+      if (selectedBrands.size > 0 && !selectedBrands.has(p.brand)) return false;
+      if (p.price > priceMax) return false;
+      if (saleOnly && !p.isSale) return false;
+      return true;
+    });
+
+    return [...list].sort((a, b) => {
+      if (sortBy === "priceasc") return a.price - b.price;
+      if (sortBy === "pricedesc") return b.price - a.price;
+      if (sortBy === "rating") return b.rating - a.rating;
+      if (sortBy === "newest") return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
+      return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+    });
+  }, [category, sport, selectedBrands, priceMax, saleOnly, sortBy]);
+
+  const hasFilter =
+    category !== "All" || sport !== "All Sports" || selectedBrands.size > 0 || saleOnly || priceMax < 300;
+
+  const saleItems = allMen.filter((p) => p.isSale);
+
   return (
     <div className="animate-page-in" style={{ background: "#000" }}>
-      {/* Hero Banner — full bleed, image carries its own text */}
+      {/* ── Hero ── */}
       <div style={{ position: "relative", height: "clamp(340px, 52vw, 620px)", overflow: "hidden" }}>
         <img
           src={mensBanner}
           alt="Men's — Gear Up. Play Strong."
           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center center" }}
         />
-        {/* subtle vignette only — don't cover the image's own text */}
         <div
           style={{
             position: "absolute",
             inset: 0,
-            background: "linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%)",
+            background: "linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.55) 100%)",
           }}
         />
-        {/* CTA buttons at bottom-left */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: 40,
-            left: 60,
-            display: "flex",
-            gap: 12,
-            flexWrap: "wrap",
-          }}
-        >
+        <div style={{ position: "absolute", bottom: 40, left: 60, display: "flex", gap: 12, flexWrap: "wrap" }}>
           <button
             onClick={() => navigate("listing", { gender: "men" })}
             style={{
@@ -169,19 +252,25 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
         </div>
       </div>
 
-      {/* Category tabs + sort */}
-      <div style={{ padding: "0 24px", borderBottom: "1px solid rgba(255,255,255,0.07)", background: "#080808" }}>
+      {/* ── Horizontal category tabs + sort ── */}
+      <div
+        style={{
+          padding: "0 24px",
+          borderBottom: "1px solid rgba(255,255,255,0.07)",
+          background: "#080808",
+        }}
+      >
         <div style={{ maxWidth: 1400, margin: "0 auto", display: "flex", alignItems: "stretch" }}>
-          {CATEGORY_TABS.map((tab) => (
+          {TABS.map((tab) => (
             <button
               key={tab}
-              onClick={() => setActiveTab(tab)}
+              onClick={() => handleTabClick(tab)}
               style={{
-                padding: "16px 24px",
+                padding: "16px 22px",
                 fontFamily: "'Kantumruy Pro', sans-serif",
                 fontWeight: activeTab === tab ? 600 : 400,
                 fontSize: "0.85rem",
-                color: activeTab === tab ? "#7CFC89" : "rgba(255,255,255,0.55)",
+                color: activeTab === tab ? "#7CFC89" : "rgba(255,255,255,0.5)",
                 background: "none",
                 border: "none",
                 borderBottom: activeTab === tab ? "2px solid #35943D" : "2px solid transparent",
@@ -194,15 +283,6 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
             </button>
           ))}
           <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10 }}>
-            <label style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer" }}>
-              <input
-                type="checkbox"
-                checked={saleOnly}
-                onChange={(e) => setSaleOnly(e.target.checked)}
-                style={{ accentColor: "#E31837" }}
-              />
-              <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.78rem", color: "#E31837" }}>Sale Only</span>
-            </label>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
@@ -228,214 +308,394 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
         </div>
       </div>
 
-      {/* Sport chips */}
-      <div style={{ padding: "12px 24px", borderBottom: "1px solid rgba(255,255,255,0.04)", background: "#050505" }}>
-        <div style={{ maxWidth: 1400, margin: "0 auto", display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-          <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.68rem", color: "rgba(255,255,255,0.3)", letterSpacing: "0.15em", flexShrink: 0 }}>
-            SPORT:
-          </span>
-          {SPORTS.map((sport) => (
-            <button
-              key={sport}
-              onClick={() => setActiveSport(sport)}
-              style={{
-                padding: "5px 14px",
-                borderRadius: 20,
-                border: activeSport === sport ? "1px solid #35943D" : "1px solid rgba(255,255,255,0.1)",
-                background: activeSport === sport ? "rgba(53,148,61,0.18)" : "transparent",
-                color: activeSport === sport ? "#7CFC89" : "rgba(255,255,255,0.5)",
-                fontFamily: "'Kantumruy Pro', sans-serif",
-                fontSize: "0.78rem",
-                cursor: "pointer",
-                transition: "all 0.15s",
-              }}
-            >
-              {sport}
-            </button>
-          ))}
-        </div>
-      </div>
+      {/* ── Main content: sidebar + grid ── */}
+      <section style={{ padding: "32px 24px 80px" }}>
+        <div style={{ maxWidth: 1400, margin: "0 auto", display: "flex", gap: 24, alignItems: "flex-start" }}>
 
-      {/* Main: sidebar + grid */}
-      <section style={{ padding: "36px 24px 80px" }}>
-        <div style={{ maxWidth: 1400, margin: "0 auto", display: "flex", gap: 28 }}>
-          {/* Sidebar */}
-          <aside style={{ width: 210, flexShrink: 0 }} className="hidden lg:block">
+          {/* ════ LEFT FILTER SIDEBAR ════ */}
+          <aside
+            style={{
+              width: 230,
+              flexShrink: 0,
+              background: "rgba(255,255,255,0.025)",
+              border: "1px solid rgba(53,148,61,0.18)",
+              borderRadius: 12,
+              overflow: "hidden",
+              position: "sticky",
+              top: 80,
+              alignSelf: "flex-start",
+            }}
+          >
+            {/* Sidebar header */}
             <div
               style={{
-                background: "rgba(255,255,255,0.02)",
-                border: "1px solid rgba(53,148,61,0.15)",
-                borderRadius: 10,
-                padding: "22px",
-                position: "sticky",
-                top: 80,
+                padding: "16px 20px",
+                borderBottom: "1px solid rgba(53,148,61,0.15)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                background: "rgba(53,148,61,0.06)",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 18 }}>
-                <h3 style={{ fontFamily: "'Anton', sans-serif", fontSize: "0.95rem", color: "#7CFC89", letterSpacing: "0.1em" }}>
-                  FILTER BY
-                </h3>
-                {hasFilter && (
+              <span
+                style={{
+                  fontFamily: "'Anton', sans-serif",
+                  fontSize: "0.95rem",
+                  color: "#7CFC89",
+                  letterSpacing: "0.12em",
+                }}
+              >
+                FILTER BY
+              </span>
+              {hasFilter && (
+                <button
+                  onClick={clearAll}
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.72rem",
+                    color: "#E31837",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    padding: 0,
+                    letterSpacing: "0.04em",
+                  }}
+                >
+                  Clear all
+                </button>
+              )}
+            </div>
+
+            {/* ── 1. CATEGORY ── */}
+            <div
+              style={{
+                padding: "18px 20px",
+                borderBottom: "1px solid rgba(255,255,255,0.06)",
+              }}
+            >
+              <SectionHeading>Category</SectionHeading>
+              {CATEGORY_OPTIONS.map((cat) => {
+                const active = category === cat;
+                return (
                   <button
-                    onClick={clearAll}
-                    style={{
-                      fontFamily: "'Kantumruy Pro', sans-serif",
-                      fontSize: "0.72rem",
-                      color: "#E31837",
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      padding: 0,
-                    }}
-                  >
-                    Clear all
-                  </button>
-                )}
-              </div>
-
-              {/* Brand checkboxes */}
-              <div style={{ marginBottom: 22 }}>
-                <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.68rem", color: "rgba(255,255,255,0.35)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 12 }}>
-                  Brand
-                </p>
-                {BRANDS.map((brand) => {
-                  const checked = selectedBrands.has(brand);
-                  return (
-                    <label
-                      key={brand}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 10,
-                        padding: "8px 0",
-                        borderBottom: "1px solid rgba(255,255,255,0.04)",
-                        cursor: "pointer",
-                      }}
-                    >
-                      {/* Custom checkbox */}
-                      <span
-                        onClick={() => toggleBrand(brand)}
-                        style={{
-                          width: 16,
-                          height: 16,
-                          borderRadius: 3,
-                          border: checked ? `2px solid ${brandColors[brand] || "#35943D"}` : "2px solid rgba(255,255,255,0.25)",
-                          background: checked ? `${brandColors[brand] || "#35943D"}22` : "transparent",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          flexShrink: 0,
-                          transition: "all 0.15s",
-                        }}
-                      >
-                        {checked && (
-                          <svg width="9" height="7" viewBox="0 0 9 7" fill="none">
-                            <path d="M1 3.5L3.5 6L8 1" stroke={brandColors[brand] || "#35943D"} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        )}
-                      </span>
-                      <span
-                        onClick={() => toggleBrand(brand)}
-                        style={{
-                          fontFamily: "'Kantumruy Pro', sans-serif",
-                          fontSize: "0.83rem",
-                          color: checked ? "#fff" : "rgba(255,255,255,0.6)",
-                          transition: "color 0.15s",
-                          userSelect: "none",
-                        }}
-                      >
-                        {brand}
-                      </span>
-                      {/* Product count badge */}
-                      <span
-                        style={{
-                          marginLeft: "auto",
-                          fontFamily: "'Kantumruy Pro', sans-serif",
-                          fontSize: "0.68rem",
-                          color: "rgba(255,255,255,0.25)",
-                        }}
-                      >
-                        {allMen.filter((p) => p.brand === brand).length}
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-
-              {/* Price range */}
-              <div style={{ marginBottom: 22 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
-                  <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.68rem", color: "rgba(255,255,255,0.35)", letterSpacing: "0.18em", textTransform: "uppercase" }}>
-                    Max Price
-                  </p>
-                  <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.78rem", color: "#7CFC89" }}>
-                    £{priceMax}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={20}
-                  max={300}
-                  value={priceMax}
-                  onChange={(e) => setPriceMax(Number(e.target.value))}
-                  style={{ width: "100%", accentColor: "#35943D" }}
-                />
-                <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4 }}>
-                  <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.65rem", color: "rgba(255,255,255,0.25)" }}>£20</span>
-                  <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.65rem", color: "rgba(255,255,255,0.25)" }}>£300</span>
-                </div>
-              </div>
-
-              {/* Sport (sidebar repeat for desktop convenience) */}
-              <div>
-                <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.68rem", color: "rgba(255,255,255,0.35)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 10 }}>
-                  Sport
-                </p>
-                {SPORTS.map((sport) => (
-                  <button
-                    key={sport}
-                    onClick={() => setActiveSport(sport)}
+                    key={cat}
+                    onClick={() => handleSidebarCategory(cat)}
                     style={{
                       display: "flex",
                       alignItems: "center",
-                      justifyContent: "space-between",
+                      gap: 10,
                       width: "100%",
-                      padding: "7px 0",
+                      padding: "8px 0",
                       background: "none",
                       border: "none",
-                      borderBottom: "1px solid rgba(255,255,255,0.04)",
-                      color: activeSport === sport ? "#7CFC89" : "rgba(255,255,255,0.6)",
-                      fontFamily: "'Kantumruy Pro', sans-serif",
-                      fontSize: "0.82rem",
                       cursor: "pointer",
+                      borderBottom: "1px solid rgba(255,255,255,0.04)",
                       textAlign: "left",
-                      transition: "color 0.15s",
                     }}
                   >
-                    <span>{sport === "All" ? "All Sports" : sport}</span>
-                    {activeSport === sport && (
-                      <span style={{ color: "#7CFC89", fontSize: "0.7rem" }}>●</span>
-                    )}
+                    <RadioDot active={active} />
+                    <span
+                      style={{
+                        fontFamily: "'Kantumruy Pro', sans-serif",
+                        fontSize: "0.83rem",
+                        color: active ? "#fff" : "rgba(255,255,255,0.58)",
+                        flex: 1,
+                        transition: "color 0.15s",
+                      }}
+                    >
+                      {cat === "All" ? "All Categories" : cat}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "'Kantumruy Pro', sans-serif",
+                        fontSize: "0.68rem",
+                        color: "rgba(255,255,255,0.22)",
+                      }}
+                    >
+                      {cat === "All"
+                        ? allMen.length
+                        : allMen.filter((p) => p.category === cat).length}
+                    </span>
                   </button>
-                ))}
+                );
+              })}
+            </div>
+
+            {/* ── 2. SPORT ── */}
+            <div
+              style={{
+                padding: "18px 20px",
+                borderBottom: "1px solid rgba(255,255,255,0.06)",
+              }}
+            >
+              <SectionHeading>Sport</SectionHeading>
+              {SPORT_OPTIONS.map((s) => {
+                const active = sport === s;
+                const sportName = s === "All Sports" ? null : s;
+                const count = sportName
+                  ? allMen.filter((p) => p.sport === sportName).length
+                  : allMen.length;
+                return (
+                  <button
+                    key={s}
+                    onClick={() => setSport(s)}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 10,
+                      width: "100%",
+                      padding: "8px 0",
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      borderBottom: "1px solid rgba(255,255,255,0.04)",
+                      textAlign: "left",
+                    }}
+                  >
+                    <RadioDot active={active} />
+                    <span
+                      style={{
+                        fontFamily: "'Kantumruy Pro', sans-serif",
+                        fontSize: "0.83rem",
+                        color: active ? "#fff" : "rgba(255,255,255,0.58)",
+                        flex: 1,
+                        transition: "color 0.15s",
+                      }}
+                    >
+                      {s}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "'Kantumruy Pro', sans-serif",
+                        fontSize: "0.68rem",
+                        color: "rgba(255,255,255,0.22)",
+                      }}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* ── 3. BRAND ── */}
+            <div
+              style={{
+                padding: "18px 20px",
+                borderBottom: "1px solid rgba(255,255,255,0.06)",
+              }}
+            >
+              <SectionHeading>Brand</SectionHeading>
+              {/* All Brands clears multi-select */}
+              <button
+                onClick={() => setSelectedBrands(new Set())}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  width: "100%",
+                  padding: "8px 0",
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  borderBottom: "1px solid rgba(255,255,255,0.04)",
+                  textAlign: "left",
+                }}
+              >
+                <RadioDot active={selectedBrands.size === 0} />
+                <span
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.83rem",
+                    color: selectedBrands.size === 0 ? "#fff" : "rgba(255,255,255,0.58)",
+                    flex: 1,
+                    transition: "color 0.15s",
+                  }}
+                >
+                  All Brands
+                </span>
+                <span
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.68rem",
+                    color: "rgba(255,255,255,0.22)",
+                  }}
+                >
+                  {allMen.length}
+                </span>
+              </button>
+              {BRAND_OPTIONS.filter((b) => b !== "All Brands").map((brand) => {
+                const checked = selectedBrands.has(brand);
+                const accent = brandAccent[brand] ?? "#35943D";
+                const count = allMen.filter((p) => p.brand === brand).length;
+                if (count === 0) return null;
+                return (
+                  <button
+                    key={brand}
+                    onClick={() => toggleBrand(brand)}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 10,
+                      width: "100%",
+                      padding: "8px 0",
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      borderBottom: "1px solid rgba(255,255,255,0.04)",
+                      textAlign: "left",
+                    }}
+                  >
+                    <Checkbox checked={checked} color={accent} />
+                    <span
+                      style={{
+                        fontFamily: "'Kantumruy Pro', sans-serif",
+                        fontSize: "0.83rem",
+                        color: checked ? "#fff" : "rgba(255,255,255,0.58)",
+                        flex: 1,
+                        transition: "color 0.15s",
+                      }}
+                    >
+                      {brand}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "'Kantumruy Pro', sans-serif",
+                        fontSize: "0.68rem",
+                        color: "rgba(255,255,255,0.22)",
+                      }}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* ── 4. MAX PRICE ── */}
+            <div
+              style={{
+                padding: "18px 20px",
+                borderBottom: "1px solid rgba(255,255,255,0.06)",
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12 }}>
+                <SectionHeading>Max Price</SectionHeading>
+                <span
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.85rem",
+                    color: "#7CFC89",
+                    fontWeight: 600,
+                    marginTop: -10,
+                  }}
+                >
+                  £{priceMax}
+                </span>
               </div>
+              <input
+                type="range"
+                min={20}
+                max={300}
+                step={5}
+                value={priceMax}
+                onChange={(e) => setPriceMax(Number(e.target.value))}
+                style={{ width: "100%", accentColor: "#35943D", cursor: "pointer" }}
+              />
+              <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6 }}>
+                <span
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.65rem",
+                    color: "rgba(255,255,255,0.25)",
+                  }}
+                >
+                  £20
+                </span>
+                <span
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.65rem",
+                    color: "rgba(255,255,255,0.25)",
+                  }}
+                >
+                  £300
+                </span>
+              </div>
+            </div>
+
+            {/* ── 5. SALE ONLY ── */}
+            <div style={{ padding: "16px 20px" }}>
+              <button
+                onClick={() => setSaleOnly((v) => !v)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  width: "100%",
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  padding: 0,
+                  textAlign: "left",
+                }}
+              >
+                <Checkbox checked={saleOnly} color="#E31837" />
+                <span
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.83rem",
+                    color: saleOnly ? "#E31837" : "rgba(255,255,255,0.58)",
+                    flex: 1,
+                    transition: "color 0.15s",
+                  }}
+                >
+                  Sale Items Only
+                </span>
+                <span
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.68rem",
+                    color: "#E31837",
+                    opacity: 0.6,
+                  }}
+                >
+                  {allMen.filter((p) => p.isSale).length}
+                </span>
+              </button>
             </div>
           </aside>
 
-          {/* Grid */}
+          {/* ════ PRODUCT GRID ════ */}
           <main style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ marginBottom: 16, display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-              <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.82rem", color: "rgba(255,255,255,0.4)" }}>
+            {/* Active filter pills + count */}
+            <div
+              style={{
+                marginBottom: 16,
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                flexWrap: "wrap",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.82rem",
+                  color: "rgba(255,255,255,0.4)",
+                }}
+              >
                 {filtered.length} {filtered.length === 1 ? "product" : "products"}
               </span>
-              {/* Active filter pills */}
-              {selectedBrands.size > 0 && Array.from(selectedBrands).map((b) => (
+
+              {/* Brand pills */}
+              {Array.from(selectedBrands).map((b) => (
                 <span
                   key={b}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
-                    gap: 6,
+                    gap: 5,
                     padding: "3px 10px",
                     background: "rgba(53,148,61,0.12)",
                     border: "1px solid rgba(53,148,61,0.3)",
@@ -448,18 +708,27 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
                   {b}
                   <button
                     onClick={() => toggleBrand(b)}
-                    style={{ background: "none", border: "none", cursor: "pointer", color: "#7CFC89", padding: 0, lineHeight: 1 }}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      color: "#7CFC89",
+                      padding: 0,
+                      lineHeight: 1,
+                      fontSize: "0.85rem",
+                    }}
                   >
                     ×
                   </button>
                 </span>
               ))}
-              {activeSport !== "All" && (
+
+              {sport !== "All Sports" && (
                 <span
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
-                    gap: 6,
+                    gap: 5,
                     padding: "3px 10px",
                     background: "rgba(53,148,61,0.12)",
                     border: "1px solid rgba(53,148,61,0.3)",
@@ -469,42 +738,108 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
                     color: "#7CFC89",
                   }}
                 >
-                  {activeSport}
+                  {sport}
                   <button
-                    onClick={() => setActiveSport("All")}
-                    style={{ background: "none", border: "none", cursor: "pointer", color: "#7CFC89", padding: 0, lineHeight: 1 }}
+                    onClick={() => setSport("All Sports")}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      color: "#7CFC89",
+                      padding: 0,
+                      lineHeight: 1,
+                      fontSize: "0.85rem",
+                    }}
                   >
                     ×
                   </button>
                 </span>
               )}
+
+              {saleOnly && (
+                <span
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 5,
+                    padding: "3px 10px",
+                    background: "rgba(227,24,55,0.12)",
+                    border: "1px solid rgba(227,24,55,0.3)",
+                    borderRadius: 12,
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.72rem",
+                    color: "#E31837",
+                  }}
+                >
+                  Sale Only
+                  <button
+                    onClick={() => setSaleOnly(false)}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      cursor: "pointer",
+                      color: "#E31837",
+                      padding: 0,
+                      lineHeight: 1,
+                      fontSize: "0.85rem",
+                    }}
+                  >
+                    ×
+                  </button>
+                </span>
+              )}
+
               {hasFilter && (
                 <button
                   onClick={clearAll}
                   style={{
                     fontFamily: "'Kantumruy Pro', sans-serif",
-                    fontSize: "0.75rem",
-                    color: "#E31837",
+                    fontSize: "0.74rem",
+                    color: "rgba(255,255,255,0.35)",
                     background: "none",
                     border: "none",
                     cursor: "pointer",
                     padding: 0,
-                    marginLeft: 4,
+                    marginLeft: 2,
+                    textDecoration: "underline",
                   }}
                 >
-                  × Clear all
+                  Clear all filters
                 </button>
               )}
             </div>
 
+            {/* Grid or empty state */}
             {filtered.length === 0 ? (
-              <div style={{ textAlign: "center", padding: "60px 20px" }}>
-                <div style={{ fontSize: "2.5rem", marginBottom: 12 }}>🔍</div>
-                <p style={{ fontFamily: "'Anton', sans-serif", fontSize: "1.4rem", color: "#fff", marginBottom: 8 }}>
+              <div
+                style={{
+                  textAlign: "center",
+                  padding: "80px 24px",
+                  border: "1px dashed rgba(53,148,61,0.2)",
+                  borderRadius: 12,
+                }}
+              >
+                <div style={{ fontSize: "2.8rem", marginBottom: 16 }}>🔍</div>
+                <h3
+                  style={{
+                    fontFamily: "'Anton', sans-serif",
+                    fontSize: "1.5rem",
+                    color: "#fff",
+                    letterSpacing: "0.04em",
+                    marginBottom: 10,
+                  }}
+                >
                   NO PRODUCTS FOUND
-                </p>
-                <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.85rem", color: "rgba(255,255,255,0.4)", marginBottom: 20 }}>
-                  Try a different filter combination.
+                </h3>
+                <p
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.85rem",
+                    color: "rgba(255,255,255,0.4)",
+                    marginBottom: 24,
+                  }}
+                >
+                  Try adjusting your filters — no men's products match the current selection.
                 </p>
                 <button
                   onClick={clearAll}
@@ -512,21 +847,35 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
                     background: "#35943D",
                     border: "none",
                     borderRadius: 6,
-                    padding: "10px 24px",
+                    padding: "11px 28px",
                     color: "#fff",
                     fontFamily: "'Kantumruy Pro', sans-serif",
                     fontWeight: 600,
-                    cursor: "pointer",
                     fontSize: "0.85rem",
+                    cursor: "pointer",
+                    transition: "background 0.2s",
                   }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#3FAD47"; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "#35943D"; }}
                 >
-                  Clear Filters
+                  Clear All Filters
                 </button>
               </div>
             ) : (
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 20 }}>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+                  gap: 20,
+                }}
+              >
                 {filtered.map((product) => (
-                  <ProductCard key={product.id} product={product} onClick={onProductClick} onAddToCart={onAddToCart} />
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onClick={onProductClick}
+                    onAddToCart={onAddToCart}
+                  />
                 ))}
               </div>
             )}
@@ -534,7 +883,7 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
         </div>
       </section>
 
-      {/* Hot Deals */}
+      {/* ── Hot Deals ── */}
       {saleItems.length > 0 && (
         <section
           style={{
@@ -544,12 +893,35 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
           }}
         >
           <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-            <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 24 }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "flex-end",
+                justifyContent: "space-between",
+                marginBottom: 24,
+              }}
+            >
               <div>
-                <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", letterSpacing: "0.2em", color: "#E31837", textTransform: "uppercase", marginBottom: 6 }}>
+                <p
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.72rem",
+                    letterSpacing: "0.2em",
+                    color: "#E31837",
+                    textTransform: "uppercase",
+                    marginBottom: 6,
+                  }}
+                >
                   🔥 Hot Deals For Men
                 </p>
-                <h2 style={{ fontFamily: "'Anton', sans-serif", fontSize: "1.8rem", color: "#fff", letterSpacing: "0.02em" }}>
+                <h2
+                  style={{
+                    fontFamily: "'Anton', sans-serif",
+                    fontSize: "1.8rem",
+                    color: "#fff",
+                    letterSpacing: "0.02em",
+                  }}
+                >
                   SALE — UP TO 50% OFF
                 </h2>
               </div>
@@ -570,9 +942,20 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
                 SHOP SALE
               </button>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 16 }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+                gap: 16,
+              }}
+            >
               {saleItems.map((product) => (
-                <ProductCard key={product.id} product={product} onClick={onProductClick} onAddToCart={onAddToCart} />
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onClick={onProductClick}
+                  onAddToCart={onAddToCart}
+                />
               ))}
             </div>
           </div>
