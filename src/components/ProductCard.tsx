@@ -4,11 +4,13 @@ import { Product } from "../data/products";
 interface Props {
   product: Product;
   onClick: (product: Product) => void;
+  onAddToCart?: (product: Product, size: string) => void;
 }
 
-export default function ProductCard({ product, onClick }: Props) {
+export default function ProductCard({ product, onClick, onAddToCart }: Props) {
   const [hovered, setHovered] = useState(false);
   const [wishlisted, setWishlisted] = useState(false);
+  const [quickAdded, setQuickAdded] = useState(false);
 
   const discount = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
@@ -131,19 +133,58 @@ export default function ProductCard({ product, onClick }: Props) {
             bottom: 0,
             left: 0,
             right: 0,
-            background: "linear-gradient(135deg, #35943D, #254A2B)",
-            padding: "10px",
-            textAlign: "center",
-            fontFamily: "'Kantumruy Pro', sans-serif",
-            fontWeight: 600,
-            fontSize: "0.78rem",
-            letterSpacing: "0.06em",
-            color: "#fff",
+            display: "flex",
             transform: hovered ? "translateY(0)" : "translateY(100%)",
             transition: "transform 0.3s ease",
           }}
         >
-          VIEW PRODUCT →
+          {onAddToCart && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                const defaultSize = product.sizes?.[0] || "M";
+                onAddToCart(product, defaultSize);
+                setQuickAdded(true);
+                setTimeout(() => setQuickAdded(false), 1800);
+              }}
+              style={{
+                flex: 1,
+                background: quickAdded ? "#7CFC89" : "rgba(0,0,0,0.85)",
+                borderTop: "1px solid rgba(53,148,61,0.4)",
+                border: "none",
+                padding: "9px 6px",
+                textAlign: "center",
+                fontFamily: "'Kantumruy Pro', sans-serif",
+                fontWeight: 600,
+                fontSize: "0.7rem",
+                letterSpacing: "0.06em",
+                color: quickAdded ? "#000" : "#7CFC89",
+                cursor: "pointer",
+                transition: "all 0.25s",
+              }}
+            >
+              {quickAdded ? "✓ ADDED" : "+ CART"}
+            </button>
+          )}
+          <button
+            onClick={(e) => { e.stopPropagation(); onClick(product); }}
+            style={{
+              flex: onAddToCart ? 1.5 : 3,
+              background: "linear-gradient(135deg, #35943D, #254A2B)",
+              border: "none",
+              padding: "9px 6px",
+              textAlign: "center",
+              fontFamily: "'Kantumruy Pro', sans-serif",
+              fontWeight: 600,
+              fontSize: "0.7rem",
+              letterSpacing: "0.06em",
+              color: "#fff",
+              cursor: "pointer",
+              transition: "all 0.2s",
+            }}
+          >
+            VIEW →
+          </button>
         </div>
       </div>
 

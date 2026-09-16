@@ -7,11 +7,12 @@ type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "
 interface Props {
   navigate: (page: Page, opts?: Record<string, unknown>) => void;
   onProductClick: (product: Product) => void;
+  onAddToCart: (product: Product, size: string) => void;
 }
 
 const womenProducts = products.filter((p) => p.gender === "women");
 
-export default function WomenPage({ navigate, onProductClick }: Props) {
+export default function WomenPage({ navigate, onProductClick, onAddToCart }: Props) {
   return (
     <div className="animate-page-in" style={{ background: "#000" }}>
       {/* Hero */}
@@ -191,7 +192,7 @@ export default function WomenPage({ navigate, onProductClick }: Props) {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 20 }}>
             {womenProducts.map((product) => (
-              <ProductCard key={product.id} product={product} onClick={onProductClick} />
+              <ProductCard key={product.id} product={product} onClick={onProductClick} onAddToCart={onAddToCart} />
             ))}
           </div>
         </div>

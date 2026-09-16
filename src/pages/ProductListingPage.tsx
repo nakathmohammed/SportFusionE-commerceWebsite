@@ -8,10 +8,11 @@ type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "
 interface Props {
   navigate: (page: Page, opts?: Record<string, unknown>) => void;
   onProductClick: (product: Product) => void;
+  onAddToCart: (product: Product, size: string) => void;
   filter?: { gender?: string; category?: string; brand?: string; sale?: boolean; search?: string };
 }
 
-export default function ProductListingPage({ navigate, onProductClick, filter }: Props) {
+export default function ProductListingPage({ navigate, onProductClick, onAddToCart, filter }: Props) {
   const [genderFilter, setGenderFilter] = useState<string>(filter?.gender || "all");
   const [categoryFilter, setCategoryFilter] = useState<string>(filter?.category || "all");
   const [brandFilter, setBrandFilter] = useState<string>(filter?.brand || "all");
@@ -293,7 +294,7 @@ export default function ProductListingPage({ navigate, onProductClick, filter }:
           ) : (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 18 }}>
               {filtered.map((product) => (
-                <ProductCard key={product.id} product={product} onClick={onProductClick} />
+                <ProductCard key={product.id} product={product} onClick={onProductClick} onAddToCart={onAddToCart} />
               ))}
             </div>
           )}

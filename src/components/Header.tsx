@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { brands } from "../data/products";
 
 type Page =
@@ -18,6 +18,7 @@ interface Props {
   cartCount: number;
   wishlistCount: number;
   onSearchSubmit: (query: string) => void;
+  onCartClick: () => void;
 }
 
 const sportItems = [
@@ -31,12 +32,21 @@ const categoryItems = [
   { label: "Equipment", glyph: "🏋️" },
 ];
 
-export default function Header({ currentPage, navigate, cartCount, wishlistCount, onSearchSubmit }: Props) {
+export default function Header({ currentPage, navigate, cartCount, wishlistCount, onSearchSubmit, onCartClick }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cartBadgeKey, setCartBadgeKey] = useState(0);
+  const prevCartCount = useRef(cartCount);
+
+  useEffect(() => {
+    if (cartCount !== prevCartCount.current) {
+      setCartBadgeKey((k) => k + 1);
+      prevCartCount.current = cartCount;
+    }
+  }, [cartCount]);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
@@ -232,6 +242,7 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
 
               {/* Cart */}
               <button
+                onClick={onCartClick}
                 className="p-2 text-white hover:text-[#7CFC89] transition-colors relative"
                 title="Cart"
               >
@@ -242,13 +253,15 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                 </svg>
                 {cartCount > 0 && (
                   <span
+                    key={cartBadgeKey}
+                    className="badge-pop"
                     style={{
                       position: "absolute",
                       top: 4,
                       right: 4,
                       width: 14,
                       height: 14,
-                      background: "#35943D",
+                      background: "linear-gradient(135deg, #35943D, #7CFC89)",
                       borderRadius: "50%",
                       fontSize: "0.6rem",
                       display: "flex",
@@ -256,6 +269,7 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                       justifyContent: "center",
                       fontFamily: "'Kantumruy Pro', sans-serif",
                       fontWeight: 700,
+                      color: "#000",
                     }}
                   >
                     {cartCount}

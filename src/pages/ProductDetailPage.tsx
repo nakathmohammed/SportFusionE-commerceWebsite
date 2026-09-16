@@ -8,9 +8,10 @@ interface Props {
   product: Product;
   navigate: (page: Page, opts?: Record<string, unknown>) => void;
   onProductClick: (product: Product) => void;
+  onAddToCart: (product: Product, size: string, qty?: number) => void;
 }
 
-export default function ProductDetailPage({ product, navigate, onProductClick }: Props) {
+export default function ProductDetailPage({ product, navigate, onProductClick, onAddToCart }: Props) {
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState<number>(0);
   const [quantity, setQuantity] = useState(1);
@@ -28,9 +29,16 @@ export default function ProductDetailPage({ product, navigate, onProductClick }:
 
   const handleAddToCart = () => {
     if (!selectedSize) {
-      alert("Please select a size");
+      // Highlight sizes section briefly
+      const sizesEl = document.getElementById("size-selector");
+      if (sizesEl) {
+        sizesEl.style.outline = "2px solid #E31837";
+        sizesEl.style.borderRadius = "6px";
+        setTimeout(() => { sizesEl.style.outline = "none"; }, 1400);
+      }
       return;
     }
+    onAddToCart(product, selectedSize, quantity);
     setAddedToCart(true);
     setTimeout(() => setAddedToCart(false), 2000);
   };
@@ -273,7 +281,7 @@ export default function ProductDetailPage({ product, navigate, onProductClick }:
                     Size Guide
                   </button>
                 </div>
-                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                <div id="size-selector" style={{ display: "flex", gap: 8, flexWrap: "wrap", transition: "outline 0.2s" }}>
                   {product.sizes.map((size) => (
                     <button
                       key={size}
@@ -495,7 +503,7 @@ export default function ProductDetailPage({ product, navigate, onProductClick }:
             </h2>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: 18 }}>
               {related.map((p) => (
-                <ProductCard key={p.id} product={p} onClick={onProductClick} />
+                <ProductCard key={p.id} product={p} onClick={onProductClick} onAddToCart={(prod, size) => onAddToCart(prod, size)} />
               ))}
             </div>
           </div>

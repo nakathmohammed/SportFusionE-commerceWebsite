@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useScrollReveal } from "../hooks/useScrollReveal";
 import { products, featuredProducts, saleProducts, sportCategories, brands } from "../data/products";
 import { Product } from "../data/products";
 import ProductCard from "../components/ProductCard";
@@ -14,6 +15,7 @@ type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "
 interface Props {
   navigate: (page: Page, opts?: Record<string, unknown>) => void;
   onProductClick: (product: Product) => void;
+  onAddToCart: (product: Product, size: string) => void;
 }
 
 const brandLogos = [
@@ -72,12 +74,19 @@ const whyChoose = [
   },
 ];
 
-export default function HomePage({ navigate, onProductClick }: Props) {
+export default function HomePage({ navigate, onProductClick, onAddToCart }: Props) {
   const [activeBrandFilter, setActiveBrandFilter] = useState("All");
   const [activeHeroTab, setActiveHeroTab] = useState("Shoes");
   const [heroBannerIdx, setHeroBannerIdx] = useState(0);
   const heroTabs = ["Shoes", "Jerseys", "Accessories"];
   const brandFilters = ["All", "Nike", "Adidas", "Puma", "Under Armour", "Reebok"];
+
+  const brandsReveal = useScrollReveal();
+  const featuredReveal = useScrollReveal();
+  const sportsReveal = useScrollReveal();
+  const dealsReveal = useScrollReveal();
+  const whyReveal = useScrollReveal();
+  const newArrivalsReveal = useScrollReveal();
   const carouselRef = useRef<HTMLDivElement>(null);
 
   const heroBanners = [
@@ -459,7 +468,7 @@ export default function HomePage({ navigate, onProductClick }: Props) {
       </div>
 
       {/* ── TOP BRANDS ROW ── */}
-      <section style={{ padding: "60px 24px 48px" }}>
+      <section ref={brandsReveal.ref} style={{ padding: "60px 24px 48px", opacity: brandsReveal.revealed ? 1 : 0, transform: brandsReveal.revealed ? "none" : "translateY(32px)", transition: "opacity 0.6s ease, transform 0.6s ease" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 32 }}>
             <div>
@@ -551,7 +560,7 @@ export default function HomePage({ navigate, onProductClick }: Props) {
       </section>
 
       {/* ── FEATURED PRODUCTS ── */}
-      <section style={{ padding: "20px 24px 60px" }}>
+      <section ref={featuredReveal.ref} style={{ padding: "20px 24px 60px", opacity: featuredReveal.revealed ? 1 : 0, transform: featuredReveal.revealed ? "none" : "translateY(32px)", transition: "opacity 0.65s ease 0.1s, transform 0.65s ease 0.1s" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
             <div>
@@ -622,7 +631,7 @@ export default function HomePage({ navigate, onProductClick }: Props) {
             }}
           >
             {(filteredFeatured.length ? filteredFeatured : featuredProducts).map((product) => (
-              <ProductCard key={product.id} product={product} onClick={onProductClick} />
+              <ProductCard key={product.id} product={product} onClick={onProductClick} onAddToCart={onAddToCart} />
             ))}
           </div>
         </div>
@@ -630,9 +639,13 @@ export default function HomePage({ navigate, onProductClick }: Props) {
 
       {/* ── SPORTS CATEGORIES ── */}
       <section
+        ref={sportsReveal.ref}
         style={{
           padding: "60px 24px",
           background: "linear-gradient(180deg, #000 0%, #0d1a0d 50%, #000 100%)",
+          opacity: sportsReveal.revealed ? 1 : 0,
+          transform: sportsReveal.revealed ? "none" : "translateY(32px)",
+          transition: "opacity 0.65s ease 0.05s, transform 0.65s ease 0.05s",
         }}
       >
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
@@ -889,7 +902,7 @@ export default function HomePage({ navigate, onProductClick }: Props) {
       </section>
 
       {/* ── LATEST DEALS ── */}
-      <section style={{ padding: "20px 24px 60px" }}>
+      <section ref={dealsReveal.ref} style={{ padding: "20px 24px 60px", opacity: dealsReveal.revealed ? 1 : 0, transform: dealsReveal.revealed ? "none" : "translateY(32px)", transition: "opacity 0.65s ease, transform 0.65s ease" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 28 }}>
             <div>
@@ -1007,7 +1020,7 @@ export default function HomePage({ navigate, onProductClick }: Props) {
             }}
           >
             {saleProducts.slice(0, 4).map((product) => (
-              <ProductCard key={product.id} product={product} onClick={onProductClick} />
+              <ProductCard key={product.id} product={product} onClick={onProductClick} onAddToCart={onAddToCart} />
             ))}
           </div>
         </div>
@@ -1015,11 +1028,15 @@ export default function HomePage({ navigate, onProductClick }: Props) {
 
       {/* ── WHY CHOOSE SPORTFUSION ── */}
       <section
+        ref={whyReveal.ref}
         style={{
           padding: "60px 24px 80px",
           background: "linear-gradient(180deg, #000 0%, #060e06 50%, #000 100%)",
           borderTop: "1px solid rgba(53,148,61,0.15)",
           borderBottom: "1px solid rgba(53,148,61,0.15)",
+          opacity: whyReveal.revealed ? 1 : 0,
+          transform: whyReveal.revealed ? "none" : "translateY(32px)",
+          transition: "opacity 0.7s ease, transform 0.7s ease",
         }}
       >
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
@@ -1112,7 +1129,7 @@ export default function HomePage({ navigate, onProductClick }: Props) {
       </section>
 
       {/* ── NEW ARRIVALS BAND ── */}
-      <section style={{ padding: "60px 24px" }}>
+      <section ref={newArrivalsReveal.ref} style={{ padding: "60px 24px", opacity: newArrivalsReveal.revealed ? 1 : 0, transform: newArrivalsReveal.revealed ? "none" : "translateY(32px)", transition: "opacity 0.65s ease, transform 0.65s ease" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 28 }}>
             <div>
@@ -1159,7 +1176,7 @@ export default function HomePage({ navigate, onProductClick }: Props) {
             }}
           >
             {products.filter((p) => p.isNew).slice(0, 6).map((product) => (
-              <ProductCard key={product.id} product={product} onClick={onProductClick} />
+              <ProductCard key={product.id} product={product} onClick={onProductClick} onAddToCart={onAddToCart} />
             ))}
           </div>
         </div>
