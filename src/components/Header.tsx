@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { brands } from "../data/products";
+import sfLogo from "@/imports/SPORTFUSION_LOGO2-1.png";
 
 type Page =
   | "home"
@@ -126,31 +127,18 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
             {/* Logo */}
             <button
               onClick={() => handleNav("home")}
-              style={{ display: "flex", alignItems: "center", gap: 0, flexShrink: 0 }}
+              style={{ display: "flex", alignItems: "center", flexShrink: 0, background: "none", border: "none", padding: 0, cursor: "pointer" }}
             >
-              <span
+              <img
+                src={sfLogo}
+                alt="SportFusion"
                 style={{
-                  fontFamily: "'Anton', sans-serif",
-                  fontStyle: "italic",
-                  fontSize: "1.6rem",
-                  color: "#fff",
-                  letterSpacing: "0.02em",
+                  height: 44,
+                  width: "auto",
+                  objectFit: "contain",
+                  filter: "drop-shadow(0 0 8px rgba(124,252,137,0.25))",
                 }}
-              >
-                SPORT
-              </span>
-              <span
-                style={{
-                  fontFamily: "'Anton', sans-serif",
-                  fontStyle: "italic",
-                  fontSize: "1.6rem",
-                  color: "#7CFC89",
-                  letterSpacing: "0.02em",
-                  textShadow: "0 0 12px rgba(124,252,137,0.4)",
-                }}
-              >
-                FUSION
-              </span>
+              />
             </button>
 
             {/* Desktop nav */}

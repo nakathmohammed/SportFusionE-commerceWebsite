@@ -1,3 +1,5 @@
+import sfLogo from "@/imports/SPORTFUSION_LOGO2-1.png";
+
 type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail";
 
 interface Props {
@@ -27,29 +29,16 @@ export default function Footer({ navigate }: Props) {
           {/* Brand */}
           <div>
             <div style={{ marginBottom: 16 }}>
-              <span
+              <img
+                src={sfLogo}
+                alt="SportFusion"
                 style={{
-                  fontFamily: "'Anton', sans-serif",
-                  fontStyle: "italic",
-                  fontSize: "2rem",
-                  color: "#fff",
-                  letterSpacing: "0.02em",
+                  height: 48,
+                  width: "auto",
+                  objectFit: "contain",
+                  filter: "drop-shadow(0 0 8px rgba(124,252,137,0.2))",
                 }}
-              >
-                SPORT
-              </span>
-              <span
-                style={{
-                  fontFamily: "'Anton', sans-serif",
-                  fontStyle: "italic",
-                  fontSize: "2rem",
-                  color: "#7CFC89",
-                  letterSpacing: "0.02em",
-                  textShadow: "0 0 16px rgba(124,252,137,0.35)",
-                }}
-              >
-                FUSION
-              </span>
+              />
             </div>
             <p
               style={{
