@@ -165,85 +165,41 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
           style={{
             position: "relative",
             zIndex: 1,
-            maxWidth: 1000,
+            width: "100%",
+            maxWidth: 1200,
             margin: "0 auto",
-            padding: "0 24px",
+            padding: "80px 32px 0",
             textAlign: "center",
-            paddingTop: "80px",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
           }}
         >
-          {/* Brand logos row */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              gap: 32,
-              alignItems: "center",
-              flexWrap: "wrap",
-              marginBottom: 40,
-            }}
-          >
-            {/* Nike logo */}
-            <img
-              src={nikeLogo}
-              alt="Nike"
-              style={{ height: 28, objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.85 }}
-            />
-            {/* Adidas logo */}
-            <img
-              src={adidasLogo}
-              alt="Adidas"
-              style={{ height: 28, objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.85 }}
-            />
-            {["PUMA", "UNDER ARMOUR", "Reebok"].map((name) => (
-              <span
-                key={name}
-                style={{
-                  fontFamily: name === "UNDER ARMOUR" ? "'Kantumruy Pro', sans-serif" : "'Anton', sans-serif",
-                  fontSize: name === "UNDER ARMOUR" ? "0.7rem" : "1.2rem",
-                  fontWeight: name === "UNDER ARMOUR" ? 700 : undefined,
-                  letterSpacing: name === "UNDER ARMOUR" ? "0.2em" : "0.08em",
-                  color: "rgba(255,255,255,0.8)",
-                  fontStyle: name === "Reebok" ? "italic" : undefined,
-                }}
-              >
-                {name}
-              </span>
-            ))}
-          </div>
-
           {/* Headline */}
           <h1
             style={{
               fontFamily: "'Anton', sans-serif",
-              fontSize: "clamp(3.2rem, 8vw, 7rem)",
+              fontSize: "clamp(2.4rem, 6vw, 5.5rem)",
               lineHeight: 1,
               letterSpacing: "0.01em",
-              margin: "0 0 24px",
+              margin: "0 0 20px",
             }}
           >
-            <span style={{ color: "#fff" }}>ALL BRANDS.</span>
+            <span style={{ color: "#fff" }}>FUEL YOUR GAME.</span>
             <br />
-            <span
-              style={{
-                color: "#7CFC89",
-                textShadow: "0 0 40px rgba(124,252,137,0.4)",
-              }}
-            >
-              ONE PLACE.
+            <span style={{ color: "#7CFC89", textShadow: "0 0 40px rgba(124,252,137,0.4)" }}>
+              OWN THE BRAND.
             </span>
           </h1>
 
           {/* Search bar */}
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              navigate("listing");
-            }}
+            onSubmit={(e) => { e.preventDefault(); navigate("listing"); }}
             style={{
               display: "flex",
-              maxWidth: 620,
-              margin: "0 auto 32px",
+              width: "100%",
+              maxWidth: 580,
+              marginBottom: 36,
               borderRadius: 8,
               overflow: "hidden",
               boxShadow: "0 0 40px rgba(0,0,0,0.6)",
@@ -255,59 +211,145 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
               </svg>
               <input
                 type="text"
-                placeholder="Search for your favorite sportswear..."
-                style={{
-                  flex: 1,
-                  border: "none",
-                  background: "transparent",
-                  padding: "16px 12px",
-                  fontFamily: "'Kantumruy Pro', sans-serif",
-                  fontSize: "0.9rem",
-                  color: "#111",
-                  outline: "none",
-                }}
+                placeholder="Search for your favourite sportswear..."
+                style={{ flex: 1, border: "none", background: "transparent", padding: "15px 12px", fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.9rem", color: "#111", outline: "none" }}
               />
             </div>
             <button
               type="submit"
-              style={{
-                background: "linear-gradient(135deg, #35943D, #254A2B)",
-                border: "none",
-                padding: "0 28px",
-                color: "#fff",
-                fontFamily: "'Kantumruy Pro', sans-serif",
-                fontWeight: 700,
-                fontSize: "0.95rem",
-                cursor: "pointer",
-                letterSpacing: "0.04em",
-                transition: "all 0.2s",
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-                whiteSpace: "nowrap",
-              }}
+              style={{ background: "linear-gradient(135deg, #35943D, #254A2B)", border: "none", padding: "0 28px", color: "#fff", fontFamily: "'Kantumruy Pro', sans-serif", fontWeight: 700, fontSize: "0.95rem", cursor: "pointer", letterSpacing: "0.04em", whiteSpace: "nowrap" }}
             >
-              Search ▾
+              Search
             </button>
           </form>
+
+          {/* ── FIVE BRAND BLOCKS in one horizontal row ── */}
+          {/* Each block: logo on top, product image below — all five side-by-side */}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "flex-end",
+              gap: "clamp(12px, 3vw, 40px)",
+              width: "100%",
+              marginBottom: 28,
+            }}
+          >
+            {/* ── NIKE ── */}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0 }}>
+              <img
+                src={nikeLogo}
+                alt="Nike"
+                style={{ height: "clamp(20px, 2.5vw, 34px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.9, marginBottom: "clamp(8px, 1.5vw, 16px)" }}
+              />
+              <img
+                src={nikeShoe}
+                alt="Nike Hero shoe"
+                style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
+              />
+            </div>
+
+            {/* ── ADIDAS ── */}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0 }}>
+              <img
+                src={adidasLogo}
+                alt="Adidas"
+                style={{ height: "clamp(20px, 2.5vw, 34px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.9, marginBottom: "clamp(8px, 1.5vw, 16px)" }}
+              />
+              <img
+                src={adidasShoe}
+                alt="Adidas Hero shoe"
+                style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
+              />
+            </div>
+
+            {/* ── PUMA ── */}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0 }}>
+              <img
+                src={pumaLogo}
+                alt="Puma"
+                style={{ height: "clamp(20px, 2.5vw, 34px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.9, marginBottom: "clamp(8px, 1.5vw, 16px)" }}
+              />
+              <img
+                src={pumaShirt}
+                alt="Puma Hero T-shirt"
+                style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
+              />
+            </div>
+
+            {/* ── UNDER ARMOUR ── */}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0 }}>
+              <img
+                src={uaLogo}
+                alt="Under Armour"
+                style={{ height: "clamp(20px, 2.5vw, 34px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.9, marginBottom: "clamp(8px, 1.5vw, 16px)" }}
+              />
+              <img
+                src={uaShirt}
+                alt="Under Armour Hero T-shirt"
+                style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
+              />
+            </div>
+
+            {/* ── REEBOK ── */}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0 }}>
+              <img
+                src={reebokLogo}
+                alt="Reebok"
+                style={{ height: "clamp(20px, 2.5vw, 34px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.9, marginBottom: "clamp(8px, 1.5vw, 16px)" }}
+              />
+              <img
+                src={reebokShoe}
+                alt="Reebok Hero shoe"
+                style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
+              />
+            </div>
+          </div>
+
+          {/* Explore tagline */}
+          <p style={{ fontFamily: "'Crimson Text', serif", fontSize: "1.1rem", color: "rgba(255,255,255,0.75)", fontStyle: "italic", marginBottom: 14 }}>
+            Explore the Best in Sportswear
+          </p>
+
+          {/* Category tabs */}
+          <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 24 }}>
+            {heroTabs.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveHeroTab(tab)}
+                style={{
+                  padding: "8px 24px",
+                  borderRadius: 6,
+                  border: activeHeroTab === tab ? "1px solid transparent" : "1px solid rgba(255,255,255,0.25)",
+                  background: activeHeroTab === tab ? "linear-gradient(135deg, #35943D, #254A2B)" : "rgba(0,0,0,0.4)",
+                  color: "#fff",
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontWeight: 500,
+                  fontSize: "0.85rem",
+                  cursor: "pointer",
+                  transition: "all 0.2s",
+                }}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
 
           {/* CTA row */}
           <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap", marginBottom: 32 }}>
             <button
               onClick={() => navigate("listing")}
-              style={{
-                background: "linear-gradient(135deg, #35943D, #254A2B)",
-                border: "none",
-                borderRadius: 6,
-                padding: "14px 32px",
-                color: "#fff",
-                fontFamily: "'Kantumruy Pro', sans-serif",
-                fontWeight: 700,
-                fontSize: "0.95rem",
-                cursor: "pointer",
-                transition: "all 0.2s",
-                letterSpacing: "0.04em",
-              }}
+              style={{ background: "linear-gradient(135deg, #35943D, #254A2B)", border: "none", borderRadius: 6, padding: "13px 30px", color: "#fff", fontFamily: "'Kantumruy Pro', sans-serif", fontWeight: 700, fontSize: "0.92rem", cursor: "pointer", transition: "all 0.2s", letterSpacing: "0.04em" }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 6px 24px rgba(53,148,61,0.4)"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}
             >
@@ -315,117 +357,13 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
             </button>
             <button
               onClick={() => navigate("sale")}
-              style={{
-                background: "transparent",
-                border: "2px solid rgba(124,252,137,0.7)",
-                borderRadius: 6,
-                padding: "14px 32px",
-                color: "#7CFC89",
-                fontFamily: "'Kantumruy Pro', sans-serif",
-                fontWeight: 700,
-                fontSize: "0.95rem",
-                cursor: "pointer",
-                transition: "all 0.2s",
-                letterSpacing: "0.04em",
-              }}
+              style={{ background: "transparent", border: "2px solid rgba(124,252,137,0.7)", borderRadius: 6, padding: "13px 30px", color: "#7CFC89", fontFamily: "'Kantumruy Pro', sans-serif", fontWeight: 700, fontSize: "0.92rem", cursor: "pointer", transition: "all 0.2s", letterSpacing: "0.04em" }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#7CFC89"; (e.currentTarget as HTMLElement).style.color = "#000"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = "#7CFC89"; }}
             >
               View Sale →
             </button>
           </div>
-
-          {/* Explore tagline + tabs */}
-          <div>
-            <p
-              style={{
-                fontFamily: "'Crimson Text', serif",
-                fontSize: "1.1rem",
-                color: "rgba(255,255,255,0.75)",
-                fontStyle: "italic",
-                marginBottom: 14,
-              }}
-            >
-              Explore the Best in Sportswear
-            </p>
-            <div style={{ display: "flex", justifyContent: "center", gap: 8 }}>
-              {heroTabs.map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveHeroTab(tab)}
-                  style={{
-                    padding: "8px 24px",
-                    borderRadius: 6,
-                    border: activeHeroTab === tab ? "1px solid transparent" : "1px solid rgba(255,255,255,0.25)",
-                    background: activeHeroTab === tab
-                      ? "linear-gradient(135deg, #35943D, #254A2B)"
-                      : "rgba(0,0,0,0.4)",
-                    color: "#fff",
-                    fontFamily: "'Kantumruy Pro', sans-serif",
-                    fontWeight: 500,
-                    fontSize: "0.85rem",
-                    cursor: "pointer",
-                    transition: "all 0.2s",
-                  }}
-                >
-                  {tab}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Floating product images */}
-        <div
-          style={{
-            position: "relative",
-            zIndex: 1,
-            maxWidth: 900,
-            margin: "32px auto 0",
-            padding: "0 24px",
-            display: "flex",
-            justifyContent: "center",
-            gap: 16,
-            alignItems: "flex-end",
-          }}
-        >
-          <img
-            src={nikeShoe}
-            alt="Nike shoe"
-            style={{
-              height: "clamp(100px, 16vw, 200px)",
-              objectFit: "contain",
-              filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.8))",
-              transform: "rotate(-8deg) translateY(8px)",
-              transition: "transform 0.3s ease",
-            }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "rotate(-8deg) translateY(0) scale(1.05)"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "rotate(-8deg) translateY(8px)"; }}
-          />
-          <img
-            src={adidasShoe}
-            alt="Adidas shoe"
-            style={{
-              height: "clamp(120px, 18vw, 220px)",
-              objectFit: "contain",
-              filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.8))",
-              transition: "transform 0.3s ease",
-            }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.05) translateY(-8px)"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
-          />
-          <img
-            src={pumaShirt}
-            alt="Puma shirt"
-            style={{
-              height: "clamp(110px, 17vw, 210px)",
-              objectFit: "contain",
-              filter: "drop-shadow(0 20px 40px rgba(0,0,0,0.8))",
-              transition: "transform 0.3s ease",
-            }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.05) translateY(-6px)"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
-          />
         </div>
 
         {/* Scroll indicator */}
