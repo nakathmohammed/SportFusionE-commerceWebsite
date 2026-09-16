@@ -158,6 +158,7 @@ export default function App() {
             navigate={navigate}
             onProductClick={handleProductClick}
             onAddToCart={handleAddToCart}
+            onBuyNow={(p, s, q) => { handleAddToCart(p, s, q); setCartOpen(true); }}
           />
         );
       case "about":
