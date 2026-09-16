@@ -83,7 +83,7 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
   const [activeBrandFilter, setActiveBrandFilter] = useState("All");
   const [activeHeroTab, setActiveHeroTab] = useState("Shoes");
   const [heroBannerIdx, setHeroBannerIdx] = useState(0);
-  const heroTabs = ["Shoes", "Jerseys", "Accessories"];
+  const heroTabs = ["Shoes", "Clothings", "Accessories"];
   const brandFilters = ["All", "Nike", "Adidas", "Puma", "Under Armour", "Reebok"];
 
   const brandsReveal = useScrollReveal();
@@ -180,15 +180,15 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
             style={{
               fontFamily: "'Anton', sans-serif",
               fontSize: "clamp(2.4rem, 6vw, 5.5rem)",
-              lineHeight: 1,
+              lineHeight: 1.1,
               letterSpacing: "0.01em",
               margin: "0 0 20px",
+              fontStyle: "italic",
             }}
           >
-            <span style={{ color: "#fff" }}>FUEL YOUR GAME.</span>
-            <br />
+            <span style={{ color: "#fff" }}>Fuel Your Game. </span>
             <span style={{ color: "#7CFC89", textShadow: "0 0 40px rgba(124,252,137,0.4)" }}>
-              OWN THE BRAND.
+              Own the Brand
             </span>
           </h1>
 
@@ -219,7 +219,7 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
               type="submit"
               style={{ background: "linear-gradient(135deg, #35943D, #254A2B)", border: "none", padding: "0 28px", color: "#fff", fontFamily: "'Kantumruy Pro', sans-serif", fontWeight: 700, fontSize: "0.95rem", cursor: "pointer", letterSpacing: "0.04em", whiteSpace: "nowrap" }}
             >
-              Search
+              Search ↓
             </button>
           </form>
 
@@ -317,53 +317,38 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
           </div>
 
           {/* Explore tagline */}
-          <p style={{ fontFamily: "'Crimson Text', serif", fontSize: "1.1rem", color: "rgba(255,255,255,0.75)", fontStyle: "italic", marginBottom: 14 }}>
+          <p style={{ fontFamily: "'Anton', sans-serif", fontSize: "1.15rem", color: "#fff", fontStyle: "italic", marginBottom: 14, letterSpacing: "0.02em" }}>
             Explore the Best in Sportswear
           </p>
 
           {/* Category tabs */}
-          <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 24 }}>
+          <div style={{ display: "flex", justifyContent: "center", gap: 10, marginBottom: 24 }}>
             {heroTabs.map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveHeroTab(tab)}
                 style={{
-                  padding: "8px 24px",
-                  borderRadius: 6,
-                  border: activeHeroTab === tab ? "1px solid transparent" : "1px solid rgba(255,255,255,0.25)",
-                  background: activeHeroTab === tab ? "linear-gradient(135deg, #35943D, #254A2B)" : "rgba(0,0,0,0.4)",
+                  padding: "9px 28px",
+                  borderRadius: 999,
+                  border: "1px solid rgba(255,255,255,0.5)",
+                  background: activeHeroTab === tab ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.45)",
                   color: "#fff",
-                  fontFamily: "'Kantumruy Pro', sans-serif",
-                  fontWeight: 500,
-                  fontSize: "0.85rem",
+                  fontFamily: "'Anton', sans-serif",
+                  fontWeight: 400,
+                  fontSize: "1rem",
+                  letterSpacing: "0.06em",
                   cursor: "pointer",
                   transition: "all 0.2s",
+                  backdropFilter: "blur(4px)",
                 }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.2)"; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = activeHeroTab === tab ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.45)"; }}
               >
                 {tab}
               </button>
             ))}
           </div>
 
-          {/* CTA row */}
-          <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap", marginBottom: 32 }}>
-            <button
-              onClick={() => navigate("listing")}
-              style={{ background: "linear-gradient(135deg, #35943D, #254A2B)", border: "none", borderRadius: 6, padding: "13px 30px", color: "#fff", fontFamily: "'Kantumruy Pro', sans-serif", fontWeight: 700, fontSize: "0.92rem", cursor: "pointer", transition: "all 0.2s", letterSpacing: "0.04em" }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 6px 24px rgba(53,148,61,0.4)"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}
-            >
-              Shop All Brands
-            </button>
-            <button
-              onClick={() => navigate("sale")}
-              style={{ background: "transparent", border: "2px solid rgba(124,252,137,0.7)", borderRadius: 6, padding: "13px 30px", color: "#7CFC89", fontFamily: "'Kantumruy Pro', sans-serif", fontWeight: 700, fontSize: "0.92rem", cursor: "pointer", transition: "all 0.2s", letterSpacing: "0.04em" }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#7CFC89"; (e.currentTarget as HTMLElement).style.color = "#000"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = "#7CFC89"; }}
-            >
-              View Sale →
-            </button>
-          </div>
         </div>
 
         {/* Scroll indicator */}
