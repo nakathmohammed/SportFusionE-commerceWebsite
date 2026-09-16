@@ -141,7 +141,7 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                 alt="SportFusion"
                 style={{
                   height: 75
-                  ,
+                ,
                   width: "auto",
                   objectFit: "contain",
                   filter: "drop-shadow(0 0 8px rgba(124,252,137,0.25))",
