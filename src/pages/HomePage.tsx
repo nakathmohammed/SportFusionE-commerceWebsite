@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { products, featuredProducts, saleProducts, sportCategories, brands } from "../data/products";
-import { Product } from "../data/products";
+import type { Product } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import heroBG from "@/imports/hero_BG.png";
 import nikeShoe from "@/imports/Nike_Hero_shoe.png";
