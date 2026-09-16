@@ -3,7 +3,7 @@ import { useScrollReveal } from "../hooks/useScrollReveal";
 import { products, featuredProducts, saleProducts, sportCategories, brands } from "../data/products";
 import { Product } from "../data/products";
 import ProductCard from "../components/ProductCard";
-import heroImg from "@/imports/A_visual_for_hero_section.png";
+import heroBG from "@/imports/hero_BG.png";
 import nikeShoe from "@/imports/Nike_Hero_shoe.png";
 import adidasShoe from "@/imports/Addidas_Hero_Shoe.png";
 import pumaShirt from "@/imports/Puma_Hero_T_Shirt.png";
@@ -142,15 +142,15 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
         {/* BG */}
         <div style={{ position: "absolute", inset: 0 }}>
           <img
-            src={heroImg}
-            alt="SportFusion hero"
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }}
+            src={heroBG}
+            alt="SportFusion hero stadium"
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 40%" }}
           />
           <div
             style={{
               position: "absolute",
               inset: 0,
-              background: "linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.3) 40%, rgba(0,0,0,0.85) 100%)",
+              background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 35%, rgba(0,0,0,0.7) 80%, rgba(0,0,0,0.92) 100%)",
             }}
           />
         </div>
