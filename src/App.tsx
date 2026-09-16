@@ -15,6 +15,7 @@ import BrandsPage from "./pages/BrandsPage";
 import SalePage from "./pages/SalePage";
 import ProductListingPage from "./pages/ProductListingPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
+import SupportPage from "./pages/SupportPage";
 
 export type Page =
   | "home"
@@ -25,7 +26,14 @@ export type Page =
   | "brands"
   | "sale"
   | "listing"
-  | "detail";
+  | "detail"
+  | "about"
+  | "contact"
+  | "faq"
+  | "shipping"
+  | "returns"
+  | "sizeguide"
+  | "trackorder";
 
 export interface CartItem {
   product: Product;
@@ -152,6 +160,20 @@ export default function App() {
             onAddToCart={handleAddToCart}
           />
         );
+      case "about":
+        return <SupportPage key={pageKey} type="about" navigate={navigate} />;
+      case "contact":
+        return <SupportPage key={pageKey} type="contact" navigate={navigate} />;
+      case "faq":
+        return <SupportPage key={pageKey} type="faq" navigate={navigate} />;
+      case "shipping":
+        return <SupportPage key={pageKey} type="shipping" navigate={navigate} />;
+      case "returns":
+        return <SupportPage key={pageKey} type="returns" navigate={navigate} />;
+      case "sizeguide":
+        return <SupportPage key={pageKey} type="sizeguide" navigate={navigate} />;
+      case "trackorder":
+        return <SupportPage key={pageKey} type="trackorder" navigate={navigate} />;
       default:
         return <HomePage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} />;
     }

@@ -11,7 +11,14 @@ type Page =
   | "brands"
   | "sale"
   | "listing"
-  | "detail";
+  | "detail"
+  | "about"
+  | "contact"
+  | "faq"
+  | "shipping"
+  | "returns"
+  | "sizeguide"
+  | "trackorder";
 
 interface Props {
   currentPage: Page;

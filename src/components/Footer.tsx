@@ -1,6 +1,6 @@
 import sfLogo from "@/imports/SPORTFUSION_LOGO2-1.png";
 
-type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail";
+type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder";
 
 interface Props {
   navigate: (page: Page) => void;
@@ -184,22 +184,35 @@ export default function Footer({ navigate }: Props) {
               SUPPORT
             </h4>
             <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-              {["About Us", "Contact", "FAQ", "Shipping Policy", "Returns", "Size Guide", "Track Order"].map((item) => (
-                <li key={item} style={{ marginBottom: 10 }}>
-                  <a
-                    href="#"
+              {(
+                [
+                  ["About Us", "about"],
+                  ["Contact", "contact"],
+                  ["FAQ", "faq"],
+                  ["Shipping Policy", "shipping"],
+                  ["Returns", "returns"],
+                  ["Size Guide", "sizeguide"],
+                  ["Track Order", "trackorder"],
+                ] as [string, Page][]
+              ).map(([label, page]) => (
+                <li key={label} style={{ marginBottom: 10 }}>
+                  <button
+                    onClick={() => navigate(page)}
                     style={{
+                      background: "none",
+                      border: "none",
+                      padding: 0,
                       fontFamily: "'Kantumruy Pro', sans-serif",
                       fontSize: "0.85rem",
                       color: "rgba(255,255,255,0.5)",
-                      textDecoration: "none",
+                      cursor: "pointer",
                       transition: "color 0.15s",
                     }}
                     onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "#7CFC89"; }}
                     onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.5)"; }}
                   >
-                    {item}
-                  </a>
+                    {label}
+                  </button>
                 </li>
               ))}
             </ul>

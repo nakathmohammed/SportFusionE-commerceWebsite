@@ -3,8 +3,11 @@ import { Product } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import nikeLogo from "@/imports/Nike_logo-removebg-preview.png";
 import adidasLogo from "@/imports/Addidas_logo-removebg-preview.png";
+import pumaLogo from "@/imports/Puma_logo-removebg-preview.png";
+import uaLogo from "@/imports/Under_Armour_logo-removebg-preview.png";
+import reebokLogo from "@/imports/Rebock_logo-removebg-preview.png";
 
-type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail";
+type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder";
 
 interface Props {
   navigate: (page: Page, opts?: Record<string, unknown>) => void;
@@ -14,9 +17,9 @@ interface Props {
 const brandLogos: Record<string, string | null> = {
   nike: nikeLogo,
   adidas: adidasLogo,
-  puma: null,
-  underarmour: null,
-  reebok: null,
+  puma: pumaLogo,
+  underarmour: uaLogo,
+  reebok: reebokLogo,
   newbalance: null,
 };
 
@@ -180,7 +183,7 @@ export default function BrandsPage({ navigate, onProductClick }: Props) {
                       "{brand.tagline}"
                     </p>
                     <button
-                      onClick={() => navigate("listing")}
+                      onClick={() => navigate("listing", { brand: brand.name })}
                       style={{
                         width: "100%",
                         background: "linear-gradient(135deg, rgba(53,148,61,0.2), rgba(37,74,43,0.2))",
