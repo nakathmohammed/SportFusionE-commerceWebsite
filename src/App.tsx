@@ -118,7 +118,7 @@ export default function App() {
     setLoading(false);
   }, []);
 
-  const filter = navState.opts as { gender?: string; category?: string; brand?: string; sale?: boolean; search?: string } | undefined;
+  const filter = navState.opts as { gender?: string; category?: string; brand?: string; sale?: boolean; search?: string; sport?: string } | undefined;
 
   const cartCount = cartItems.reduce((sum, i) => sum + i.qty, 0);
 

@@ -33,13 +33,12 @@ export default function LoadingScreen({ onComplete }: Props) {
       {/* S-mark pulse ring — visible only during 'mark' phase */}
       <div
         style={{
-          position: "relative",
+          position: "absolute",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           opacity: phase === "mark" ? 1 : 0,
           transition: "opacity 0.4s ease",
-          position: "absolute",
         }}
       >
         <div

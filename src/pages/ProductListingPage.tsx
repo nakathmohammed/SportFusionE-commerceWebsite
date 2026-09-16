@@ -9,7 +9,7 @@ interface Props {
   navigate: (page: Page, opts?: Record<string, unknown>) => void;
   onProductClick: (product: Product) => void;
   onAddToCart: (product: Product, size: string) => void;
-  filter?: { gender?: string; category?: string; brand?: string; sale?: boolean; search?: string };
+  filter?: { gender?: string; category?: string; brand?: string; sale?: boolean; search?: string; sport?: string };
 }
 
 export default function ProductListingPage({ navigate, onProductClick, onAddToCart, filter }: Props) {
@@ -34,6 +34,7 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
       const q = filter.search.toLowerCase();
       if (!p.name.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q) && !p.sport?.toLowerCase().includes(q)) return false;
     }
+    if (filter?.sport && p.sport?.toLowerCase() !== filter.sport.toLowerCase()) return false;
     return true;
   });
 

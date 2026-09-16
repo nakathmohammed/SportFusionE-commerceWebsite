@@ -6,14 +6,28 @@ interface Props {
   navigate: (page: Page, opts?: Record<string, unknown>) => void;
 }
 
-const sportDetails = [
-  { id: "running", desc: "Hit the pavement with top running shoes and gear from Nike, Adidas and Puma.", bg: "#0a1a00" },
-  { id: "basketball", desc: "Dominate the court with premium basketball kicks and performance apparel.", bg: "#000a1a" },
-  { id: "football", desc: "Train and play in pro-grade football boots and team-ready kits.", bg: "#1a0000" },
-  { id: "training", desc: "Push your limits with cross-training shoes and workout essentials.", bg: "#0a0a00" },
-  { id: "soccer", desc: "Play the beautiful game with top soccer cleats and training gear.", bg: "#001a0a" },
-  { id: "lifestyle", desc: "Streetwear meets sport — curated casual styles from the world's top brands.", bg: "#1a001a" },
-];
+const sportDetails: Record<string, { desc: string; bg: string }> = {
+  running: {
+    desc: "Hit the pavement with top running shoes and performance gear from Nike, Adidas and Puma.",
+    bg: "linear-gradient(135deg, #0a1a00 0%, #000 100%)",
+  },
+  basketball: {
+    desc: "Dominate the court with premium basketball kicks and performance apparel from the world's best brands.",
+    bg: "linear-gradient(135deg, #000a1a 0%, #000 100%)",
+  },
+  golf: {
+    desc: "Elevate your round with tour-grade footwear, performance polos and accessories for the course.",
+    bg: "linear-gradient(135deg, #0a1400 0%, #000 100%)",
+  },
+  tennis: {
+    desc: "Serve and volley in court-engineered shoes and apparel built for agility on any surface.",
+    bg: "linear-gradient(135deg, #1a0a00 0%, #000 100%)",
+  },
+  baseball: {
+    desc: "Step up to the plate in pro-grade cleats and performance gear for every position on the diamond.",
+    bg: "linear-gradient(135deg, #1a0003 0%, #000 100%)",
+  },
+};
 
 export default function SportsPage({ navigate }: Props) {
   return (
@@ -69,13 +83,21 @@ export default function SportsPage({ navigate }: Props) {
       {/* Sport grid */}
       <section style={{ padding: "48px 24px 80px" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 20 }}>
-            {sportCategories.map((sport, i) => {
-              const detail = sportDetails.find((d) => d.id === sport.id);
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+              gap: 20,
+            }}
+          >
+            {sportCategories.map((sport) => {
+              const detail = sportDetails[sport.id];
               return (
                 <button
                   key={sport.id}
-                  onClick={() => navigate("listing")}
+                  onClick={() =>
+                    navigate("listing", { sport: sport.name })
+                  }
                   style={{
                     position: "relative",
                     borderRadius: 12,
@@ -103,17 +125,21 @@ export default function SportsPage({ navigate }: Props) {
                     <img
                       src={sport.image}
                       alt={sport.name}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.4s ease" }}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        transition: "transform 0.4s ease",
+                      }}
                     />
-                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, transparent 20%, rgba(0,0,0,0.6) 100%)" }} />
                     <div
                       style={{
                         position: "absolute",
-                        top: 12,
-                        right: 12,
-                        fontSize: "2rem",
+                        inset: 0,
+                        background: "linear-gradient(180deg, transparent 20%, rgba(0,0,0,0.65) 100%)",
                       }}
-                    >
+                    />
+                    <div style={{ position: "absolute", top: 12, right: 12, fontSize: "2rem" }}>
                       {sport.icon}
                     </div>
                   </div>
@@ -134,8 +160,8 @@ export default function SportsPage({ navigate }: Props) {
                         fontFamily: "'Kantumruy Pro', sans-serif",
                         fontSize: "0.82rem",
                         color: "rgba(255,255,255,0.55)",
-                        lineHeight: 1.5,
-                        marginBottom: 12,
+                        lineHeight: 1.55,
+                        marginBottom: 14,
                       }}
                     >
                       {detail?.desc}
@@ -149,7 +175,21 @@ export default function SportsPage({ navigate }: Props) {
                           letterSpacing: "0.08em",
                         }}
                       >
-                        {sport.count} products →
+                        {sport.count}+ products →
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: "'Kantumruy Pro', sans-serif",
+                          fontSize: "0.7rem",
+                          color: "rgba(53,148,61,0.7)",
+                          background: "rgba(53,148,61,0.1)",
+                          border: "1px solid rgba(53,148,61,0.25)",
+                          borderRadius: 4,
+                          padding: "3px 10px",
+                          letterSpacing: "0.06em",
+                        }}
+                      >
+                        SHOP NOW
                       </span>
                     </div>
                   </div>
@@ -169,7 +209,15 @@ export default function SportsPage({ navigate }: Props) {
         }}
       >
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", letterSpacing: "0.25em", color: "rgba(255,255,255,0.65)", marginBottom: 12 }}>
+          <p
+            style={{
+              fontFamily: "'Kantumruy Pro', sans-serif",
+              fontSize: "0.72rem",
+              letterSpacing: "0.25em",
+              color: "rgba(255,255,255,0.65)",
+              marginBottom: 12,
+            }}
+          >
             TOP BRANDS FOR EVERY SPORT
           </p>
           <div style={{ display: "flex", gap: 32, justifyContent: "center", flexWrap: "wrap" }}>
