@@ -1,10 +1,11 @@
 import { useState, useMemo } from "react";
 import { products } from "../data/products";
+import { menProducts } from "../data/menProducts";
 import type { Product } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import mensBanner from "@/imports/Mens_page_cutom.png";
 
-type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail";
+type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder";
 
 interface Props {
   navigate: (page: Page, opts?: Record<string, unknown>) => void;
@@ -12,9 +13,9 @@ interface Props {
   onAddToCart: (product: Product, size: string) => void;
 }
 
-const CATEGORY_OPTIONS = ["All", "Shoes", "Apparel", "Accessories"] as const;
-const SPORT_OPTIONS = ["All Sports", "Running", "Basketball", "Golf", "Tennis", "Baseball"] as const;
-const BRAND_OPTIONS = ["All Brands", "Nike", "Adidas", "Puma", "Under Armour", "Reebok", "New Balance"] as const;
+const CATEGORY_OPTIONS = ["Shoes", "Apparel", "Accessories"] as const;
+const SPORT_OPTIONS = ["Running", "Basketball", "Golf", "Tennis", "Baseball"] as const;
+const BRAND_OPTIONS = ["Nike", "Adidas", "Puma", "Under Armour", "Reebok", "New Balance"] as const;
 
 const SORT_OPTIONS = [
   { value: "bestselling", label: "Best Selling" },
@@ -24,46 +25,21 @@ const SORT_OPTIONS = [
   { value: "rating", label: "Top Rated" },
 ];
 
-// Category tab labels that map to category filter
-const TAB_CATEGORY_MAP: Record<string, string> = {
-  "All Products": "All",
+const TABS = ["All Products", "Shoes", "Apparel / Clothing", "Accessories"] as const;
+const TAB_TO_CAT: Record<string, string | null> = {
+  "All Products": null,
   Shoes: "Shoes",
   "Apparel / Clothing": "Apparel",
   Accessories: "Accessories",
 };
-const TABS = Object.keys(TAB_CATEGORY_MAP);
 
-const allMen = products.filter((p) => p.gender === "men");
+// Combined men's pool: base products.ts men + extended menProducts
+const allMen: Product[] = [
+  ...products.filter((p) => p.gender === "men"),
+  ...menProducts,
+];
 
 /* ─── small helpers ─────────────────────────────────────────────────── */
-const RadioDot = ({ active }: { active: boolean }) => (
-  <span
-    style={{
-      width: 16,
-      height: 16,
-      borderRadius: "50%",
-      border: active ? "2px solid #35943D" : "2px solid rgba(255,255,255,0.22)",
-      background: "transparent",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      flexShrink: 0,
-      transition: "border-color 0.15s",
-    }}
-  >
-    {active && (
-      <span
-        style={{
-          width: 7,
-          height: 7,
-          borderRadius: "50%",
-          background: "#35943D",
-        }}
-      />
-    )}
-  </span>
-);
-
 const Checkbox = ({ checked, color = "#35943D" }: { checked: boolean; color?: string }) => (
   <span
     style={{
@@ -112,55 +88,85 @@ const brandAccent: Record<string, string> = {
   "New Balance": "#E3000B",
 };
 
+/* count products in the full men pool matching a predicate */
+const count = (fn: (p: Product) => boolean) => allMen.filter(fn).length;
+
 export default function MenPage({ navigate, onProductClick, onAddToCart }: Props) {
-  // top tab (synced with category)
-  const [activeTab, setActiveTab] = useState("All Products");
-  // sidebar category — kept in sync with tab
-  const [category, setCategory] = useState("All");
-  const [sport, setSport] = useState("All Sports");
+  // Multi-select sets — empty means "All" (no filter applied)
+  const [selectedCategories, setSelectedCategories] = useState<Set<string>>(new Set());
+  const [selectedSports, setSelectedSports] = useState<Set<string>>(new Set());
   const [selectedBrands, setSelectedBrands] = useState<Set<string>>(new Set());
   const [priceMax, setPriceMax] = useState(300);
   const [saleOnly, setSaleOnly] = useState(false);
   const [sortBy, setSortBy] = useState("bestselling");
 
-  /* ── sync tab → sidebar category ── */
-  const handleTabClick = (tab: string) => {
-    setActiveTab(tab);
-    setCategory(TAB_CATEGORY_MAP[tab]);
+  // Derive active tab from selectedCategories for UI highlight only
+  const activeTab = useMemo(() => {
+    if (selectedCategories.size === 0) return "All Products";
+    if (selectedCategories.size === 1) {
+      const cat = [...selectedCategories][0];
+      if (cat === "Shoes") return "Shoes";
+      if (cat === "Apparel") return "Apparel / Clothing";
+      if (cat === "Accessories") return "Accessories";
+    }
+    return "All Products"; // multiple categories: no single tab active
+  }, [selectedCategories]);
+
+  const toggleCategory = (cat: string) => {
+    setSelectedCategories((prev) => {
+      const next = new Set(prev);
+      if (next.has(cat)) next.delete(cat); else next.add(cat);
+      return next;
+    });
   };
 
-  /* ── sync sidebar category → tab ── */
-  const handleSidebarCategory = (cat: string) => {
-    setCategory(cat);
-    const matchingTab = TABS.find((t) => TAB_CATEGORY_MAP[t] === cat) ?? "All Products";
-    setActiveTab(matchingTab);
+  const toggleSport = (sport: string) => {
+    setSelectedSports((prev) => {
+      const next = new Set(prev);
+      if (next.has(sport)) next.delete(sport); else next.add(sport);
+      return next;
+    });
   };
 
   const toggleBrand = (brand: string) => {
     setSelectedBrands((prev) => {
       const next = new Set(prev);
-      if (next.has(brand)) next.delete(brand);
-      else next.add(brand);
+      if (next.has(brand)) next.delete(brand); else next.add(brand);
       return next;
     });
   };
 
+  /* Tab click: set single category (shortcut) or clear if "All Products" */
+  const handleTabClick = (tab: string) => {
+    const cat = TAB_TO_CAT[tab];
+    if (!cat) {
+      setSelectedCategories(new Set());
+    } else {
+      setSelectedCategories(new Set([cat]));
+    }
+  };
+
   const clearAll = () => {
-    setActiveTab("All Products");
-    setCategory("All");
-    setSport("All Sports");
+    setSelectedCategories(new Set());
+    setSelectedSports(new Set());
     setSelectedBrands(new Set());
     setPriceMax(300);
     setSaleOnly(false);
     setSortBy("bestselling");
   };
 
+  // ── FILTER: AND between groups, OR within each group ──────────────
   const filtered = useMemo(() => {
-    let list = allMen.filter((p) => {
-      if (category !== "All" && p.category !== category) return false;
-      if (sport !== "All Sports" && p.sport !== sport) return false;
+    const list = allMen.filter((p) => {
+      // Category: OR within group
+      if (selectedCategories.size > 0 && !selectedCategories.has(p.category)) return false;
+      // Sport: OR within group
+      if (selectedSports.size > 0 && !selectedSports.has(p.sport ?? "")) return false;
+      // Brand: OR within group
       if (selectedBrands.size > 0 && !selectedBrands.has(p.brand)) return false;
+      // Price: AND always
       if (p.price > priceMax) return false;
+      // Sale: AND always
       if (saleOnly && !p.isSale) return false;
       return true;
     });
@@ -172,10 +178,9 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
       if (sortBy === "newest") return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
       return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
     });
-  }, [category, sport, selectedBrands, priceMax, saleOnly, sortBy]);
+  }, [selectedCategories, selectedSports, selectedBrands, priceMax, saleOnly, sortBy]);
 
-  const hasFilter =
-    category !== "All" || sport !== "All Sports" || selectedBrands.size > 0 || saleOnly || priceMax < 300;
+  const hasFilter = selectedCategories.size > 0 || selectedSports.size > 0 || selectedBrands.size > 0 || saleOnly || priceMax < 300;
 
   const saleItems = allMen.filter((p) => p.isSale);
 
@@ -261,27 +266,30 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
         }}
       >
         <div style={{ maxWidth: 1400, margin: "0 auto", display: "flex", alignItems: "stretch" }}>
-          {TABS.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => handleTabClick(tab)}
-              style={{
-                padding: "16px 22px",
-                fontFamily: "'Kantumruy Pro', sans-serif",
-                fontWeight: activeTab === tab ? 600 : 400,
-                fontSize: "0.85rem",
-                color: activeTab === tab ? "#7CFC89" : "rgba(255,255,255,0.5)",
-                background: "none",
-                border: "none",
-                borderBottom: activeTab === tab ? "2px solid #35943D" : "2px solid transparent",
-                cursor: "pointer",
-                transition: "all 0.2s",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {tab}
-            </button>
-          ))}
+          {TABS.map((tab) => {
+            const isActive = tab === activeTab;
+            return (
+              <button
+                key={tab}
+                onClick={() => handleTabClick(tab)}
+                style={{
+                  padding: "16px 22px",
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontWeight: isActive ? 600 : 400,
+                  fontSize: "0.85rem",
+                  color: isActive ? "#7CFC89" : "rgba(255,255,255,0.5)",
+                  background: "none",
+                  border: "none",
+                  borderBottom: isActive ? "2px solid #35943D" : "2px solid transparent",
+                  cursor: "pointer",
+                  transition: "all 0.2s",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {tab}
+              </button>
+            );
+          })}
           <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 10 }}>
             <select
               value={sortBy}
@@ -367,206 +375,88 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
             </div>
 
             {/* ── 1. CATEGORY ── */}
-            <div
-              style={{
-                padding: "18px 20px",
-                borderBottom: "1px solid rgba(255,255,255,0.06)",
-              }}
-            >
-              <SectionHeading>Category</SectionHeading>
+            <div style={{ padding: "18px 20px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                <SectionHeading>Category</SectionHeading>
+                {selectedCategories.size > 0 && (
+                  <button onClick={() => setSelectedCategories(new Set())} style={{ background: "none", border: "none", fontSize: "0.65rem", color: "rgba(255,255,255,0.3)", cursor: "pointer", padding: 0 }}>
+                    All
+                  </button>
+                )}
+              </div>
               {CATEGORY_OPTIONS.map((cat) => {
-                const active = category === cat;
+                const checked = selectedCategories.has(cat);
+                const n = count((p) => p.category === cat);
                 return (
                   <button
                     key={cat}
-                    onClick={() => handleSidebarCategory(cat)}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 10,
-                      width: "100%",
-                      padding: "8px 0",
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      borderBottom: "1px solid rgba(255,255,255,0.04)",
-                      textAlign: "left",
-                    }}
+                    onClick={() => toggleCategory(cat)}
+                    style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px 0", background: "none", border: "none", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,0.04)", textAlign: "left" }}
                   >
-                    <RadioDot active={active} />
-                    <span
-                      style={{
-                        fontFamily: "'Kantumruy Pro', sans-serif",
-                        fontSize: "0.83rem",
-                        color: active ? "#fff" : "rgba(255,255,255,0.58)",
-                        flex: 1,
-                        transition: "color 0.15s",
-                      }}
-                    >
-                      {cat === "All" ? "All Categories" : cat}
+                    <Checkbox checked={checked} />
+                    <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.83rem", color: checked ? "#fff" : "rgba(255,255,255,0.58)", flex: 1, transition: "color 0.15s" }}>
+                      {cat}
                     </span>
-                    <span
-                      style={{
-                        fontFamily: "'Kantumruy Pro', sans-serif",
-                        fontSize: "0.68rem",
-                        color: "rgba(255,255,255,0.22)",
-                      }}
-                    >
-                      {cat === "All"
-                        ? allMen.length
-                        : allMen.filter((p) => p.category === cat).length}
-                    </span>
+                    <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.68rem", color: "rgba(255,255,255,0.22)" }}>{n}</span>
                   </button>
                 );
               })}
             </div>
 
             {/* ── 2. SPORT ── */}
-            <div
-              style={{
-                padding: "18px 20px",
-                borderBottom: "1px solid rgba(255,255,255,0.06)",
-              }}
-            >
-              <SectionHeading>Sport</SectionHeading>
+            <div style={{ padding: "18px 20px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                <SectionHeading>Sport</SectionHeading>
+                {selectedSports.size > 0 && (
+                  <button onClick={() => setSelectedSports(new Set())} style={{ background: "none", border: "none", fontSize: "0.65rem", color: "rgba(255,255,255,0.3)", cursor: "pointer", padding: 0 }}>
+                    All
+                  </button>
+                )}
+              </div>
               {SPORT_OPTIONS.map((s) => {
-                const active = sport === s;
-                const sportName = s === "All Sports" ? null : s;
-                const count = sportName
-                  ? allMen.filter((p) => p.sport === sportName).length
-                  : allMen.length;
+                const checked = selectedSports.has(s);
+                const n = count((p) => p.sport === s);
                 return (
                   <button
                     key={s}
-                    onClick={() => setSport(s)}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 10,
-                      width: "100%",
-                      padding: "8px 0",
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      borderBottom: "1px solid rgba(255,255,255,0.04)",
-                      textAlign: "left",
-                    }}
+                    onClick={() => toggleSport(s)}
+                    style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px 0", background: "none", border: "none", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,0.04)", textAlign: "left" }}
                   >
-                    <RadioDot active={active} />
-                    <span
-                      style={{
-                        fontFamily: "'Kantumruy Pro', sans-serif",
-                        fontSize: "0.83rem",
-                        color: active ? "#fff" : "rgba(255,255,255,0.58)",
-                        flex: 1,
-                        transition: "color 0.15s",
-                      }}
-                    >
+                    <Checkbox checked={checked} />
+                    <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.83rem", color: checked ? "#fff" : "rgba(255,255,255,0.58)", flex: 1, transition: "color 0.15s" }}>
                       {s}
                     </span>
-                    <span
-                      style={{
-                        fontFamily: "'Kantumruy Pro', sans-serif",
-                        fontSize: "0.68rem",
-                        color: "rgba(255,255,255,0.22)",
-                      }}
-                    >
-                      {count}
-                    </span>
+                    <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.68rem", color: "rgba(255,255,255,0.22)" }}>{n}</span>
                   </button>
                 );
               })}
             </div>
 
             {/* ── 3. BRAND ── */}
-            <div
-              style={{
-                padding: "18px 20px",
-                borderBottom: "1px solid rgba(255,255,255,0.06)",
-              }}
-            >
-              <SectionHeading>Brand</SectionHeading>
-              {/* All Brands clears multi-select */}
-              <button
-                onClick={() => setSelectedBrands(new Set())}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  width: "100%",
-                  padding: "8px 0",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  borderBottom: "1px solid rgba(255,255,255,0.04)",
-                  textAlign: "left",
-                }}
-              >
-                <RadioDot active={selectedBrands.size === 0} />
-                <span
-                  style={{
-                    fontFamily: "'Kantumruy Pro', sans-serif",
-                    fontSize: "0.83rem",
-                    color: selectedBrands.size === 0 ? "#fff" : "rgba(255,255,255,0.58)",
-                    flex: 1,
-                    transition: "color 0.15s",
-                  }}
-                >
-                  All Brands
-                </span>
-                <span
-                  style={{
-                    fontFamily: "'Kantumruy Pro', sans-serif",
-                    fontSize: "0.68rem",
-                    color: "rgba(255,255,255,0.22)",
-                  }}
-                >
-                  {allMen.length}
-                </span>
-              </button>
-              {BRAND_OPTIONS.filter((b) => b !== "All Brands").map((brand) => {
+            <div style={{ padding: "18px 20px", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                <SectionHeading>Brand</SectionHeading>
+                {selectedBrands.size > 0 && (
+                  <button onClick={() => setSelectedBrands(new Set())} style={{ background: "none", border: "none", fontSize: "0.65rem", color: "rgba(255,255,255,0.3)", cursor: "pointer", padding: 0 }}>
+                    All
+                  </button>
+                )}
+              </div>
+              {BRAND_OPTIONS.map((brand) => {
                 const checked = selectedBrands.has(brand);
                 const accent = brandAccent[brand] ?? "#35943D";
-                const count = allMen.filter((p) => p.brand === brand).length;
-                if (count === 0) return null;
+                const n = count((p) => p.brand === brand);
                 return (
                   <button
                     key={brand}
                     onClick={() => toggleBrand(brand)}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 10,
-                      width: "100%",
-                      padding: "8px 0",
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      borderBottom: "1px solid rgba(255,255,255,0.04)",
-                      textAlign: "left",
-                    }}
+                    style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px 0", background: "none", border: "none", cursor: "pointer", borderBottom: "1px solid rgba(255,255,255,0.04)", textAlign: "left" }}
                   >
                     <Checkbox checked={checked} color={accent} />
-                    <span
-                      style={{
-                        fontFamily: "'Kantumruy Pro', sans-serif",
-                        fontSize: "0.83rem",
-                        color: checked ? "#fff" : "rgba(255,255,255,0.58)",
-                        flex: 1,
-                        transition: "color 0.15s",
-                      }}
-                    >
+                    <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.83rem", color: checked ? "#fff" : "rgba(255,255,255,0.58)", flex: 1, transition: "color 0.15s" }}>
                       {brand}
                     </span>
-                    <span
-                      style={{
-                        fontFamily: "'Kantumruy Pro', sans-serif",
-                        fontSize: "0.68rem",
-                        color: "rgba(255,255,255,0.22)",
-                      }}
-                    >
-                      {count}
-                    </span>
+                    <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.68rem", color: "rgba(255,255,255,0.22)" }}>{n}</span>
                   </button>
                 );
               })}
@@ -688,104 +578,34 @@ export default function MenPage({ navigate, onProductClick, onAddToCart }: Props
                 {filtered.length} {filtered.length === 1 ? "product" : "products"}
               </span>
 
-              {/* Brand pills */}
-              {Array.from(selectedBrands).map((b) => (
-                <span
-                  key={b}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 5,
-                    padding: "3px 10px",
-                    background: "rgba(53,148,61,0.12)",
-                    border: "1px solid rgba(53,148,61,0.3)",
-                    borderRadius: 12,
-                    fontFamily: "'Kantumruy Pro', sans-serif",
-                    fontSize: "0.72rem",
-                    color: "#7CFC89",
-                  }}
-                >
-                  {b}
-                  <button
-                    onClick={() => toggleBrand(b)}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      color: "#7CFC89",
-                      padding: 0,
-                      lineHeight: 1,
-                      fontSize: "0.85rem",
-                    }}
-                  >
-                    ×
-                  </button>
+              {/* Category pills */}
+              {Array.from(selectedCategories).map((cat) => (
+                <span key={cat} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 10px", background: "rgba(53,148,61,0.12)", border: "1px solid rgba(53,148,61,0.3)", borderRadius: 12, fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", color: "#7CFC89" }}>
+                  {cat}
+                  <button onClick={() => toggleCategory(cat)} style={{ background: "none", border: "none", cursor: "pointer", color: "#7CFC89", padding: 0, lineHeight: 1, fontSize: "0.85rem" }}>×</button>
                 </span>
               ))}
 
-              {sport !== "All Sports" && (
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 5,
-                    padding: "3px 10px",
-                    background: "rgba(53,148,61,0.12)",
-                    border: "1px solid rgba(53,148,61,0.3)",
-                    borderRadius: 12,
-                    fontFamily: "'Kantumruy Pro', sans-serif",
-                    fontSize: "0.72rem",
-                    color: "#7CFC89",
-                  }}
-                >
-                  {sport}
-                  <button
-                    onClick={() => setSport("All Sports")}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      color: "#7CFC89",
-                      padding: 0,
-                      lineHeight: 1,
-                      fontSize: "0.85rem",
-                    }}
-                  >
-                    ×
-                  </button>
+              {/* Sport pills */}
+              {Array.from(selectedSports).map((s) => (
+                <span key={s} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 10px", background: "rgba(53,148,61,0.12)", border: "1px solid rgba(53,148,61,0.3)", borderRadius: 12, fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", color: "#7CFC89" }}>
+                  {s}
+                  <button onClick={() => toggleSport(s)} style={{ background: "none", border: "none", cursor: "pointer", color: "#7CFC89", padding: 0, lineHeight: 1, fontSize: "0.85rem" }}>×</button>
                 </span>
-              )}
+              ))}
+
+              {/* Brand pills */}
+              {Array.from(selectedBrands).map((b) => (
+                <span key={b} style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 10px", background: "rgba(53,148,61,0.12)", border: "1px solid rgba(53,148,61,0.3)", borderRadius: 12, fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", color: "#7CFC89" }}>
+                  {b}
+                  <button onClick={() => toggleBrand(b)} style={{ background: "none", border: "none", cursor: "pointer", color: "#7CFC89", padding: 0, lineHeight: 1, fontSize: "0.85rem" }}>×</button>
+                </span>
+              ))}
 
               {saleOnly && (
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 5,
-                    padding: "3px 10px",
-                    background: "rgba(227,24,55,0.12)",
-                    border: "1px solid rgba(227,24,55,0.3)",
-                    borderRadius: 12,
-                    fontFamily: "'Kantumruy Pro', sans-serif",
-                    fontSize: "0.72rem",
-                    color: "#E31837",
-                  }}
-                >
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "3px 10px", background: "rgba(227,24,55,0.12)", border: "1px solid rgba(227,24,55,0.3)", borderRadius: 12, fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", color: "#E31837" }}>
                   Sale Only
-                  <button
-                    onClick={() => setSaleOnly(false)}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      cursor: "pointer",
-                      color: "#E31837",
-                      padding: 0,
-                      lineHeight: 1,
-                      fontSize: "0.85rem",
-                    }}
-                  >
-                    ×
-                  </button>
+                  <button onClick={() => setSaleOnly(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "#E31837", padding: 0, lineHeight: 1, fontSize: "0.85rem" }}>×</button>
                 </span>
               )}
 
