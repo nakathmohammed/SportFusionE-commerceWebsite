@@ -1,91 +1,91 @@
-import { useState, useEffect, useRef } from "react";
-import { brands } from "../data/products";
-import sfLogo from "@/imports/SPORTFUSION_LOGO2-1.png";
+import { useState, useEffect, useRef } from "react"
+import { brands } from "../data/products"
+import sfLogo from "@/imports/SPORTFUSION_LOGO2-1.png"
 
-type Page =
-  | "home"
-  | "men"
-  | "women"
-  | "kids"
-  | "sports"
-  | "brands"
-  | "sale"
-  | "listing"
-  | "detail"
-  | "about"
-  | "contact"
-  | "faq"
-  | "shipping"
-  | "returns"
-  | "sizeguide"
-  | "trackorder";
+type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder"
 
 interface Props {
-  currentPage: Page;
-  navigate: (page: Page, opts?: Record<string, unknown>) => void;
-  cartCount: number;
-  wishlistCount: number;
-  onSearchSubmit: (query: string) => void;
-  onCartClick: () => void;
+  currentPage: Page
+  navigate: (page: Page, opts?: Record<string, unknown>) => void
+  cartCount: number
+  wishlistCount: number
+  onSearchSubmit: (query: string) => void
+  onCartClick: () => void
 }
 
 const sportItems = [
-  "Running", "Basketball", "Football", "Training", "Soccer", "Tennis", "Golf", "Yoga",
-];
+  "Running",
+  "Basketball",
+  "Football",
+  "Training",
+  "Soccer",
+  "Tennis",
+  "Golf",
+  "Yoga",
+]
 
 const categoryItems = [
   { label: "Shoes", glyph: "👟" },
   { label: "Apparel", glyph: "👕" },
   { label: "Accessories", glyph: "🎒" },
   { label: "Equipment", glyph: "🏋️" },
-];
+]
 
-export default function Header({ currentPage, navigate, cartCount, wishlistCount, onSearchSubmit, onCartClick }: Props) {
-  const [scrolled, setScrolled] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [cartBadgeKey, setCartBadgeKey] = useState(0);
-  const prevCartCount = useRef(cartCount);
+export default function Header({
+  currentPage,
+  navigate,
+  cartCount,
+  wishlistCount,
+  onSearchSubmit,
+  onCartClick,
+}: Props) {
+  const [scrolled, setScrolled] = useState(false)
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState("")
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [cartBadgeKey, setCartBadgeKey] = useState(0)
+  const prevCartCount = useRef(cartCount)
 
   useEffect(() => {
     if (cartCount !== prevCartCount.current) {
-      setCartBadgeKey((k) => k + 1);
-      prevCartCount.current = cartCount;
+      setCartBadgeKey((k) => k + 1)
+      prevCartCount.current = cartCount
     }
-  }, [cartCount]);
+  }, [cartCount])
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
+    const handler = () => setScrolled(window.scrollY > 40)
+    window.addEventListener("scroll", handler, { passive: true })
+    return () => window.removeEventListener("scroll", handler)
+  }, [])
 
   const toggleDropdown = (name: string) => {
-    setOpenDropdown((prev) => (prev === name ? null : name));
-  };
+    setOpenDropdown((prev) => (prev === name ? null : name))
+  }
 
   const handleNav = (page: Page) => {
-    navigate(page);
-    setOpenDropdown(null);
-    setMobileMenuOpen(false);
-  };
+    navigate(page)
+    setOpenDropdown(null)
+    setMobileMenuOpen(false)
+  }
 
   const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault()
     if (searchQuery.trim()) {
-      onSearchSubmit(searchQuery.trim());
-      setSearchOpen(false);
-      setSearchQuery("");
+      onSearchSubmit(searchQuery.trim())
+      setSearchOpen(false)
+      setSearchQuery("")
     }
-  };
+  }
 
   const navLink = (label: string, page: Page) => (
     <button
       onClick={() => handleNav(page)}
       className={`font-kantumruy font-medium text-sm px-1 py-1 transition-colors relative group ${
-        currentPage === page ? "text-[#7CFC89]" : "text-white hover:text-[#7CFC89]"
+        currentPage === page
+          ? "text-[#7CFC89]"
+          : "text-white hover:text-[#7CFC89]"
       }`}
     >
       {label}
@@ -95,7 +95,7 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
         }`}
       />
     </button>
-  );
+  )
 
   return (
     <>
@@ -112,7 +112,8 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
           color: "#fff",
         }}
       >
-        🚀 FREE SHIPPING ON ORDERS £50+ &nbsp;|&nbsp; UP TO 40% OFF SALE ITEMS &nbsp;|&nbsp; NEW ARRIVALS EVERY WEEK
+        🚀 FREE SHIPPING ON ORDERS £50+ &nbsp;|&nbsp; UP TO 40% OFF SALE ITEMS
+        &nbsp;|&nbsp; NEW ARRIVALS EVERY WEEK
       </div>
 
       {/* Main header */}
@@ -121,20 +122,33 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
           position: "sticky",
           top: 0,
           zIndex: 1000,
-          background: scrolled
-            ? "rgba(0,0,0,0.97)"
-            : "rgba(0,0,0,0.92)",
+          background: scrolled ? "rgba(0,0,0,0.97)" : "rgba(0,0,0,0.92)",
           backdropFilter: "blur(12px)",
           borderBottom: "1px solid rgba(53,148,61,0.2)",
           transition: "background 0.3s ease",
         }}
       >
         <div style={{ maxWidth: 1400, margin: "0 auto", padding: "0 24px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, height: 64 }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              height: 64,
+            }}
+          >
             {/* Logo */}
             <button
               onClick={() => handleNav("home")}
-              style={{ display: "flex", alignItems: "center", flexShrink: 0, background: "none", border: "none", padding: 0, cursor: "pointer" }}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                flexShrink: 0,
+                background: "none",
+                border: "none",
+                padding: 0,
+                cursor: "pointer",
+              }}
             >
               <img
                 src={sfLogo}
@@ -178,11 +192,18 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                     viewBox="0 0 12 12"
                     fill="currentColor"
                     style={{
-                      transform: openDropdown === "brands" ? "rotate(180deg)" : "none",
+                      transform:
+                        openDropdown === "brands" ? "rotate(180deg)" : "none",
                       transition: "transform 0.2s",
                     }}
                   >
-                    <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                    <path
+                      d="M2 4l4 4 4-4"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      fill="none"
+                      strokeLinecap="round"
+                    />
                   </svg>
                 </button>
               </div>
@@ -191,14 +212,30 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
             </nav>
 
             {/* Right icons */}
-            <div style={{ display: "flex", alignItems: "center", gap: 4, marginLeft: "auto" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 4,
+                marginLeft: "auto",
+              }}
+            >
               {/* Search */}
               <button
                 onClick={() => setSearchOpen(!searchOpen)}
                 className="p-2 text-white hover:text-[#7CFC89] transition-colors"
                 title="Search"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <circle cx="11" cy="11" r="8" />
                   <path d="m21 21-4.35-4.35" />
                 </svg>
@@ -209,7 +246,16 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                 className="p-2 text-white hover:text-[#7CFC89] transition-colors relative"
                 title="Wishlist"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                 </svg>
                 {wishlistCount > 0 && (
@@ -241,7 +287,16 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                 className="p-2 text-white hover:text-[#7CFC89] transition-colors relative"
                 title="Cart"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
                   <line x1="3" y1="6" x2="21" y2="6" />
                   <path d="M16 10a4 4 0 0 1-8 0" />
@@ -277,7 +332,16 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                 className="p-2 text-white hover:text-[#7CFC89] transition-colors"
                 title="Profile"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                   <circle cx="12" cy="7" r="4" />
                 </svg>
@@ -289,12 +353,30 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                 className="p-2 text-white hover:text-[#7CFC89] transition-colors lg:hidden"
               >
                 {mobileMenuOpen ? (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
                   </svg>
                 ) : (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <line x1="3" y1="12" x2="21" y2="12" />
                     <line x1="3" y1="6" x2="21" y2="6" />
                     <line x1="3" y1="18" x2="21" y2="18" />
@@ -329,8 +411,8 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                 <button
                   key={b.id}
                   onClick={() => {
-                    navigate("brands");
-                    setOpenDropdown(null);
+                    navigate("brands")
+                    setOpenDropdown(null)
                   }}
                   style={{
                     display: "flex",
@@ -345,12 +427,16 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                     cursor: "pointer",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = "rgba(53,148,61,0.1)";
-                    (e.currentTarget as HTMLElement).style.borderColor = "#35943D";
+                    ;(e.currentTarget as HTMLElement).style.background =
+                      "rgba(53,148,61,0.1)"
+                    ;(e.currentTarget as HTMLElement).style.borderColor =
+                      "#35943D"
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.03)";
-                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(53,148,61,0.15)";
+                    ;(e.currentTarget as HTMLElement).style.background =
+                      "rgba(255,255,255,0.03)"
+                    ;(e.currentTarget as HTMLElement).style.borderColor =
+                      "rgba(53,148,61,0.15)"
                   }}
                 >
                   <span
@@ -363,7 +449,13 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                   >
                     {b.name.toUpperCase()}
                   </span>
-                  <span style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.4)", fontFamily: "'Kantumruy Pro', sans-serif" }}>
+                  <span
+                    style={{
+                      fontSize: "0.7rem",
+                      color: "rgba(255,255,255,0.4)",
+                      fontFamily: "'Kantumruy Pro', sans-serif",
+                    }}
+                  >
                     {b.productCount} products
                   </span>
                 </button>
@@ -399,8 +491,8 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                 <button
                   key={s}
                   onClick={() => {
-                    navigate("sports");
-                    setOpenDropdown(null);
+                    navigate("sports")
+                    setOpenDropdown(null)
                   }}
                   style={{
                     padding: "4px 14px",
@@ -414,12 +506,15 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                     transition: "all 0.15s",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = "#7CFC89";
-                    (e.currentTarget as HTMLElement).style.borderColor = "#35943D";
+                    ;(e.currentTarget as HTMLElement).style.color = "#7CFC89"
+                    ;(e.currentTarget as HTMLElement).style.borderColor =
+                      "#35943D"
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.7)";
-                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.12)";
+                    ;(e.currentTarget as HTMLElement).style.color =
+                      "rgba(255,255,255,0.7)"
+                    ;(e.currentTarget as HTMLElement).style.borderColor =
+                      "rgba(255,255,255,0.12)"
                   }}
                 >
                   {s}
@@ -444,8 +539,8 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                 <button
                   key={c.label}
                   onClick={() => {
-                    navigate("listing", { category: c.label });
-                    setOpenDropdown(null);
+                    navigate("listing", { category: c.label })
+                    setOpenDropdown(null)
                   }}
                   style={{
                     padding: "4px 14px",
@@ -462,12 +557,15 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
                     gap: 4,
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = "#7CFC89";
-                    (e.currentTarget as HTMLElement).style.borderColor = "#35943D";
+                    ;(e.currentTarget as HTMLElement).style.color = "#7CFC89"
+                    ;(e.currentTarget as HTMLElement).style.borderColor =
+                      "#35943D"
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.7)";
-                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.12)";
+                    ;(e.currentTarget as HTMLElement).style.color =
+                      "rgba(255,255,255,0.7)"
+                    ;(e.currentTarget as HTMLElement).style.borderColor =
+                      "rgba(255,255,255,0.12)"
                   }}
                 >
                   {c.glyph} {c.label}
@@ -487,7 +585,15 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
               padding: "20px 24px",
             }}
           >
-            <form onSubmit={handleSearch} style={{ maxWidth: 640, margin: "0 auto", display: "flex", gap: 0 }}>
+            <form
+              onSubmit={handleSearch}
+              style={{
+                maxWidth: 640,
+                margin: "0 auto",
+                display: "flex",
+                gap: 0,
+              }}
+            >
               <input
                 autoFocus
                 type="text"
@@ -538,17 +644,15 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
               padding: "16px 24px 24px",
             }}
           >
-            {(
-              [
-                ["Home", "home"],
-                ["Men", "men"],
-                ["Women", "women"],
-                ["Kids", "kids"],
-                ["Sports", "sports"],
-                ["Brands", "brands"],
-                ["Sale", "sale"],
-              ] as [string, Page][]
-            ).map(([label, page]) => (
+            {([
+              ["Home", "home"],
+              ["Men", "men"],
+              ["Women", "women"],
+              ["Kids", "kids"],
+              ["Sports", "sports"],
+              ["Brands", "brands"],
+              ["Sale", "sale"],
+            ] as [string, Page][]).map(([label, page]) => (
               <button
                 key={page}
                 onClick={() => handleNav(page)}
@@ -573,5 +677,5 @@ export default function Header({ currentPage, navigate, cartCount, wishlistCount
         )}
       </header>
     </>
-  );
+  )
 }
