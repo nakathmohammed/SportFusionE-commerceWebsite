@@ -1,0 +1,568 @@
+import { useState, useEffect } from "react";
+import { brands } from "../data/products";
+
+type Page =
+  | "home"
+  | "men"
+  | "women"
+  | "kids"
+  | "sports"
+  | "brands"
+  | "sale"
+  | "listing"
+  | "detail";
+
+interface Props {
+  currentPage: Page;
+  navigate: (page: Page, opts?: Record<string, unknown>) => void;
+  cartCount: number;
+  wishlistCount: number;
+  onSearchSubmit: (query: string) => void;
+}
+
+const sportItems = [
+  "Running", "Basketball", "Football", "Training", "Soccer", "Tennis", "Golf", "Yoga",
+];
+
+const categoryItems = [
+  { label: "Shoes", glyph: "👟" },
+  { label: "Apparel", glyph: "👕" },
+  { label: "Accessories", glyph: "🎒" },
+  { label: "Equipment", glyph: "🏋️" },
+];
+
+export default function Header({ currentPage, navigate, cartCount, wishlistCount, onSearchSubmit }: Props) {
+  const [scrolled, setScrolled] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", handler, { passive: true });
+    return () => window.removeEventListener("scroll", handler);
+  }, []);
+
+  const toggleDropdown = (name: string) => {
+    setOpenDropdown((prev) => (prev === name ? null : name));
+  };
+
+  const handleNav = (page: Page) => {
+    navigate(page);
+    setOpenDropdown(null);
+    setMobileMenuOpen(false);
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      onSearchSubmit(searchQuery.trim());
+      setSearchOpen(false);
+      setSearchQuery("");
+    }
+  };
+
+  const navLink = (label: string, page: Page) => (
+    <button
+      onClick={() => handleNav(page)}
+      className={`font-kantumruy font-medium text-sm px-1 py-1 transition-colors relative group ${
+        currentPage === page ? "text-[#7CFC89]" : "text-white hover:text-[#7CFC89]"
+      }`}
+    >
+      {label}
+      <span
+        className={`absolute bottom-0 left-0 h-0.5 bg-[#35943D] transition-all duration-200 ${
+          currentPage === page ? "w-full" : "w-0 group-hover:w-full"
+        }`}
+      />
+    </button>
+  );
+
+  return (
+    <>
+      {/* Announcement bar */}
+      <div
+        style={{
+          background: "linear-gradient(90deg, #254A2B, #35943D, #254A2B)",
+          padding: "6px 0",
+          textAlign: "center",
+          fontSize: "0.72rem",
+          letterSpacing: "0.12em",
+          fontFamily: "'Kantumruy Pro', sans-serif",
+          fontWeight: 500,
+          color: "#fff",
+        }}
+      >
+        🚀 FREE SHIPPING ON ORDERS £50+ &nbsp;|&nbsp; UP TO 40% OFF SALE ITEMS &nbsp;|&nbsp; NEW ARRIVALS EVERY WEEK
+      </div>
+
+      {/* Main header */}
+      <header
+        style={{
+          position: "sticky",
+          top: 0,
+          zIndex: 1000,
+          background: scrolled
+            ? "rgba(0,0,0,0.97)"
+            : "rgba(0,0,0,0.92)",
+          backdropFilter: "blur(12px)",
+          borderBottom: "1px solid rgba(53,148,61,0.2)",
+          transition: "background 0.3s ease",
+        }}
+      >
+        <div style={{ maxWidth: 1400, margin: "0 auto", padding: "0 24px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, height: 64 }}>
+            {/* Logo */}
+            <button
+              onClick={() => handleNav("home")}
+              style={{ display: "flex", alignItems: "center", gap: 0, flexShrink: 0 }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Anton', sans-serif",
+                  fontStyle: "italic",
+                  fontSize: "1.6rem",
+                  color: "#fff",
+                  letterSpacing: "0.02em",
+                }}
+              >
+                SPORT
+              </span>
+              <span
+                style={{
+                  fontFamily: "'Anton', sans-serif",
+                  fontStyle: "italic",
+                  fontSize: "1.6rem",
+                  color: "#7CFC89",
+                  letterSpacing: "0.02em",
+                  textShadow: "0 0 12px rgba(124,252,137,0.4)",
+                }}
+              >
+                FUSION
+              </span>
+            </button>
+
+            {/* Desktop nav */}
+            <nav
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 4,
+                marginLeft: 32,
+                flex: 1,
+              }}
+              className="hidden lg:flex"
+            >
+              {navLink("Home", "home")}
+              {navLink("Men", "men")}
+              {navLink("Women", "women")}
+              {navLink("Kids", "kids")}
+              {navLink("Sports", "sports")}
+
+              {/* Brands dropdown */}
+              <div style={{ position: "relative" }}>
+                <button
+                  onClick={() => toggleDropdown("brands")}
+                  className="font-kantumruy font-medium text-sm px-1 py-1 transition-colors flex items-center gap-1 text-white hover:text-[#7CFC89]"
+                >
+                  Brands
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="currentColor"
+                    style={{
+                      transform: openDropdown === "brands" ? "rotate(180deg)" : "none",
+                      transition: "transform 0.2s",
+                    }}
+                  >
+                    <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                  </svg>
+                </button>
+              </div>
+
+              {navLink("Sale", "sale")}
+            </nav>
+
+            {/* Right icons */}
+            <div style={{ display: "flex", alignItems: "center", gap: 4, marginLeft: "auto" }}>
+              {/* Search */}
+              <button
+                onClick={() => setSearchOpen(!searchOpen)}
+                className="p-2 text-white hover:text-[#7CFC89] transition-colors"
+                title="Search"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+              </button>
+
+              {/* Wishlist */}
+              <button
+                className="p-2 text-white hover:text-[#7CFC89] transition-colors relative"
+                title="Wishlist"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+                {wishlistCount > 0 && (
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: 4,
+                      right: 4,
+                      width: 14,
+                      height: 14,
+                      background: "#35943D",
+                      borderRadius: "50%",
+                      fontSize: "0.6rem",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontFamily: "'Kantumruy Pro', sans-serif",
+                      fontWeight: 700,
+                    }}
+                  >
+                    {wishlistCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Cart */}
+              <button
+                className="p-2 text-white hover:text-[#7CFC89] transition-colors relative"
+                title="Cart"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
+                </svg>
+                {cartCount > 0 && (
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: 4,
+                      right: 4,
+                      width: 14,
+                      height: 14,
+                      background: "#35943D",
+                      borderRadius: "50%",
+                      fontSize: "0.6rem",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontFamily: "'Kantumruy Pro', sans-serif",
+                      fontWeight: 700,
+                    }}
+                  >
+                    {cartCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Profile */}
+              <button
+                className="p-2 text-white hover:text-[#7CFC89] transition-colors"
+                title="Profile"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </button>
+
+              {/* Mobile menu */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="p-2 text-white hover:text-[#7CFC89] transition-colors lg:hidden"
+              >
+                {mobileMenuOpen ? (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                ) : (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                  </svg>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Brands dropdown panel */}
+        {openDropdown === "brands" && (
+          <div
+            className="dropdown-panel"
+            style={{
+              background: "rgba(10,10,10,0.98)",
+              borderTop: "1px solid rgba(53,148,61,0.2)",
+              borderBottom: "1px solid rgba(53,148,61,0.2)",
+            }}
+          >
+            <div
+              style={{
+                maxWidth: 1400,
+                margin: "0 auto",
+                padding: "24px 24px",
+                display: "grid",
+                gridTemplateColumns: "repeat(6, 1fr)",
+                gap: 16,
+              }}
+            >
+              {brands.map((b) => (
+                <button
+                  key={b.id}
+                  onClick={() => {
+                    navigate("brands");
+                    setOpenDropdown(null);
+                  }}
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: "16px 12px",
+                    borderRadius: 8,
+                    border: "1px solid rgba(53,148,61,0.15)",
+                    background: "rgba(255,255,255,0.03)",
+                    transition: "all 0.2s ease",
+                    cursor: "pointer",
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.background = "rgba(53,148,61,0.1)";
+                    (e.currentTarget as HTMLElement).style.borderColor = "#35943D";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.03)";
+                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(53,148,61,0.15)";
+                  }}
+                >
+                  <span
+                    style={{
+                      fontFamily: "'Anton', sans-serif",
+                      fontSize: "1rem",
+                      color: "#fff",
+                      letterSpacing: "0.05em",
+                    }}
+                  >
+                    {b.name.toUpperCase()}
+                  </span>
+                  <span style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.4)", fontFamily: "'Kantumruy Pro', sans-serif" }}>
+                    {b.productCount} products
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            {/* Sports submenu */}
+            <div
+              style={{
+                borderTop: "1px solid rgba(255,255,255,0.06)",
+                padding: "16px 24px 20px",
+                maxWidth: 1400,
+                margin: "0 auto",
+                display: "flex",
+                gap: 8,
+                flexWrap: "wrap",
+                alignItems: "center",
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.7rem",
+                  color: "rgba(255,255,255,0.35)",
+                  letterSpacing: "0.15em",
+                  textTransform: "uppercase",
+                  marginRight: 8,
+                }}
+              >
+                Sports
+              </span>
+              {sportItems.map((s) => (
+                <button
+                  key={s}
+                  onClick={() => {
+                    navigate("sports");
+                    setOpenDropdown(null);
+                  }}
+                  style={{
+                    padding: "4px 14px",
+                    borderRadius: 20,
+                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "transparent",
+                    color: "rgba(255,255,255,0.7)",
+                    fontSize: "0.78rem",
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    cursor: "pointer",
+                    transition: "all 0.15s",
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.color = "#7CFC89";
+                    (e.currentTarget as HTMLElement).style.borderColor = "#35943D";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.7)";
+                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.12)";
+                  }}
+                >
+                  {s}
+                </button>
+              ))}
+
+              {/* Categories */}
+              <span
+                style={{
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.7rem",
+                  color: "rgba(255,255,255,0.35)",
+                  letterSpacing: "0.15em",
+                  textTransform: "uppercase",
+                  marginLeft: 16,
+                  marginRight: 8,
+                }}
+              >
+                Categories
+              </span>
+              {categoryItems.map((c) => (
+                <button
+                  key={c.label}
+                  onClick={() => {
+                    navigate("listing", { category: c.label });
+                    setOpenDropdown(null);
+                  }}
+                  style={{
+                    padding: "4px 14px",
+                    borderRadius: 20,
+                    border: "1px solid rgba(255,255,255,0.12)",
+                    background: "transparent",
+                    color: "rgba(255,255,255,0.7)",
+                    fontSize: "0.78rem",
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    cursor: "pointer",
+                    transition: "all 0.15s",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 4,
+                  }}
+                  onMouseEnter={(e) => {
+                    (e.currentTarget as HTMLElement).style.color = "#7CFC89";
+                    (e.currentTarget as HTMLElement).style.borderColor = "#35943D";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.7)";
+                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.12)";
+                  }}
+                >
+                  {c.glyph} {c.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Search bar */}
+        {searchOpen && (
+          <div
+            className="dropdown-panel"
+            style={{
+              background: "rgba(10,10,10,0.98)",
+              borderTop: "1px solid rgba(53,148,61,0.2)",
+              padding: "20px 24px",
+            }}
+          >
+            <form onSubmit={handleSearch} style={{ maxWidth: 640, margin: "0 auto", display: "flex", gap: 0 }}>
+              <input
+                autoFocus
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search for brands, sports, products..."
+                style={{
+                  flex: 1,
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(53,148,61,0.4)",
+                  borderRight: "none",
+                  borderRadius: "6px 0 0 6px",
+                  padding: "12px 20px",
+                  color: "#fff",
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.9rem",
+                  outline: "none",
+                }}
+              />
+              <button
+                type="submit"
+                style={{
+                  background: "linear-gradient(135deg, #35943D, #254A2B)",
+                  border: "none",
+                  borderRadius: "0 6px 6px 0",
+                  padding: "12px 24px",
+                  color: "#fff",
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  fontSize: "0.9rem",
+                  transition: "all 0.2s",
+                }}
+              >
+                Search
+              </button>
+            </form>
+          </div>
+        )}
+
+        {/* Mobile menu */}
+        {mobileMenuOpen && (
+          <div
+            className="dropdown-panel lg:hidden"
+            style={{
+              background: "rgba(5,5,5,0.99)",
+              borderTop: "1px solid rgba(53,148,61,0.2)",
+              padding: "16px 24px 24px",
+            }}
+          >
+            {(
+              [
+                ["Home", "home"],
+                ["Men", "men"],
+                ["Women", "women"],
+                ["Kids", "kids"],
+                ["Sports", "sports"],
+                ["Brands", "brands"],
+                ["Sale", "sale"],
+              ] as [string, Page][]
+            ).map(([label, page]) => (
+              <button
+                key={page}
+                onClick={() => handleNav(page)}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  textAlign: "left",
+                  padding: "14px 0",
+                  borderBottom: "1px solid rgba(255,255,255,0.06)",
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "1rem",
+                  fontWeight: 500,
+                  color: currentPage === page ? "#7CFC89" : "#fff",
+                  background: "none",
+                  cursor: "pointer",
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
+      </header>
+    </>
+  );
+}

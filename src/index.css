@@ -1,1 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap');
+
 @import 'tailwindcss';
+
+@theme {
+  --color-sf-black: #000000;
+  --color-sf-dark1: #314729;
+  --color-sf-dark2: #254A2B;
+  --color-sf-mid: #366E3C;
+  --color-sf-green: #35943D;
+  --color-sf-light1: #7CFC89;
+  --color-sf-light2: #9EF18A;
+  --color-sf-light3: #C4F2B6;
+  --font-anton: 'Anton', sans-serif;
+  --font-crimson: 'Crimson Text', serif;
+  --font-kantumruy: 'Kantumruy Pro', sans-serif;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; }
+  to { opacity: 1; max-height: 600px; }
+}
+@keyframes logoMarkPulse {
+  0%, 100% { filter: drop-shadow(0 0 12px #35943D); }
+  50% { filter: drop-shadow(0 0 32px #7CFC89); }
+}
+@keyframes logoReveal {
+  0% { opacity: 0; letter-spacing: 0.4em; transform: translateY(16px); }
+  100% { opacity: 1; letter-spacing: 0.02em; transform: translateY(0); }
+}
+@keyframes screenFadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #35943D #111;
+}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-track { background: #111; }
+*::-webkit-scrollbar-thumb { background: #35943D; border-radius: 3px; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Kantumruy Pro', sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.font-anton { font-family: 'Anton', sans-serif; }
+.font-crimson { font-family: 'Crimson Text', serif; }
+.font-kantumruy { font-family: 'Kantumruy Pro', sans-serif; }
+
+.animate-page-in { animation: pageIn 0.45s ease forwards; }
+.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
+.animate-fade-in-up { animation: fadeInUp 0.5s ease forwards; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #35943D, #254A2B);
+  color: #fff;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #7CFC89, #35943D);
+  color: #000;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(53, 148, 61, 0.4);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-outline {
+  border: 2px solid #35943D;
+  color: #7CFC89;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.btn-outline:hover {
+  background: #35943D;
+  color: #000;
+  transform: translateY(-1px);
+}
+
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(53, 148, 61, 0.25);
+}
+
+.green-glow { box-shadow: 0 0 20px rgba(124, 252, 137, 0.3); }
+.green-text-glow { text-shadow: 0 0 20px rgba(124, 252, 137, 0.5); }
+
+.marquee-track { animation: marquee 28s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+.dropdown-panel {
+  animation: slideDown 0.25s ease forwards;
+  overflow: hidden;
+}
+
+.hero-bg {
+  background: radial-gradient(ellipse at center top, rgba(49,71,41,0.4) 0%, rgba(0,0,0,0.85) 70%);
+}
+
+.product-img-hover {
+  transition: transform 0.4s ease;
+}
+.product-img-hover:hover { transform: scale(1.06); }
+
+.nav-item-active {
+  color: #7CFC89;
+  border-bottom: 2px solid #35943D;
+}
+
+.sale-badge {
+  background: linear-gradient(135deg, #E31837, #FF4757);
+}
+
+.sf-logo-sport { color: #ffffff; font-family: 'Anton', sans-serif; font-style: italic; letter-spacing: 0.02em; }
+.sf-logo-fusion { color: #7CFC89; font-family: 'Anton', sans-serif; font-style: italic; letter-spacing: 0.02em; }

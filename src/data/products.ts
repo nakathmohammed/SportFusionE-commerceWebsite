@@ -1,0 +1,467 @@
+export interface Product {
+  id: number;
+  name: string;
+  brand: string;
+  price: number;
+  originalPrice?: number;
+  category: "Shoes" | "Apparel" | "Accessories" | "Equipment";
+  gender: "men" | "women" | "kids" | "unisex";
+  sport?: string;
+  image: string;
+  isNew?: boolean;
+  isSale?: boolean;
+  salePercent?: number;
+  rating: number;
+  reviews: number;
+  colors?: string[];
+  sizes?: string[];
+  description?: string;
+  featured?: boolean;
+}
+
+export interface Brand {
+  id: string;
+  name: string;
+  tagline: string;
+  productCount: number;
+  accentColor: string;
+  bgColor: string;
+  heroImage: string;
+}
+
+const U = (id: string, w = 500, h = 500) =>
+  `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format`;
+
+export const brands: Brand[] = [
+  {
+    id: "nike",
+    name: "Nike",
+    tagline: "Just Do It",
+    productCount: 245,
+    accentColor: "#FF6B35",
+    bgColor: "#1a0a00",
+    heroImage: U("1542291026-7eec264c27ff", 800, 500),
+  },
+  {
+    id: "adidas",
+    name: "Adidas",
+    tagline: "Impossible Is Nothing",
+    productCount: 198,
+    accentColor: "#ffffff",
+    bgColor: "#0a0a0a",
+    heroImage: U("1491553895911-0055eca6402d", 800, 500),
+  },
+  {
+    id: "puma",
+    name: "Puma",
+    tagline: "Forever Faster",
+    productCount: 156,
+    accentColor: "#E31837",
+    bgColor: "#1a0003",
+    heroImage: U("1600185365926-3a2ce3cdb9eb", 800, 500),
+  },
+  {
+    id: "underarmour",
+    name: "Under Armour",
+    tagline: "Protect This House",
+    productCount: 134,
+    accentColor: "#1976D2",
+    bgColor: "#000a1a",
+    heroImage: U("1506629082153-d8ca6e90f6f8", 800, 500),
+  },
+  {
+    id: "reebok",
+    name: "Reebok",
+    tagline: "Be More Human",
+    productCount: 112,
+    accentColor: "#CC0000",
+    bgColor: "#150000",
+    heroImage: U("1631542245680-3bc3aeb813be", 800, 500),
+  },
+  {
+    id: "newbalance",
+    name: "New Balance",
+    tagline: "Fearlessly Independent",
+    productCount: 89,
+    accentColor: "#E3000B",
+    bgColor: "#1a0002",
+    heroImage: U("1597892657493-6847b9640bac", 800, 500),
+  },
+];
+
+export const products: Product[] = [
+  {
+    id: 1,
+    name: "Air Max Pro 2024",
+    brand: "Nike",
+    price: 129.99,
+    originalPrice: 159.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Running",
+    image: U("1542291026-7eec264c27ff"),
+    isNew: true,
+    isSale: true,
+    salePercent: 19,
+    rating: 4.8,
+    reviews: 342,
+    colors: ["#FF0000", "#000000", "#FFFFFF"],
+    sizes: ["7", "8", "9", "10", "11", "12"],
+    description:
+      "Experience maximum cushioning with the iconic Air Max Pro. Featuring Nike Air technology and a breathable mesh upper for unmatched comfort on every run.",
+    featured: true,
+  },
+  {
+    id: 2,
+    name: "Ultraboost 23",
+    brand: "Adidas",
+    price: 189.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Running",
+    image: U("1491553895911-0055eca6402d"),
+    isNew: true,
+    rating: 4.7,
+    reviews: 289,
+    colors: ["#FFFFFF", "#000000", "#1976D2"],
+    sizes: ["7", "8", "9", "10", "11", "12"],
+    description:
+      "Powered by BOOST midsole technology for ultimate energy return. A runner built to go the distance with a Primeknit+ upper that wraps your foot perfectly.",
+    featured: true,
+  },
+  {
+    id: 3,
+    name: "Velocity Nitro 2",
+    brand: "Puma",
+    price: 119.99,
+    originalPrice: 149.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Running",
+    image: U("1600185365926-3a2ce3cdb9eb"),
+    isSale: true,
+    salePercent: 20,
+    rating: 4.5,
+    reviews: 178,
+    colors: ["#FF6B35", "#000000"],
+    sizes: ["8", "9", "10", "11", "12"],
+    description:
+      "NITRO foam midsole delivers the perfect balance of lightweight cushioning and responsive energy return.",
+    featured: true,
+  },
+  {
+    id: 4,
+    name: "React Infinity Run 4",
+    brand: "Nike",
+    price: 159.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Running",
+    image: U("1597892657493-6847b9640bac"),
+    rating: 4.6,
+    reviews: 215,
+    colors: ["#000000", "#1976D2"],
+    sizes: ["7", "8", "9", "10", "11"],
+    description:
+      "Designed to reduce injury and keep you running. ReactX foam delivers more energy return than previous versions.",
+  },
+  {
+    id: 5,
+    name: "Classic Leather",
+    brand: "Reebok",
+    price: 79.99,
+    originalPrice: 99.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Lifestyle",
+    image: U("1631542245680-3bc3aeb813be"),
+    isSale: true,
+    salePercent: 20,
+    rating: 4.3,
+    reviews: 156,
+    colors: ["#FFFFFF", "#000000"],
+    sizes: ["7", "8", "9", "10", "11", "12"],
+    description:
+      "The iconic Reebok Classic Leather. Timeless style meets everyday comfort with a premium leather upper.",
+  },
+  {
+    id: 6,
+    name: "Surge 3 Training",
+    brand: "Under Armour",
+    price: 89.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Training",
+    image: U("1552346989-a12d1e7e4a80"),
+    rating: 4.4,
+    reviews: 134,
+    colors: ["#000000", "#1D2951"],
+    sizes: ["8", "9", "10", "11", "12"],
+    description:
+      "UA Surge 3 delivers lightweight, responsive cushioning for all-day training sessions.",
+  },
+  {
+    id: 7,
+    name: "Dri-FIT ADV Shirt",
+    brand: "Nike",
+    price: 54.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Training",
+    image: U("1521572163474-6864f9cf17ab"),
+    isNew: true,
+    rating: 4.5,
+    reviews: 98,
+    colors: ["#000000", "#FFFFFF", "#35943D"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description:
+      "Nike Dri-FIT technology moves sweat away from your skin for quicker evaporation, helping you stay dry and comfortable.",
+  },
+  {
+    id: 8,
+    name: "Essentials Hoodie",
+    brand: "Adidas",
+    price: 69.99,
+    originalPrice: 89.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Lifestyle",
+    image: U("1556821840-3a63f15732ce"),
+    isSale: true,
+    salePercent: 22,
+    rating: 4.6,
+    reviews: 267,
+    colors: ["#000000", "#314729", "#FFFFFF"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description:
+      "A classic hoodie crafted from soft French terry fabric. The essential layer for everyday wear.",
+    featured: true,
+  },
+  {
+    id: 9,
+    name: "Tech Tee",
+    brand: "Under Armour",
+    price: 34.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Training",
+    image: U("1506629082153-d8ca6e90f6f8"),
+    rating: 4.3,
+    reviews: 189,
+    colors: ["#000000", "#1D2951", "#FFFFFF"],
+    sizes: ["S", "M", "L", "XL"],
+    description:
+      "Lightweight tech tee with UA HeatGear fabric to keep you cool and dry during intense workouts.",
+  },
+  {
+    id: 10,
+    name: "EVOSTRIPE Joggers",
+    brand: "Puma",
+    price: 54.99,
+    originalPrice: 74.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Lifestyle",
+    image: U("1558618666-fcd25c85cd64"),
+    isSale: true,
+    salePercent: 27,
+    rating: 4.4,
+    reviews: 143,
+    colors: ["#000000", "#314729"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description:
+      "Comfortable EVOSTRIPE joggers with a relaxed fit. Perfect for casual wear and light workouts.",
+  },
+  {
+    id: 11,
+    name: "Air Zoom Pegasus 40",
+    brand: "Nike",
+    price: 139.99,
+    category: "Shoes",
+    gender: "women",
+    sport: "Running",
+    image: U("1575311373937-040b8e1fd5b6"),
+    isNew: true,
+    rating: 4.8,
+    reviews: 412,
+    colors: ["#FF69B4", "#FFFFFF", "#000000"],
+    sizes: ["5", "6", "7", "8", "9", "10"],
+    description:
+      "The iconic Pegasus returns with a new look and feel. ReactX foam gives you more bounce on every stride.",
+    featured: true,
+  },
+  {
+    id: 12,
+    name: "Ultraboost Women",
+    brand: "Adidas",
+    price: 179.99,
+    originalPrice: 219.99,
+    category: "Shoes",
+    gender: "women",
+    sport: "Running",
+    image: U("1515886657613-9f3515b0c78f"),
+    isSale: true,
+    salePercent: 18,
+    rating: 4.7,
+    reviews: 234,
+    colors: ["#FFFFFF", "#FF69B4", "#000000"],
+    sizes: ["5", "6", "7", "8", "9", "10"],
+    description:
+      "BOOST midsole technology meets women-specific fit for the perfect run, every time.",
+    featured: true,
+  },
+  {
+    id: 13,
+    name: "Pro 365 Leggings",
+    brand: "Nike",
+    price: 64.99,
+    category: "Apparel",
+    gender: "women",
+    sport: "Training",
+    image: U("1469334031218-e382a71b716b"),
+    isNew: true,
+    rating: 4.6,
+    reviews: 567,
+    colors: ["#000000", "#35943D", "#FF69B4"],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    description:
+      "High-rise leggings with sweat-wicking fabric. 7/8 length for a modern silhouette that moves with you.",
+    featured: true,
+  },
+  {
+    id: 14,
+    name: "Rush Training Tee",
+    brand: "Under Armour",
+    price: 44.99,
+    originalPrice: 54.99,
+    category: "Apparel",
+    gender: "women",
+    sport: "Training",
+    image: U("1617085606193-6b17105cff2a"),
+    isSale: true,
+    salePercent: 18,
+    rating: 4.4,
+    reviews: 189,
+    colors: ["#000000", "#FFFFFF", "#7CFC89"],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    description:
+      "UA Rush technology reflects energy back into your muscles during workout to help you perform longer.",
+  },
+  {
+    id: 15,
+    name: "Cloudspun Sport Bra",
+    brand: "Puma",
+    price: 49.99,
+    category: "Apparel",
+    gender: "women",
+    sport: "Training",
+    image: U("1597347316205-36f6c451902a"),
+    rating: 4.5,
+    reviews: 243,
+    colors: ["#000000", "#FF69B4", "#FFFFFF"],
+    sizes: ["XS", "S", "M", "L"],
+    description:
+      "Breathable Cloudspun fabric sports bra with medium support for all-day comfort in the gym.",
+  },
+  {
+    id: 16,
+    name: "Revolution 6 Kids",
+    brand: "Nike",
+    price: 64.99,
+    category: "Shoes",
+    gender: "kids",
+    sport: "Running",
+    image: U("1512374382149-233c42b6a83b"),
+    isNew: true,
+    rating: 4.6,
+    reviews: 178,
+    colors: ["#000000", "#FF6B35", "#35943D"],
+    sizes: ["3", "4", "5", "6", "7"],
+    description:
+      "Lightweight kids running shoe with foam midsole for all-day comfort. Easy on, easy off.",
+    featured: true,
+  },
+  {
+    id: 17,
+    name: "Tensaur Sport Kids",
+    brand: "Adidas",
+    price: 54.99,
+    originalPrice: 69.99,
+    category: "Shoes",
+    gender: "kids",
+    sport: "Training",
+    image: U("1631542245680-3bc3aeb813be"),
+    isSale: true,
+    salePercent: 21,
+    rating: 4.5,
+    reviews: 134,
+    colors: ["#FFFFFF", "#000000", "#FF6B35"],
+    sizes: ["3", "4", "5", "6", "7"],
+    description:
+      "Easy-to-wear running shoes for active kids with hook-and-loop closure for quick changes.",
+  },
+  {
+    id: 18,
+    name: "Rebound JOY Kids",
+    brand: "Puma",
+    price: 59.99,
+    category: "Shoes",
+    gender: "kids",
+    sport: "Basketball",
+    image: U("1600185365926-3a2ce3cdb9eb"),
+    rating: 4.3,
+    reviews: 89,
+    colors: ["#E31837", "#000000"],
+    sizes: ["3", "4", "5", "6"],
+    description:
+      "Basketball-inspired kids shoes with chunky sole and retro styling for the next generation of athletes.",
+  },
+  {
+    id: 19,
+    name: "Surge 4 Kids",
+    brand: "Under Armour",
+    price: 49.99,
+    originalPrice: 64.99,
+    category: "Shoes",
+    gender: "kids",
+    sport: "Running",
+    image: U("1542291026-7eec264c27ff"),
+    isSale: true,
+    salePercent: 23,
+    rating: 4.4,
+    reviews: 112,
+    colors: ["#1D2951", "#FFFFFF"],
+    sizes: ["3", "4", "5", "6", "7"],
+    description:
+      "Lightweight kids training shoes with cushioned midsole for growing active feet.",
+  },
+  {
+    id: 20,
+    name: "Royal Classic Kids",
+    brand: "Reebok",
+    price: 44.99,
+    category: "Shoes",
+    gender: "kids",
+    sport: "Lifestyle",
+    image: U("1597892657493-6847b9640bac"),
+    rating: 4.2,
+    reviews: 67,
+    colors: ["#FFFFFF", "#000000"],
+    sizes: ["3", "4", "5", "6", "7"],
+    description:
+      "Classic leather-look kids shoes that go from school to sport without missing a beat.",
+  },
+];
+
+export const saleProducts = products.filter((p) => p.isSale);
+export const featuredProducts = products.filter((p) => p.featured);
+export const newProducts = products.filter((p) => p.isNew);
+
+export const sportCategories = [
+  { id: "running", name: "Running", icon: "🏃", image: "https://images.unsplash.com/photo-1597892657493-6847b9640bac?w=400&h=300&fit=crop&auto=format", count: 89 },
+  { id: "basketball", name: "Basketball", icon: "🏀", image: "https://images.unsplash.com/photo-1656880058461-9d2d09d5ca6d?w=400&h=300&fit=crop&auto=format", count: 56 },
+  { id: "football", name: "Football", icon: "🏈", image: "https://images.unsplash.com/photo-1720716429002-cf8206d582b5?w=400&h=300&fit=crop&auto=format", count: 43 },
+  { id: "training", name: "Training", icon: "💪", image: "https://images.unsplash.com/photo-1506629082153-d8ca6e90f6f8?w=400&h=300&fit=crop&auto=format", count: 134 },
+  { id: "soccer", name: "Soccer", icon: "⚽", image: "https://images.unsplash.com/photo-1679391029864-d46f366a456b?w=400&h=300&fit=crop&auto=format", count: 67 },
+  { id: "lifestyle", name: "Lifestyle", icon: "✨", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=300&fit=crop&auto=format", count: 212 },
+];
