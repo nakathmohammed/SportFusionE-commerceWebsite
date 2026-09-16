@@ -15,12 +15,13 @@ import pumaLogo from "@/imports/Puma_logo-removebg-preview.png";
 import uaLogo from "@/imports/Under_Armour_logo-removebg-preview.png";
 import reebokLogo from "@/imports/Rebock_logo-removebg-preview.png";
 
-type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail";
+type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder";
 
 interface Props {
   navigate: (page: Page, opts?: Record<string, unknown>) => void;
   onProductClick: (product: Product) => void;
   onAddToCart: (product: Product, size: string) => void;
+  heroReady?: boolean;
 }
 
 const brandLogos = [
@@ -79,7 +80,7 @@ const whyChoose = [
   },
 ];
 
-export default function HomePage({ navigate, onProductClick, onAddToCart }: Props) {
+export default function HomePage({ navigate, onProductClick, onAddToCart, heroReady = true }: Props) {
   const [activeBrandFilter, setActiveBrandFilter] = useState("All");
   const [activeHeroTab, setActiveHeroTab] = useState("Shoes");
   const [heroBannerIdx, setHeroBannerIdx] = useState(0);
@@ -184,6 +185,9 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
               letterSpacing: "0.01em",
               margin: "0 0 20px",
               fontStyle: "italic",
+              opacity: heroReady ? 1 : 0,
+              transform: heroReady ? "translateY(0)" : "translateY(28px)",
+              transition: "opacity 0.7s ease 0.05s, transform 0.7s ease 0.05s",
             }}
           >
             <span style={{ color: "#fff" }}>Fuel Your Game. </span>
@@ -203,6 +207,9 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
               borderRadius: 8,
               overflow: "hidden",
               boxShadow: "0 0 40px rgba(0,0,0,0.6)",
+              opacity: heroReady ? 1 : 0,
+              transform: heroReady ? "translateY(0)" : "translateY(24px)",
+              transition: "opacity 0.7s ease 0.22s, transform 0.7s ease 0.22s",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", flex: 1, background: "rgba(255,255,255,0.92)", padding: "0 16px" }}>
@@ -235,118 +242,94 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
               marginBottom: 28,
             }}
           >
-            {/* ── NIKE ── */}
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0 }}>
-              <img
-                src={nikeLogo}
-                alt="Nike"
-                style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
-              />
-              <img
-                src={nikeShoe}
-                alt="Nike Hero shoe"
-                style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
-              />
-            </div>
-
-            {/* ── ADIDAS ── */}
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0 }}>
-              <img
-                src={adidasLogo}
-                alt="Adidas"
-                style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
-              />
-              <img
-                src={adidasShoe}
-                alt="Adidas Hero shoe"
-                style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
-              />
-            </div>
-
-            {/* ── PUMA ── */}
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0 }}>
-              <img
-                src={pumaLogo}
-                alt="Puma"
-                style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
-              />
-              <img
-                src={pumaShirt}
-                alt="Puma Hero T-shirt"
-                style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
-              />
-            </div>
-
-            {/* ── UNDER ARMOUR ── */}
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0 }}>
-              <img
-                src={uaLogo}
-                alt="Under Armour"
-                style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
-              />
-              <img
-                src={uaShirt}
-                alt="Under Armour Hero T-shirt"
-                style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
-              />
-            </div>
-
-            {/* ── REEBOK ── */}
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0 }}>
-              <img
-                src={reebokLogo}
-                alt="Reebok"
-                style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
-              />
-              <img
-                src={reebokShoe}
-                alt="Reebok Hero shoe"
-                style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
-              />
-            </div>
+            {([
+              { logo: nikeLogo,    logoAlt: "Nike",          img: nikeShoe,   imgAlt: "Nike Hero shoe",           delay: 0.38 },
+              { logo: adidasLogo,  logoAlt: "Adidas",        img: adidasShoe, imgAlt: "Adidas Hero shoe",         delay: 0.50 },
+              { logo: pumaLogo,    logoAlt: "Puma",          img: pumaShirt,  imgAlt: "Puma Hero T-shirt",        delay: 0.62 },
+              { logo: uaLogo,      logoAlt: "Under Armour",  img: uaShirt,    imgAlt: "Under Armour Hero T-shirt",delay: 0.74 },
+              { logo: reebokLogo,  logoAlt: "Reebok",        img: reebokShoe, imgAlt: "Reebok Hero shoe",         delay: 0.86 },
+            ] as const).map((brand) => (
+              <div
+                key={brand.logoAlt}
+                style={{
+                  display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0,
+                  opacity: heroReady ? 1 : 0,
+                  transform: heroReady ? "translateY(0)" : "translateY(32px)",
+                  transition: `opacity 0.65s ease ${brand.delay}s, transform 0.65s ease ${brand.delay}s`,
+                }}
+              >
+                <img
+                  src={brand.logo}
+                  alt={brand.logoAlt}
+                  style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
+                />
+                <img
+                  src={brand.img}
+                  alt={brand.imgAlt}
+                  style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
+                />
+              </div>
+            ))}
           </div>
 
           {/* Explore tagline */}
-          <p style={{ fontFamily: "'Anton', sans-serif", fontSize: "1.15rem", color: "#fff", fontStyle: "italic", marginBottom: 14, letterSpacing: "0.02em" }}>
+          <p
+            style={{
+              fontFamily: "'Anton', sans-serif", fontSize: "1.15rem", color: "#fff", fontStyle: "italic", marginBottom: 14, letterSpacing: "0.02em",
+              opacity: heroReady ? 1 : 0,
+              transform: heroReady ? "translateY(0)" : "translateY(20px)",
+              transition: "opacity 0.6s ease 1.0s, transform 0.6s ease 1.0s",
+            }}
+          >
             Explore the Best in Sportswear
           </p>
 
-          {/* Category tabs */}
-          <div style={{ display: "flex", justifyContent: "center", gap: 10, marginBottom: 24 }}>
-            {heroTabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveHeroTab(tab)}
-                style={{
-                  padding: "9px 28px",
-                  borderRadius: 999,
-                  border: "1px solid rgba(255,255,255,0.5)",
-                  background: activeHeroTab === tab ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.45)",
-                  color: "#fff",
-                  fontFamily: "'Anton', sans-serif",
-                  fontWeight: 400,
-                  fontSize: "1rem",
-                  letterSpacing: "0.06em",
-                  cursor: "pointer",
-                  transition: "all 0.2s",
-                  backdropFilter: "blur(4px)",
-                }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.2)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = activeHeroTab === tab ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.45)"; }}
-              >
-                {tab}
-              </button>
-            ))}
+          {/* Category tabs — each navigates to listing filtered by category */}
+          <div
+            style={{
+              display: "flex", justifyContent: "center", gap: 10, marginBottom: 24,
+              opacity: heroReady ? 1 : 0,
+              transform: heroReady ? "translateY(0)" : "translateY(18px)",
+              transition: "opacity 0.6s ease 1.15s, transform 0.6s ease 1.15s",
+            }}
+          >
+            {heroTabs.map((tab) => {
+              const categoryMap: Record<string, string> = {
+                Shoes: "Shoes",
+                Clothings: "Apparel",
+                Accessories: "Accessories",
+              };
+              const active = activeHeroTab === tab;
+              return (
+                <button
+                  key={tab}
+                  onClick={() => {
+                    setActiveHeroTab(tab);
+                    navigate("listing", { category: categoryMap[tab] });
+                  }}
+                  style={{
+                    padding: "9px 28px",
+                    borderRadius: 999,
+                    border: "1px solid rgba(255,255,255,0.5)",
+                    background: active ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.45)",
+                    color: "#fff",
+                    fontFamily: "'Anton', sans-serif",
+                    fontWeight: 400,
+                    fontSize: "1rem",
+                    letterSpacing: "0.06em",
+                    cursor: "pointer",
+                    transition: "background 0.2s",
+                    backdropFilter: "blur(4px)",
+                  }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.22)"; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = active ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.45)"; }}
+                >
+                  {tab}
+                </button>
+              );
+            })}
           </div>
 
         </div>

@@ -134,7 +134,7 @@ export default function App() {
     const commonProps = { navigate, onProductClick: handleProductClick };
     switch (navState.page) {
       case "home":
-        return <HomePage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} />;
+        return <HomePage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} heroReady={!loading} />;
       case "men":
         return <MenPage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} />;
       case "women":
@@ -187,7 +187,7 @@ export default function App() {
       <div
         style={{
           opacity: loading ? 0 : 1,
-          transition: "opacity 0.5s ease 0.1s",
+          transition: "opacity 0.6s ease",
           minHeight: "100vh",
           display: "flex",
           flexDirection: "column",
