@@ -154,7 +154,7 @@ export default function Header({
                 src={sfLogo}
                 alt="SportFusion"
                 style={{
-                  height: 75,
+                  height: 134,
                   width: "auto",
                   objectFit: "contain",
                   filter: "drop-shadow(0 0 8px rgba(124,252,137,0.25))",
