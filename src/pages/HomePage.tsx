@@ -240,7 +240,7 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
               <img
                 src={nikeLogo}
                 alt="Nike"
-                style={{ height: "clamp(20px, 2.5vw, 34px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.9, marginBottom: "clamp(8px, 1.5vw, 16px)" }}
+                style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
               />
               <img
                 src={nikeShoe}
@@ -256,7 +256,7 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
               <img
                 src={adidasLogo}
                 alt="Adidas"
-                style={{ height: "clamp(20px, 2.5vw, 34px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.9, marginBottom: "clamp(8px, 1.5vw, 16px)" }}
+                style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
               />
               <img
                 src={adidasShoe}
@@ -272,7 +272,7 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
               <img
                 src={pumaLogo}
                 alt="Puma"
-                style={{ height: "clamp(20px, 2.5vw, 34px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.9, marginBottom: "clamp(8px, 1.5vw, 16px)" }}
+                style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
               />
               <img
                 src={pumaShirt}
@@ -288,7 +288,7 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
               <img
                 src={uaLogo}
                 alt="Under Armour"
-                style={{ height: "clamp(20px, 2.5vw, 34px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.9, marginBottom: "clamp(8px, 1.5vw, 16px)" }}
+                style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
               />
               <img
                 src={uaShirt}
@@ -304,7 +304,7 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
               <img
                 src={reebokLogo}
                 alt="Reebok"
-                style={{ height: "clamp(20px, 2.5vw, 34px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.9, marginBottom: "clamp(8px, 1.5vw, 16px)" }}
+                style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
               />
               <img
                 src={reebokShoe}
@@ -351,25 +351,6 @@ export default function HomePage({ navigate, onProductClick, onAddToCart }: Prop
 
         </div>
 
-        {/* Scroll indicator */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: 24,
-            left: "50%",
-            transform: "translateX(-50%)",
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 6,
-            opacity: 0.5,
-          }}
-        >
-          <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.65rem", letterSpacing: "0.2em", color: "#fff" }}>
-            SCROLL
-          </span>
-          <div style={{ width: 1, height: 32, background: "linear-gradient(#7CFC89, transparent)" }} />
-        </div>
       </section>
 
       {/* ── TAGLINE BAND ── */}
