@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-import { products, featuredProducts, saleProducts, sportCategories, brands } from "../data/products";
+import { products, featuredProducts, saleProducts, sportCategories } from "../data/products";
 import type { Product } from "../data/products";
 import ProductCard from "../components/ProductCard";
 import heroBG from "@/imports/hero_BG.png";
@@ -14,6 +14,7 @@ import adidasLogo from "@/imports/Adidas_Hero_Logo.png";
 import pumaLogo from "@/imports/Puma_logo-removebg-preview.png";
 import uaLogo from "@/imports/Under_Armour_logo-removebg-preview.png";
 import reebokLogo from "@/imports/Rebock_logo-removebg-preview.png";
+import newBalanceLogo from "@/imports/New_Balance_logo.svg";
 
 type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder";
 
@@ -31,6 +32,14 @@ const brandLogos = [
   { name: "UNDER ARMOUR", img: null as string | null, style: { fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.78rem", letterSpacing: "0.15em", fontWeight: 700 } },
   { name: "Reebok", img: null as string | null, style: { fontFamily: "'Anton', sans-serif", fontSize: "1.3rem", fontStyle: "italic", letterSpacing: "0.04em" } },
 ];
+
+const topBrandLogos = [
+  { name: "Adidas", img: adidasLogo, className: "top-brand-logo-adidas" },
+  { name: "Puma", img: pumaLogo, className: "top-brand-logo-puma" },
+  { name: "Under Armour", img: uaLogo, className: "top-brand-logo-ua" },
+  { name: "Reebok", img: reebokLogo, className: "top-brand-logo-reebok" },
+  { name: "New Balance", img: newBalanceLogo, className: "top-brand-logo-new-balance" },
+] as const;
 
 const whyChoose = [
   {
@@ -412,41 +421,32 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, heroRe
               }}
               className="marquee-track"
             >
-              {[...brands, ...brands].map((b, i) => (
+              {[...topBrandLogos, ...topBrandLogos].map((brand, i) => (
                 <button
-                  key={`${b.id}-${i}`}
+                  key={`${brand.name}-${i}`}
                   onClick={() => navigate("brands")}
+                  aria-label={`View ${brand.name}`}
                   style={{
                     display: "flex",
-                    flexDirection: "column",
                     alignItems: "center",
                     justifyContent: "center",
-                    gap: 6,
-                    padding: "20px 48px",
+                    height: 84,
+                    padding: "0 48px",
                     borderRight: "1px solid rgba(255,255,255,0.06)",
                     background: "none",
                     border: "none",
                     cursor: "pointer",
                     transition: "all 0.2s",
-                    minWidth: 180,
+                    minWidth: 220,
                   }}
                   onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(53,148,61,0.08)"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "none"; }}
                 >
-                  <span
-                    style={{
-                      fontFamily: "'Anton', sans-serif",
-                      fontSize: "1.4rem",
-                      color: "rgba(255,255,255,0.7)",
-                      letterSpacing: "0.06em",
-                      transition: "color 0.2s",
-                    }}
-                  >
-                    {b.name.toUpperCase()}
-                  </span>
-                  <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.65rem", color: "rgba(255,255,255,0.3)", letterSpacing: "0.1em" }}>
-                    {b.productCount} PRODUCTS
-                  </span>
+                  <img
+                    className={`top-brand-logo ${brand.className}`}
+                    src={brand.img}
+                    alt={brand.name}
+                  />
                 </button>
               ))}
             </div>
