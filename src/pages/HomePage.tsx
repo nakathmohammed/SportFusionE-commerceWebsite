@@ -230,48 +230,51 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, heroRe
             </button>
           </form>
 
-          {/* ── FIVE BRAND BLOCKS in one horizontal row ── */}
-          {/* Each block: logo on top, product image below — all five side-by-side */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "flex-end",
-              gap: "clamp(12px, 3vw, 40px)",
-              width: "100%",
-              marginBottom: 28,
-            }}
-          >
-            {([
-              { logo: nikeLogo,    logoAlt: "Nike",          img: nikeShoe,   imgAlt: "Nike Hero shoe",           delay: 0.38 },
-              { logo: adidasLogo,  logoAlt: "Adidas",        img: adidasShoe, imgAlt: "Adidas Hero shoe",         delay: 0.50 },
-              { logo: pumaLogo,    logoAlt: "Puma",          img: pumaShirt,  imgAlt: "Puma Hero T-shirt",        delay: 0.62 },
-              { logo: uaLogo,      logoAlt: "Under Armour",  img: uaShirt,    imgAlt: "Under Armour Hero T-shirt",delay: 0.74 },
-              { logo: reebokLogo,  logoAlt: "Reebok",        img: reebokShoe, imgAlt: "Reebok Hero shoe",         delay: 0.86 },
-            ] as const).map((brand) => (
-              <div
-                key={brand.logoAlt}
-                style={{
-                  display: "flex", flexDirection: "column", alignItems: "center", flex: 1, minWidth: 0,
-                  opacity: heroReady ? 1 : 0,
-                  transform: heroReady ? "translateY(0)" : "translateY(32px)",
-                  transition: `opacity 0.65s ease ${brand.delay}s, transform 0.65s ease ${brand.delay}s`,
-                }}
-              >
-                <img
-                  src={brand.logo}
-                  alt={brand.logoAlt}
-                  style={{ height: "clamp(36px, 5vw, 64px)", objectFit: "contain", filter: "brightness(0) invert(1)", opacity: 0.92, marginBottom: "clamp(10px, 2vw, 20px)" }}
-                />
-                <img
-                  src={brand.img}
-                  alt={brand.imgAlt}
-                  style={{ width: "100%", maxHeight: "clamp(130px, 18vw, 240px)", objectFit: "contain", filter: "drop-shadow(0 16px 32px rgba(0,0,0,0.85))", transition: "transform 0.3s ease" }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "scale(1.06) translateY(-6px)"; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; }}
-                />
-              </div>
-            ))}
+          {/* ── BRAND LEADERBOARD ── */}
+          <div className="hero-showcase">
+            <div className="hero-brand-row">
+              {([
+                { logo: nikeLogo, logoAlt: "Nike", delay: 0.38 },
+                { logo: adidasLogo, logoAlt: "Adidas", delay: 0.50 },
+                { logo: pumaLogo, logoAlt: "Puma", delay: 0.62 },
+                { logo: uaLogo, logoAlt: "Under Armour", delay: 0.74 },
+                { logo: reebokLogo, logoAlt: "Reebok", delay: 0.86 },
+              ] as const).map((brand) => (
+                <div
+                  className="hero-brand-logo"
+                  key={brand.logoAlt}
+                  style={{
+                    opacity: heroReady ? 1 : 0,
+                    transform: heroReady ? "translateY(0)" : "translateY(24px)",
+                    transition: `opacity 0.65s ease ${brand.delay}s, transform 0.65s ease ${brand.delay}s`,
+                  }}
+                >
+                  <img src={brand.logo} alt={brand.logoAlt} />
+                </div>
+              ))}
+            </div>
+
+            <div className="hero-product-stage">
+              {([
+                { className: "hero-product-nike", img: nikeShoe, imgAlt: "Nike Hero shoe", delay: 0.46 },
+                { className: "hero-product-adidas", img: adidasShoe, imgAlt: "Adidas Hero shoe", delay: 0.58 },
+                { className: "hero-product-puma", img: pumaShirt, imgAlt: "Puma Hero T-shirt", delay: 0.70 },
+                { className: "hero-product-ua", img: uaShirt, imgAlt: "Under Armour Hero T-shirt", delay: 0.82 },
+                { className: "hero-product-reebok", img: reebokShoe, imgAlt: "Reebok Hero shoe", delay: 0.94 },
+              ] as const).map((product) => (
+                <div
+                  className={`hero-product ${product.className}`}
+                  key={product.imgAlt}
+                  style={{
+                    opacity: heroReady ? 1 : 0,
+                    transform: heroReady ? "translateY(0)" : "translateY(36px)",
+                    transition: `opacity 0.7s ease ${product.delay}s, transform 0.7s ease ${product.delay}s`,
+                  }}
+                >
+                  <img src={product.img} alt={product.imgAlt} />
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Explore tagline */}

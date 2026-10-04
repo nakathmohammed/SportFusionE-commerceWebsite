@@ -143,6 +143,142 @@ body {
   background: radial-gradient(ellipse at center top, rgba(49,71,41,0.4) 0%, rgba(0,0,0,0.85) 70%);
 }
 
+.hero-showcase {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.hero-brand-row {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  width: 100%;
+}
+
+.hero-brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.hero-brand-logo img {
+  width: auto;
+  max-width: 100%;
+  height: clamp(36px, 5vw, 64px);
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+
+.hero-product-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(190px, 24vw, 285px);
+  margin-top: clamp(-18px, -1.4vw, -8px);
+}
+
+.hero-product {
+  position: absolute;
+  bottom: 0;
+  aspect-ratio: 3 / 2;
+  pointer-events: none;
+}
+
+.hero-product img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(0,0,0,0.75));
+  -webkit-mask-image: radial-gradient(ellipse 66% 60% at 50% 53%, #000 58%, rgba(0,0,0,0.88) 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 66% 60% at 50% 53%, #000 58%, rgba(0,0,0,0.88) 72%, transparent 100%);
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.hero-product:hover img {
+  transform: translateY(-6px) scale(1.035);
+  filter: drop-shadow(0 24px 28px rgba(0,0,0,0.82));
+}
+
+.hero-product-nike {
+  left: -1%;
+  width: 31%;
+  z-index: 3;
+}
+
+.hero-product-adidas {
+  left: 17%;
+  bottom: -2%;
+  width: 32%;
+  z-index: 4;
+}
+
+.hero-product-puma {
+  left: 35%;
+  bottom: 1%;
+  width: 32%;
+  z-index: 7;
+}
+
+.hero-product-ua {
+  left: 51%;
+  bottom: -1%;
+  width: 31%;
+  z-index: 6;
+}
+
+.hero-product-reebok {
+  right: -1%;
+  bottom: -2%;
+  width: 32%;
+  z-index: 3;
+}
+
+@media (max-width: 700px) {
+  .hero-showcase {
+    width: calc(100% + 44px);
+    margin-inline: -22px;
+    margin-bottom: 12px;
+  }
+
+  .hero-brand-logo img {
+    height: clamp(30px, 9vw, 44px);
+  }
+
+  .hero-product-stage {
+    height: clamp(135px, 37vw, 190px);
+    margin-top: -10px;
+  }
+
+  .hero-product-nike {
+    left: -3%;
+    width: 34%;
+  }
+
+  .hero-product-adidas {
+    left: 15%;
+    width: 35%;
+  }
+
+  .hero-product-puma {
+    left: 34%;
+    width: 35%;
+  }
+
+  .hero-product-ua {
+    left: 50%;
+    width: 34%;
+  }
+
+  .hero-product-reebok {
+    right: -3%;
+    width: 35%;
+  }
+}
+
 .product-img-hover {
   transition: transform 0.4s ease;
 }
