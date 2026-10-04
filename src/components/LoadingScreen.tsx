@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import sfLogo from "@/imports/SPORTFUSION_LOGO2-1.png";
+import SportFusionLogo from "./SportFusionLogo";
 
 interface Props {
   onComplete: () => void;
@@ -68,19 +68,17 @@ export default function LoadingScreen({ onComplete }: Props) {
           opacity: 0,
         }}
       >
-        <img
-          src={sfLogo}
-          alt="SportFusion"
+        <div
           style={{
-            width: "clamp(220px, 40vw, 320px)",
-            objectFit: "contain",
             filter:
               phase === "logo" || phase === "fade"
                 ? "drop-shadow(0 0 24px rgba(124,252,137,0.5))"
                 : "drop-shadow(0 0 8px rgba(124,252,137,0.2))",
             transition: "filter 0.6s ease",
           }}
-        />
+        >
+          <SportFusionLogo variant="loading" />
+        </div>
       </div>
 
       {/* Loading bar */}

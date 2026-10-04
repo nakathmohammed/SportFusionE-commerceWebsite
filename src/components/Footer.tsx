@@ -1,4 +1,4 @@
-import sfLogo from "@/imports/SPORTFUSION_LOGO2-1.png";
+import SportFusionLogo from "./SportFusionLogo";
 
 type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder";
 
@@ -29,16 +29,7 @@ export default function Footer({ navigate }: Props) {
           {/* Brand */}
           <div>
             <div style={{ marginBottom: 16 }}>
-              <img
-                src={sfLogo}
-                alt="SportFusion"
-                style={{
-                  height: 48,
-                  width: "auto",
-                  objectFit: "contain",
-                  filter: "drop-shadow(0 0 8px rgba(124,252,137,0.2))",
-                }}
-              />
+              <SportFusionLogo variant="footer" />
             </div>
             <p
               style={{

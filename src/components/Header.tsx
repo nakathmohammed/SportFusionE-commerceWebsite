@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react"
 import { brands } from "../data/products"
-import sfLogo from "@/imports/SPORTFUSION_LOGO2-1.png"
+import SportFusionLogo from "./SportFusionLogo"
 
 type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder"
 
@@ -150,16 +150,7 @@ export default function Header({
                 cursor: "pointer",
               }}
             >
-              <img
-                src={sfLogo}
-                alt="SportFusion"
-                style={{
-                  height: 134,
-                  width: "auto",
-                  objectFit: "contain",
-                  filter: "drop-shadow(0 0 8px rgba(124,252,137,0.25))",
-                }}
-              />
+              <SportFusionLogo variant="header" />
             </button>
 
             {/* Desktop nav */}

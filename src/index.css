@@ -175,12 +175,26 @@ body {
   opacity: 0.92;
 }
 
+.hero-brand-nike img {
+  transform: scale(1.42);
+}
+
+.hero-brand-adidas img {
+  transform: scale(0.96);
+}
+
+.hero-brand-puma img {
+  transform: scale(1.34);
+}
+
 .hero-brand-ua img {
+  width: 62%;
   object-fit: cover;
   object-position: center 51%;
 }
 
 .hero-brand-reebok img {
+  width: 66%;
   object-fit: cover;
   object-position: center 52%;
 }
@@ -213,6 +227,11 @@ body {
 .hero-product:hover img {
   transform: translateY(-6px) scale(1.035);
   filter: drop-shadow(0 24px 28px rgba(0,0,0,0.82));
+}
+
+.hero-product-nike img,
+.hero-product-adidas img {
+  transform: scale(0.92);
 }
 
 .hero-product-nike {
@@ -306,8 +325,73 @@ body {
   background: linear-gradient(135deg, #E31837, #FF4757);
 }
 
-.sf-logo-sport { color: #ffffff; font-family: 'Anton', sans-serif; font-style: italic; letter-spacing: 0.02em; }
-.sf-logo-fusion { color: #7CFC89; font-family: 'Anton', sans-serif; font-style: italic; letter-spacing: 0.02em; }
+.sportfusion-logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sportfusion-logo img {
+  display: block;
+  object-fit: contain;
+}
+
+.sportfusion-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 0.9;
+  transform: skewX(-8deg);
+}
+
+.sportfusion-logo-header {
+  gap: 5px;
+}
+
+.sportfusion-logo-header img {
+  width: 44px;
+  height: 44px;
+}
+
+.sportfusion-logo-header .sportfusion-wordmark {
+  font-size: 1.28rem;
+}
+
+.sportfusion-logo-loading {
+  gap: 10px;
+}
+
+.sportfusion-logo-loading img {
+  width: clamp(72px, 11vw, 92px);
+  height: clamp(72px, 11vw, 92px);
+}
+
+.sportfusion-logo-loading .sportfusion-wordmark {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+.sportfusion-logo-footer {
+  gap: 5px;
+}
+
+.sportfusion-logo-footer img {
+  width: 42px;
+  height: 42px;
+}
+
+.sportfusion-logo-footer .sportfusion-wordmark {
+  font-size: 1.2rem;
+}
+
+.sf-logo-sport,
+.sf-logo-fusion {
+  font-family: 'Anton', sans-serif;
+  font-style: italic;
+  letter-spacing: -0.015em;
+}
+
+.sf-logo-sport { color: #ffffff; }
+.sf-logo-fusion { color: #7CFC89; }
 
 @keyframes badgePop {
   0% { transform: scale(1); }
