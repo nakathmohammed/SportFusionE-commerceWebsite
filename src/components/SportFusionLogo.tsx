@@ -12,9 +12,15 @@ export default function SportFusionLogo({ variant }: Props) {
       aria-label="SportFusion"
     >
       <img src={symbol} alt="" />
-      <span className="sportfusion-wordmark" aria-hidden="true">
-        <span className="sf-logo-sport">SPORT</span>
-        <span className="sf-logo-fusion">FUSION</span>
+      <span className="sportfusion-copy" aria-hidden="true">
+        <span className="sportfusion-wordmark">
+          <span className="sf-logo-sport">SPORT</span>
+          <span className="sf-logo-fusion">FUSION</span>
+        </span>
+        <span className="sportfusion-rule" />
+        <span className="sportfusion-tagline">
+          Multiple Brands. One Destination.
+        </span>
       </span>
     </div>
   );

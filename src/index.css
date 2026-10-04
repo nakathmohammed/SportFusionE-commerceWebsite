@@ -336,12 +336,41 @@ body {
   object-fit: contain;
 }
 
+.sportfusion-copy {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  white-space: nowrap;
+}
+
 .sportfusion-wordmark {
   display: inline-flex;
   align-items: baseline;
   white-space: nowrap;
-  line-height: 0.9;
+  line-height: 0.82;
   transform: skewX(-8deg);
+}
+
+.sportfusion-rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 3px;
+  background: rgba(255,255,255,0.92);
+}
+
+.sportfusion-tagline {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+  color: #fff;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: -0.035em;
 }
 
 .sportfusion-logo-header {
@@ -357,6 +386,10 @@ body {
   font-size: 1.28rem;
 }
 
+.sportfusion-logo-header .sportfusion-tagline {
+  font-size: 0.36rem;
+}
+
 .sportfusion-logo-loading {
   gap: 10px;
 }
@@ -370,6 +403,15 @@ body {
   font-size: clamp(2.2rem, 6vw, 3.6rem);
 }
 
+.sportfusion-logo-loading .sportfusion-tagline {
+  font-size: clamp(0.62rem, 1.45vw, 0.92rem);
+}
+
+.sportfusion-logo-loading .sportfusion-rule {
+  height: 2px;
+  margin-top: 5px;
+}
+
 .sportfusion-logo-footer {
   gap: 5px;
 }
@@ -381,6 +423,10 @@ body {
 
 .sportfusion-logo-footer .sportfusion-wordmark {
   font-size: 1.2rem;
+}
+
+.sportfusion-logo-footer .sportfusion-tagline {
+  font-size: 0.34rem;
 }
 
 .sf-logo-sport,
