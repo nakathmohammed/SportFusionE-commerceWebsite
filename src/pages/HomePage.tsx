@@ -237,15 +237,18 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, heroRe
           <div className="hero-showcase">
             <div className="hero-brand-row">
               {([
-                { className: "hero-brand-nike", logo: nikeLogo, logoAlt: "Nike", delay: 0.38 },
-                { className: "hero-brand-adidas", logo: adidasLogo, logoAlt: "Adidas", delay: 0.50 },
-                { className: "hero-brand-puma", logo: pumaLogo, logoAlt: "Puma", delay: 0.62 },
-                { className: "hero-brand-ua", logo: uaLogo, logoAlt: "Under Armour", delay: 0.74 },
-                { className: "hero-brand-reebok", logo: reebokLogo, logoAlt: "Reebok", delay: 0.86 },
+                { className: "hero-brand-nike", brand: "Nike", logo: nikeLogo, logoAlt: "Nike", delay: 0.38 },
+                { className: "hero-brand-adidas", brand: "Adidas", logo: adidasLogo, logoAlt: "Adidas", delay: 0.50 },
+                { className: "hero-brand-puma", brand: "Puma", logo: pumaLogo, logoAlt: "Puma", delay: 0.62 },
+                { className: "hero-brand-ua", brand: "Under Armour", logo: uaLogo, logoAlt: "Under Armour", delay: 0.74 },
+                { className: "hero-brand-reebok", brand: "Reebok", logo: reebokLogo, logoAlt: "Reebok", delay: 0.86 },
               ] as const).map((brand) => (
-                <div
+                <button
+                  type="button"
                   className={`hero-brand-logo ${brand.className}`}
                   key={brand.logoAlt}
+                  onClick={() => navigate("listing", { brand: brand.brand })}
+                  aria-label={`Shop ${brand.brand}`}
                   style={{
                     opacity: heroReady ? 1 : 0,
                     transform: heroReady ? "translateY(0)" : "translateY(24px)",
@@ -253,21 +256,24 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, heroRe
                   }}
                 >
                   <img src={brand.logo} alt={brand.logoAlt} />
-                </div>
+                </button>
               ))}
             </div>
 
             <div className="hero-product-stage">
               {([
-                { className: "hero-product-nike", img: nikeShoe, imgAlt: "Nike Hero shoe", delay: 0.46 },
-                { className: "hero-product-adidas", img: adidasShoe, imgAlt: "Adidas Hero shoe", delay: 0.58 },
-                { className: "hero-product-puma", img: pumaShirt, imgAlt: "Puma Hero T-shirt", delay: 0.70 },
-                { className: "hero-product-ua", img: uaShirt, imgAlt: "Under Armour Hero T-shirt", delay: 0.82 },
-                { className: "hero-product-reebok", img: reebokShoe, imgAlt: "Reebok Hero shoe", delay: 0.94 },
+                { className: "hero-product-nike", brand: "Nike", img: nikeShoe, imgAlt: "Nike Hero shoe", delay: 0.46 },
+                { className: "hero-product-adidas", brand: "Adidas", img: adidasShoe, imgAlt: "Adidas Hero shoe", delay: 0.58 },
+                { className: "hero-product-puma", brand: "Puma", img: pumaShirt, imgAlt: "Puma Hero T-shirt", delay: 0.70 },
+                { className: "hero-product-ua", brand: "Under Armour", img: uaShirt, imgAlt: "Under Armour Hero T-shirt", delay: 0.82 },
+                { className: "hero-product-reebok", brand: "Reebok", img: reebokShoe, imgAlt: "Reebok Hero shoe", delay: 0.94 },
               ] as const).map((product) => (
-                <div
+                <button
+                  type="button"
                   className={`hero-product ${product.className}`}
                   key={product.imgAlt}
+                  onClick={() => navigate("listing", { brand: product.brand })}
+                  aria-label={`Shop ${product.brand}`}
                   style={{
                     opacity: heroReady ? 1 : 0,
                     transform: heroReady ? "translateY(0)" : "translateY(36px)",
@@ -275,7 +281,7 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, heroRe
                   }}
                 >
                   <img src={product.img} alt={product.imgAlt} />
-                </div>
+                </button>
               ))}
             </div>
           </div>
