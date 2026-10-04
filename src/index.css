@@ -429,16 +429,19 @@ body {
 }
 
 .sportfusion-logo-header img {
-  width: 54px;
-  height: 54px;
+  width: 58px;
+  height: 58px;
 }
 
 .sportfusion-logo-header .sportfusion-wordmark {
-  font-size: 1.05rem;
+  font-size: 0.98rem;
 }
 
 .sportfusion-logo-header .sportfusion-tagline {
-  font-size: 0.43rem;
+  width: 100%;
+  font-size: 0.4rem;
+  transform: scaleX(0.78);
+  transform-origin: center top;
 }
 
 .sportfusion-logo-loading {
