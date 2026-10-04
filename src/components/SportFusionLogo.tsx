@@ -17,7 +17,14 @@ export default function SportFusionLogo({ variant }: Props) {
           <span className="sf-logo-sport">SPORT</span>
           <span className="sf-logo-fusion">FUSION</span>
         </span>
-        <span className="sportfusion-rule" />
+        <svg
+          className="sportfusion-rule"
+          viewBox="0 0 100 6"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M1 2.2C27 1.1 70 1.25 99 3.9" />
+        </svg>
         <span className="sportfusion-tagline">
           Multiple Brands. One Destination.
         </span>

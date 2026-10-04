@@ -355,9 +355,17 @@ body {
 .sportfusion-rule {
   display: block;
   width: 100%;
-  height: 1px;
-  margin-top: 3px;
-  background: rgba(255,255,255,0.92);
+  height: 5px;
+  margin-top: 2px;
+  overflow: visible;
+}
+
+.sportfusion-rule path {
+  fill: none;
+  stroke: rgba(255,255,255,0.94);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 
 .sportfusion-tagline {
@@ -387,7 +395,7 @@ body {
 }
 
 .sportfusion-logo-header .sportfusion-tagline {
-  font-size: 0.36rem;
+  font-size: 0.43rem;
 }
 
 .sportfusion-logo-loading {
@@ -404,12 +412,12 @@ body {
 }
 
 .sportfusion-logo-loading .sportfusion-tagline {
-  font-size: clamp(0.62rem, 1.45vw, 0.92rem);
+  font-size: clamp(0.72rem, 1.55vw, 1rem);
 }
 
 .sportfusion-logo-loading .sportfusion-rule {
-  height: 2px;
-  margin-top: 5px;
+  height: 8px;
+  margin-top: 3px;
 }
 
 .sportfusion-logo-footer {
@@ -426,7 +434,7 @@ body {
 }
 
 .sportfusion-logo-footer .sportfusion-tagline {
-  font-size: 0.34rem;
+  font-size: 0.4rem;
 }
 
 .sf-logo-sport,
