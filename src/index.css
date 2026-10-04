@@ -425,23 +425,25 @@ body {
 }
 
 .sportfusion-logo-header {
-  gap: 5px;
+  width: 200px;
+  height: 43px;
 }
 
-.sportfusion-logo-header img {
-  width: 58px;
-  height: 58px;
+.sportfusion-reference-crop {
+  position: relative;
+  display: block;
+  width: 200px;
+  height: 43px;
+  overflow: hidden;
 }
 
-.sportfusion-logo-header .sportfusion-wordmark {
-  font-size: 0.98rem;
-}
-
-.sportfusion-logo-header .sportfusion-tagline {
-  width: 100%;
-  font-size: 0.4rem;
-  transform: scaleX(0.78);
-  transform-origin: center top;
+.sportfusion-logo-header .sportfusion-reference-art {
+  position: absolute;
+  left: -57px;
+  top: -76px;
+  width: 322px;
+  height: 215px;
+  max-width: none;
 }
 
 .sportfusion-logo-loading {

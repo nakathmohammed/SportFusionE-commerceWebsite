@@ -1,10 +1,29 @@
 import symbol from "@/imports/SPORTFUSION_S_SYMBOL.png";
+import fullReference from "@/imports/SPORTFUSION_FULL_REFERENCE.png";
 
 interface Props {
   variant: "header" | "loading" | "footer";
 }
 
 export default function SportFusionLogo({ variant }: Props) {
+  if (variant === "header") {
+    return (
+      <div
+        className="sportfusion-logo sportfusion-logo-header"
+        role="img"
+        aria-label="SportFusion"
+      >
+        <span className="sportfusion-reference-crop">
+          <img
+            className="sportfusion-reference-art"
+            src={fullReference}
+            alt=""
+          />
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div
       className={`sportfusion-logo sportfusion-logo-${variant}`}
