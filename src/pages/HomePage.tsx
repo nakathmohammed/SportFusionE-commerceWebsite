@@ -82,9 +82,12 @@ const whyChoose = [
 
 export default function HomePage({ navigate, onProductClick, onAddToCart, heroReady = true }: Props) {
   const [activeBrandFilter, setActiveBrandFilter] = useState("All");
-  const [activeHeroTab, setActiveHeroTab] = useState("Shoes");
   const [heroBannerIdx, setHeroBannerIdx] = useState(0);
-  const heroTabs = ["Shoes", "Clothings", "Accessories"];
+  const heroTabs = [
+    { label: "Shoes", category: "Shoes" },
+    { label: "Clothing", category: "Apparel" },
+    { label: "Accessories", category: "Accessories" },
+  ];
   const brandFilters = ["All", "Nike", "Adidas", "Puma", "Under Armour", "Reebok"];
 
   const brandsReveal = useScrollReveal();
@@ -298,25 +301,16 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, heroRe
               transition: "opacity 0.6s ease 1.15s, transform 0.6s ease 1.15s",
             }}
           >
-            {heroTabs.map((tab) => {
-              const categoryMap: Record<string, string> = {
-                Shoes: "Shoes",
-                Clothings: "Apparel",
-                Accessories: "Accessories",
-              };
-              const active = activeHeroTab === tab;
+            {heroTabs.map(({ label, category }) => {
               return (
                 <button
-                  key={tab}
-                  onClick={() => {
-                    setActiveHeroTab(tab);
-                    navigate("listing", { category: categoryMap[tab] });
-                  }}
+                  key={label}
+                  onClick={() => navigate("listing", { category })}
                   style={{
                     padding: "9px 28px",
                     borderRadius: 999,
                     border: "1px solid rgba(255,255,255,0.5)",
-                    background: active ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.45)",
+                    background: "rgba(0,0,0,0.45)",
                     color: "#fff",
                     fontFamily: "'Anton', sans-serif",
                     fontWeight: 400,
@@ -327,9 +321,9 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, heroRe
                     backdropFilter: "blur(4px)",
                   }}
                   onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.22)"; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = active ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.45)"; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(0,0,0,0.45)"; }}
                 >
-                  {tab}
+                  {label}
                 </button>
               );
             })}
