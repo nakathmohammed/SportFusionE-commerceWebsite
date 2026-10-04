@@ -10,7 +10,7 @@ import pumaShirt from "@/imports/Puma_Hero_T_Shirt.png";
 import uaShirt from "@/imports/Under_Armour_Hero_Tshirt.png";
 import reebokShoe from "@/imports/Rebock_Hero_Shoe.png";
 import nikeLogo from "@/imports/Nike_logo-removebg-preview.png";
-import adidasLogo from "@/imports/Addidas_logo-removebg-preview.png";
+import adidasLogo from "@/imports/Adidas_Hero_Logo.png";
 import pumaLogo from "@/imports/Puma_logo-removebg-preview.png";
 import uaLogo from "@/imports/Under_Armour_logo-removebg-preview.png";
 import reebokLogo from "@/imports/Rebock_logo-removebg-preview.png";
