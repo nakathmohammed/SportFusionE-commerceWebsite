@@ -155,6 +155,7 @@ body {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
   width: 100%;
+  height: clamp(76px, 8vw, 94px);
 }
 
 .hero-brand-logo {
@@ -165,19 +166,43 @@ body {
 }
 
 .hero-brand-logo img {
-  width: auto;
-  max-width: 100%;
-  height: clamp(36px, 5vw, 64px);
+  display: block;
+  width: 100%;
+  height: clamp(76px, 8vw, 94px);
   object-fit: contain;
   filter: brightness(0) invert(1);
   opacity: 0.92;
 }
 
+.hero-brand-nike img {
+  width: 82%;
+}
+
+.hero-brand-adidas img {
+  width: 68%;
+}
+
+.hero-brand-puma img {
+  width: 82%;
+}
+
+.hero-brand-ua img {
+  width: 80%;
+  object-fit: cover;
+  object-position: center 51%;
+}
+
+.hero-brand-reebok img {
+  width: 84%;
+  object-fit: cover;
+  object-position: center 52%;
+}
+
 .hero-product-stage {
   position: relative;
   width: 100%;
-  height: clamp(190px, 24vw, 285px);
-  margin-top: clamp(-18px, -1.4vw, -8px);
+  height: clamp(210px, 25vw, 300px);
+  margin-top: clamp(-24px, -1.8vw, -12px);
 }
 
 .hero-product {
@@ -204,36 +229,37 @@ body {
 }
 
 .hero-product-nike {
-  left: -1%;
-  width: 31%;
-  z-index: 3;
-}
-
-.hero-product-adidas {
-  left: 17%;
+  left: -7%;
   bottom: -2%;
-  width: 32%;
+  width: 34%;
   z-index: 4;
 }
 
+.hero-product-adidas {
+  left: 12.5%;
+  bottom: -3%;
+  width: 35%;
+  z-index: 5;
+}
+
 .hero-product-puma {
-  left: 35%;
+  left: 31.5%;
   bottom: 1%;
-  width: 32%;
-  z-index: 7;
+  width: 37%;
+  z-index: 8;
 }
 
 .hero-product-ua {
-  left: 51%;
+  left: 53%;
   bottom: -1%;
-  width: 31%;
+  width: 34%;
   z-index: 6;
 }
 
 .hero-product-reebok {
-  right: -1%;
-  bottom: -2%;
-  width: 32%;
+  right: -6.5%;
+  bottom: -3%;
+  width: 33%;
   z-index: 3;
 }
 
@@ -245,37 +271,37 @@ body {
   }
 
   .hero-brand-logo img {
-    height: clamp(30px, 9vw, 44px);
+    height: clamp(58px, 15vw, 72px);
   }
 
   .hero-product-stage {
-    height: clamp(135px, 37vw, 190px);
-    margin-top: -10px;
+    height: clamp(150px, 39vw, 200px);
+    margin-top: -16px;
   }
 
   .hero-product-nike {
-    left: -3%;
-    width: 34%;
+    left: -8%;
+    width: 36%;
   }
 
   .hero-product-adidas {
-    left: 15%;
-    width: 35%;
+    left: 11.5%;
+    width: 37%;
   }
 
   .hero-product-puma {
-    left: 34%;
-    width: 35%;
+    left: 30.5%;
+    width: 39%;
   }
 
   .hero-product-ua {
-    left: 50%;
-    width: 34%;
+    left: 52%;
+    width: 36%;
   }
 
   .hero-product-reebok {
-    right: -3%;
-    width: 35%;
+    right: -8%;
+    width: 36%;
   }
 }
 

@@ -234,14 +234,14 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, heroRe
           <div className="hero-showcase">
             <div className="hero-brand-row">
               {([
-                { logo: nikeLogo, logoAlt: "Nike", delay: 0.38 },
-                { logo: adidasLogo, logoAlt: "Adidas", delay: 0.50 },
-                { logo: pumaLogo, logoAlt: "Puma", delay: 0.62 },
-                { logo: uaLogo, logoAlt: "Under Armour", delay: 0.74 },
-                { logo: reebokLogo, logoAlt: "Reebok", delay: 0.86 },
+                { className: "hero-brand-nike", logo: nikeLogo, logoAlt: "Nike", delay: 0.38 },
+                { className: "hero-brand-adidas", logo: adidasLogo, logoAlt: "Adidas", delay: 0.50 },
+                { className: "hero-brand-puma", logo: pumaLogo, logoAlt: "Puma", delay: 0.62 },
+                { className: "hero-brand-ua", logo: uaLogo, logoAlt: "Under Armour", delay: 0.74 },
+                { className: "hero-brand-reebok", logo: reebokLogo, logoAlt: "Reebok", delay: 0.86 },
               ] as const).map((brand) => (
                 <div
-                  className="hero-brand-logo"
+                  className={`hero-brand-logo ${brand.className}`}
                   key={brand.logoAlt}
                   style={{
                     opacity: heroReady ? 1 : 0,
