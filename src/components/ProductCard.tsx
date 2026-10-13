@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Product } from "../data/products";
+import { useWishlist } from "../contexts/WishlistContext";
 
 interface Props {
   product: Product;
@@ -9,8 +10,9 @@ interface Props {
 
 export default function ProductCard({ product, onClick, onAddToCart }: Props) {
   const [hovered, setHovered] = useState(false);
-  const [wishlisted, setWishlisted] = useState(false);
   const [quickAdded, setQuickAdded] = useState(false);
+  const { isWishlisted, toggleWishlist } = useWishlist();
+  const wishlisted = isWishlisted(product.id);
 
   const discount = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
@@ -101,8 +103,9 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
         <button
           onClick={(e) => {
             e.stopPropagation();
-            setWishlisted(!wishlisted);
+            toggleWishlist(product);
           }}
+          aria-label={wishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
           style={{
             position: "absolute",
             top: 10,
@@ -116,7 +119,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
             alignItems: "center",
             justifyContent: "center",
             cursor: "pointer",
-            opacity: hovered ? 1 : 0,
+            opacity: hovered || wishlisted ? 1 : 0,
             transition: "opacity 0.2s",
             color: wishlisted ? "#E31837" : "#fff",
           }}

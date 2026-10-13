@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useMemo } from "react";
 import { brands, products, Product } from "./data/products";
 import LoadingScreen from "./components/LoadingScreen";
 import Header from "./components/Header";
@@ -6,6 +6,9 @@ import Footer from "./components/Footer";
 import CartDrawer from "./components/CartDrawer";
 import Toast, { ToastMessage } from "./components/Toast";
 import BackToTop from "./components/BackToTop";
+import WishlistDrawer from "./components/WishlistDrawer";
+import AccountPanel from "./components/AccountPanel";
+import { WishlistProvider } from "./contexts/WishlistContext";
 import HomePage from "./pages/HomePage";
 import MenPage from "./pages/MenPage";
 import WomenPage from "./pages/WomenPage";
@@ -117,8 +120,17 @@ export default function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
 
-  // Wishlist count (UI only)
-  const [wishlistCount, setWishlistCount] = useState(0);
+  // Shared, persistent wishlist
+  const [wishlistIds, setWishlistIds] = useState<Set<number>>(() => {
+    try {
+      const stored = JSON.parse(window.localStorage.getItem("sportfusion-wishlist") ?? "[]");
+      return new Set(Array.isArray(stored) ? stored.filter((id) => typeof id === "number") : []);
+    } catch {
+      return new Set();
+    }
+  });
+  const [wishlistOpen, setWishlistOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
 
   // Toasts
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -131,6 +143,43 @@ export default function App() {
   const dismissToast = useCallback((id: number) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem("sportfusion-wishlist", JSON.stringify(Array.from(wishlistIds)));
+  }, [wishlistIds]);
+
+  const toggleWishlist = useCallback((product: Product) => {
+    const next = new Set(wishlistIds);
+    const removing = next.has(product.id);
+    if (removing) next.delete(product.id);
+    else next.add(product.id);
+    setWishlistIds(next);
+    addToast(
+      `${product.name} ${removing ? "removed from" : "added to"} wishlist`,
+      removing ? "info" : "success",
+      product.image
+    );
+  }, [addToast, wishlistIds]);
+
+  const removeFromWishlist = useCallback((product: Product) => {
+    if (!wishlistIds.has(product.id)) return;
+    const next = new Set(wishlistIds);
+    next.delete(product.id);
+    setWishlistIds(next);
+    addToast(`${product.name} removed from wishlist`, "info", product.image);
+  }, [addToast, wishlistIds]);
+
+  const wishlistItems = useMemo(
+    () => products.filter((product) => wishlistIds.has(product.id)),
+    [wishlistIds]
+  );
+
+  const wishlistValue = useMemo(() => ({
+    items: wishlistItems,
+    isWishlisted: (productId: number) => wishlistIds.has(productId),
+    toggleWishlist,
+    removeFromWishlist,
+  }), [wishlistIds, wishlistItems, toggleWishlist, removeFromWishlist]);
 
   const navigate = useCallback((page: Page, opts?: Record<string, unknown>) => {
     setNavState({ page, opts });
@@ -207,7 +256,7 @@ export default function App() {
     const commonProps = { navigate, onProductClick: handleProductClick };
     switch (navState.page) {
       case "home":
-        return <HomePage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} heroReady={!loading} />;
+        return <HomePage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} onSearchSubmit={handleSearchSubmit} heroReady={!loading} />;
       case "men":
         return <MenPage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} />;
       case "women":
@@ -249,12 +298,12 @@ export default function App() {
       case "trackorder":
         return <SupportPage key={pageKey} type="trackorder" navigate={navigate} />;
       default:
-        return <HomePage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} />;
+        return <HomePage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} onSearchSubmit={handleSearchSubmit} />;
     }
   };
 
   return (
-    <>
+    <WishlistProvider value={wishlistValue}>
       {loading && <LoadingScreen onComplete={handleLoadingComplete} />}
 
       <div
@@ -271,9 +320,11 @@ export default function App() {
           currentPage={navState.page}
           navigate={navigate}
           cartCount={cartCount}
-          wishlistCount={wishlistCount}
+          wishlistCount={wishlistItems.length}
           onSearchSubmit={handleSearchSubmit}
           onCartClick={() => setCartOpen(true)}
+          onWishlistClick={() => setWishlistOpen(true)}
+          onAccountClick={() => setAccountOpen(true)}
         />
         <main style={{ flex: 1 }}>
           {renderPage()}
@@ -293,8 +344,15 @@ export default function App() {
         }}
       />
 
+      <WishlistDrawer
+        open={wishlistOpen}
+        onClose={() => setWishlistOpen(false)}
+        onProductClick={handleProductClick}
+        onAddToCart={handleAddToCart}
+      />
+      <AccountPanel open={accountOpen} onClose={() => setAccountOpen(false)} />
       <Toast toasts={toasts} onDismiss={dismissToast} />
       <BackToTop />
-    </>
+    </WishlistProvider>
   );
 }

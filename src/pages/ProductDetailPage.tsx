@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { Product, products } from "../data/products";
 import ProductCard from "../components/ProductCard";
+import { useWishlist } from "../contexts/WishlistContext";
 
 type Page =
   | "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail"
@@ -64,7 +65,8 @@ export default function ProductDetailPage({ product, navigate, onProductClick, o
   const [addedToCart, setAddedToCart] = useState(false);
   const [sizeError, setSizeError] = useState(false);
   const [activeTab, setActiveTab] = useState<"description" | "specs" | "reviews">("description");
-  const [wishlisted, setWishlisted] = useState(false);
+  const { isWishlisted, toggleWishlist } = useWishlist();
+  const wishlisted = isWishlisted(product.id);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
 
@@ -199,7 +201,8 @@ export default function ProductDetailPage({ product, navigate, onProductClick, o
 
                 {/* Wishlist */}
                 <button
-                  onClick={() => setWishlisted(!wishlisted)}
+                  onClick={() => toggleWishlist(product)}
+                  aria-label={wishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
                   style={{
                     position: "absolute",
                     top: 16,

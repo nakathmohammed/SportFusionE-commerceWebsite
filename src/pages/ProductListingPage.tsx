@@ -52,6 +52,47 @@ const SORT_OPTIONS = [
   { value: "newest", label: "Newest" },
 ];
 
+const searchAliases: Record<string, string> = {
+  clothing: "apparel",
+  clothes: "apparel",
+  shirt: "apparel",
+  shirts: "apparel",
+  tee: "apparel",
+  tees: "apparel",
+  trainer: "shoes",
+  trainers: "shoes",
+  sneaker: "shoes",
+  sneakers: "shoes",
+};
+
+const ignoredSearchTerms = new Set(["product", "products", "gear", "sportswear"]);
+
+const matchesSearch = (product: Product, query: string) => {
+  const terms = query
+    .toLowerCase()
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((term) => searchAliases[term] ?? term)
+    .filter((term) => !ignoredSearchTerms.has(term));
+  const searchable = [
+    product.name,
+    product.brand,
+    product.category,
+    product.sport,
+    product.gender,
+    product.description,
+    ...(product.colors ?? []),
+    ...(product.sizes ?? []),
+    product.isNew ? "new arrival" : "",
+    product.isSale ? "sale discount" : "",
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  return terms.every((term) => searchable.includes(term));
+};
+
 /* ─── sub-components ─────────────────────────────────────────────── */
 const RadioDot = ({ active }: { active: boolean }) => (
   <span
@@ -235,12 +276,7 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
       if (saleOnly && !p.isSale) return false;
       // Incoming search query (from header search)
       if (filter?.search) {
-        const q = filter.search.toLowerCase();
-        if (
-          !p.name.toLowerCase().includes(q) &&
-          !p.brand.toLowerCase().includes(q) &&
-          !p.sport?.toLowerCase().includes(q)
-        ) return false;
+        if (!matchesSearch(p, filter.search)) return false;
       }
       return true;
     });
@@ -271,8 +307,7 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
       if (p.price > priceMax) return false;
       if (saleOnly && !p.isSale) return false;
       if (filter?.search) {
-        const q = filter.search.toLowerCase();
-        if (!p.name.toLowerCase().includes(q) && !p.brand.toLowerCase().includes(q)) return false;
+        if (!matchesSearch(p, filter.search)) return false;
       }
       return true;
     });

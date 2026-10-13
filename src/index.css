@@ -66,6 +66,10 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+@keyframes announcementScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
 
 * {
   scrollbar-width: thin;
@@ -179,6 +183,548 @@ button:focus-visible > .top-brand-logo {
 .dropdown-panel {
   animation: slideDown 0.25s ease forwards;
   overflow: hidden;
+}
+
+.announcement-ticker {
+  position: relative;
+  z-index: 1001;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #020402, #0b1b0d 40%, #102914 60%, #020402);
+  border-bottom: 1px solid rgba(124,252,137,0.22);
+  box-shadow: 0 2px 14px rgba(53,148,61,0.08);
+  color: #fff;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  animation: announcementScroll 24s linear infinite;
+  will-change: transform;
+}
+
+.announcement-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-block: 7px;
+}
+
+.announcement-group span {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding-inline: clamp(32px, 5vw, 72px);
+}
+
+.announcement-group span + span {
+  border-left: 1px solid rgba(124,252,137,0.22);
+}
+
+.announcement-group strong {
+  color: #9EF18A;
+  font-weight: 700;
+}
+
+.announcement-ticker:hover .announcement-track,
+.announcement-ticker:focus-within .announcement-track {
+  animation-play-state: paused;
+}
+
+.hero-search {
+  position: relative;
+  padding: 1px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(110deg, rgba(124,252,137,0.68), rgba(53,148,61,0.2), rgba(196,242,182,0.48));
+  box-shadow: 0 14px 44px rgba(0,0,0,0.58), 0 0 22px rgba(53,148,61,0.1);
+  backdrop-filter: blur(14px);
+}
+
+.hero-search-field {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding-inline: 16px;
+  color: rgba(196,242,182,0.72);
+  background: rgba(4,8,5,0.86);
+  backdrop-filter: blur(14px);
+  border-radius: 7px 0 0 7px;
+}
+
+.hero-search-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 15px 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-size: 0.9rem;
+}
+
+.hero-search-field input::placeholder,
+.header-search-input input::placeholder,
+.sf-account-form input::placeholder {
+  color: rgba(255,255,255,0.38);
+}
+
+.hero-search:focus-within {
+  background: linear-gradient(110deg, #7CFC89, #35943D, #C4F2B6);
+  box-shadow: 0 14px 44px rgba(0,0,0,0.58), 0 0 0 3px rgba(124,252,137,0.1);
+}
+
+.hero-search-submit,
+.header-search-submit,
+.sf-primary-button {
+  border: 0;
+  background: linear-gradient(135deg, #254A2B, #35943D 62%, #4bbd55);
+  color: #fff;
+  font-family: 'Kantumruy Pro', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-search-submit {
+  padding-inline: 28px;
+  border-radius: 0 7px 7px 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.hero-search-submit:hover,
+.header-search-submit:hover,
+.sf-primary-button:hover {
+  color: #071007;
+  background: linear-gradient(135deg, #7CFC89, #35943D);
+  box-shadow: 0 5px 18px rgba(53,148,61,0.25);
+}
+
+.hero-search-submit:active,
+.header-search-submit:active,
+.sf-primary-button:active {
+  transform: translateY(1px);
+}
+
+.header-search-panel {
+  padding: 20px 24px;
+  border-top: 1px solid rgba(53,148,61,0.2);
+  background: rgba(3,7,4,0.94);
+  backdrop-filter: blur(18px);
+}
+
+.header-search-form {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.header-search-input {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding-inline: 15px;
+  border: 1px solid rgba(124,252,137,0.32);
+  border-radius: 7px;
+  background: rgba(255,255,255,0.045);
+  color: rgba(196,242,182,0.68);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.header-search-input:focus-within {
+  border-color: #7CFC89;
+  background: rgba(53,148,61,0.07);
+  box-shadow: 0 0 0 3px rgba(124,252,137,0.08);
+}
+
+.header-search-input > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.header-search-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: 0.88rem 'Kantumruy Pro', sans-serif;
+}
+
+.header-search-input button {
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,0.48);
+  font: 0.72rem 'Kantumruy Pro', sans-serif;
+  cursor: pointer;
+}
+
+.header-search-input button:hover {
+  color: #7CFC89;
+}
+
+.header-search-submit {
+  padding-inline: 24px;
+  border-radius: 7px;
+  font-size: 0.88rem;
+}
+
+.header-search-close,
+.sf-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid rgba(124,252,137,0.2);
+  border-radius: 7px;
+  background: rgba(255,255,255,0.035);
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.header-search-close:hover,
+.sf-icon-button:hover {
+  color: #7CFC89;
+  border-color: rgba(124,252,137,0.5);
+  background: rgba(53,148,61,0.1);
+}
+
+.header-search-close svg,
+.sf-icon-button svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sf-panel-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.2s ease;
+}
+
+.sf-side-panel {
+  width: min(460px, 100%);
+  height: 100%;
+  overflow: hidden;
+  border-left: 1px solid rgba(124,252,137,0.28);
+  background: linear-gradient(160deg, rgba(14,26,15,0.97), rgba(3,5,3,0.98) 42%);
+  box-shadow: -20px 0 60px rgba(0,0,0,0.55);
+  animation: panelSlideIn 0.28s ease;
+}
+
+@keyframes panelSlideIn {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.sf-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px;
+  border-bottom: 1px solid rgba(124,252,137,0.15);
+}
+
+.sf-panel-header h2,
+.sf-account-intro h3,
+.sf-empty-state h3 {
+  margin: 0;
+  color: #fff;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.sf-panel-header h2 {
+  font-size: 1.6rem;
+}
+
+.sf-panel-eyebrow {
+  margin: 0 0 3px;
+  color: #7CFC89;
+  font: 0.66rem 'Kantumruy Pro', sans-serif;
+  letter-spacing: 0.18em;
+}
+
+.sf-panel-content {
+  height: calc(100% - 91px);
+  overflow-y: auto;
+  padding: 20px 24px 32px;
+}
+
+.sf-empty-state {
+  display: flex;
+  min-height: 70%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.sf-empty-state > svg {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 20px;
+  fill: none;
+  stroke: rgba(124,252,137,0.58);
+  stroke-width: 1.4;
+}
+
+.sf-empty-state h3 {
+  font-size: 1.35rem;
+}
+
+.sf-empty-state p {
+  max-width: 290px;
+  margin: 9px 0 24px;
+  color: rgba(255,255,255,0.48);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.sf-primary-button {
+  min-height: 42px;
+  padding: 10px 22px;
+  border-radius: 6px;
+}
+
+.sf-primary-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.sf-wishlist-list {
+  display: grid;
+  gap: 14px;
+}
+
+.sf-wishlist-item {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+  padding: 10px;
+  border: 1px solid rgba(124,252,137,0.12);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.025);
+}
+
+.sf-wishlist-image {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #111;
+  cursor: pointer;
+}
+
+.sf-wishlist-image img {
+  width: 100%;
+  height: 104px;
+  object-fit: cover;
+}
+
+.sf-wishlist-copy {
+  min-width: 0;
+}
+
+.sf-wishlist-copy > span {
+  display: block;
+  color: #7CFC89;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sf-wishlist-copy > button {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  margin: 4px 0 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: 500 0.88rem 'Kantumruy Pro', sans-serif;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sf-wishlist-copy strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #fff;
+  font: 1rem 'Anton', sans-serif;
+}
+
+.sf-wishlist-copy > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sf-small-action {
+  padding: 6px 10px !important;
+  border: 1px solid rgba(124,252,137,0.35) !important;
+  border-radius: 4px !important;
+  color: #7CFC89 !important;
+  font-size: 0.7rem !important;
+}
+
+.sf-text-action {
+  color: rgba(255,255,255,0.45) !important;
+  font-size: 0.7rem !important;
+}
+
+.sf-account-layer {
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.sf-account-panel {
+  width: min(540px, 100%);
+  max-height: min(720px, calc(100vh - 44px));
+  overflow-y: auto;
+  border: 1px solid rgba(124,252,137,0.28);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(12,24,13,0.97), rgba(2,4,2,0.98));
+  box-shadow: 0 30px 90px rgba(0,0,0,0.7), 0 0 28px rgba(53,148,61,0.1);
+  transition: width 0.25s ease, max-height 0.25s ease, border-radius 0.25s ease;
+}
+
+.sf-account-panel.is-expanded {
+  width: 100%;
+  max-height: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.sf-account-panel.is-expanded .sf-account-body {
+  width: min(620px, calc(100% - 40px));
+  margin: 6vh auto 0;
+}
+
+.sf-panel-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.sf-account-body {
+  padding: 28px;
+}
+
+.sf-account-intro h3 {
+  font-size: 1.45rem;
+}
+
+.sf-account-intro p {
+  margin: 8px 0 22px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.sf-account-form {
+  display: grid;
+  gap: 15px;
+}
+
+.sf-account-form label {
+  display: grid;
+  gap: 7px;
+  color: rgba(255,255,255,0.72);
+  font-size: 0.78rem;
+}
+
+.sf-account-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(124,252,137,0.22);
+  border-radius: 6px;
+  outline: 0;
+  background: rgba(255,255,255,0.04);
+  color: #fff;
+  font: 0.88rem 'Kantumruy Pro', sans-serif;
+}
+
+.sf-account-form input:focus {
+  border-color: #7CFC89;
+  box-shadow: 0 0 0 3px rgba(124,252,137,0.08);
+}
+
+.sf-form-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(227,24,55,0.32);
+  border-radius: 5px;
+  background: rgba(227,24,55,0.08);
+  color: #ff8595;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.sf-account-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-top: 18px;
+}
+
+.sf-account-links button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,0.56);
+  font: 0.76rem 'Kantumruy Pro', sans-serif;
+  cursor: pointer;
+}
+
+.sf-account-links button:hover {
+  color: #7CFC89;
+}
+
+.sf-integration-note {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.33);
+  font-size: 0.7rem;
+  line-height: 1.55;
 }
 
 .hero-bg {
@@ -581,6 +1127,95 @@ button:focus-visible > .top-brand-logo {
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px !important;
+  }
+
+  .announcement-ticker {
+    font-size: 0.64rem;
+  }
+
+  .announcement-group span {
+    padding-inline: 28px;
+  }
+
+  .hero-search {
+    flex-wrap: nowrap;
+  }
+
+  .hero-search-field {
+    padding-left: 12px;
+  }
+
+  .hero-search-field input {
+    padding-inline: 9px;
+    font-size: 0.78rem;
+  }
+
+  .hero-search-submit {
+    padding-inline: 16px;
+    font-size: 0.78rem;
+  }
+
+  .header-search-panel {
+    padding: 14px 16px;
+  }
+
+  .header-search-form {
+    flex-wrap: wrap;
+  }
+
+  .header-search-input {
+    flex-basis: calc(100% - 50px);
+    order: 1;
+  }
+
+  .header-search-close {
+    order: 2;
+  }
+
+  .header-search-submit {
+    width: 100%;
+    min-height: 42px;
+    order: 3;
+  }
+
+  .sf-account-layer {
+    padding: 0;
+  }
+
+  .sf-account-panel,
+  .sf-account-panel.is-expanded {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+
+  .sf-account-panel.is-expanded .sf-account-body {
+    width: auto;
+    margin: 0;
+  }
+
+  .sf-panel-header,
+  .sf-account-body {
+    padding: 20px;
+  }
+
+  .sf-wishlist-item {
+    grid-template-columns: 86px minmax(0, 1fr);
+  }
+
+  .sf-wishlist-image img {
+    height: 94px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-track {
+    animation: none;
+  }
+
+  .announcement-group[aria-hidden="true"] {
+    display: none;
   }
 }
 

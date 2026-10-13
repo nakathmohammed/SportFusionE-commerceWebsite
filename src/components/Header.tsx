@@ -11,6 +11,8 @@ interface Props {
   wishlistCount: number
   onSearchSubmit: (query: string) => void
   onCartClick: () => void
+  onWishlistClick: () => void
+  onAccountClick: () => void
 }
 
 const sportItems = [
@@ -38,6 +40,8 @@ export default function Header({
   wishlistCount,
   onSearchSubmit,
   onCartClick,
+  onWishlistClick,
+  onAccountClick,
 }: Props) {
   const [scrolled, setScrolled] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
@@ -59,6 +63,15 @@ export default function Header({
     window.addEventListener("scroll", handler, { passive: true })
     return () => window.removeEventListener("scroll", handler)
   }, [])
+
+  useEffect(() => {
+    if (!searchOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSearchOpen(false)
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [searchOpen])
 
   const toggleDropdown = (name: string) => {
     setOpenDropdown((prev) => (prev === name ? null : name))
@@ -100,20 +113,16 @@ export default function Header({
   return (
     <>
       {/* Announcement bar */}
-      <div
-        style={{
-          background: "linear-gradient(90deg, #254A2B, #35943D, #254A2B)",
-          padding: "6px 0",
-          textAlign: "center",
-          fontSize: "0.72rem",
-          letterSpacing: "0.12em",
-          fontFamily: "'Kantumruy Pro', sans-serif",
-          fontWeight: 500,
-          color: "#fff",
-        }}
-      >
-        🚀 FREE SHIPPING ON ORDERS £50+ &nbsp;|&nbsp; UP TO 40% OFF SALE ITEMS
-        &nbsp;|&nbsp; NEW ARRIVALS EVERY WEEK
+      <div className="announcement-ticker" aria-label="Store announcements">
+        <div className="announcement-track">
+          {[false, true].map((duplicate) => (
+            <div className="announcement-group" aria-hidden={duplicate || undefined} key={String(duplicate)}>
+              <span><strong>🚀 MEMBERS:</strong> FREE SHIPPING ON ORDERS $50+</span>
+              <span>SHOP <strong>NEW ARRIVALS</strong></span>
+              <span>UP TO <strong>40% OFF</strong> SALE ITEMS</span>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Main header */}
@@ -213,9 +222,15 @@ export default function Header({
             >
               {/* Search */}
               <button
-                onClick={() => setSearchOpen(!searchOpen)}
+                onClick={() => {
+                  setSearchOpen(!searchOpen)
+                  setOpenDropdown(null)
+                  setMobileMenuOpen(false)
+                }}
                 className="p-2 text-white hover:text-[#7CFC89] transition-colors"
                 title="Search"
+                aria-expanded={searchOpen}
+                aria-controls="header-search-panel"
               >
                 <svg
                   width="20"
@@ -234,6 +249,7 @@ export default function Header({
 
               {/* Wishlist */}
               <button
+                onClick={onWishlistClick}
                 className="p-2 text-white hover:text-[#7CFC89] transition-colors relative"
                 title="Wishlist"
               >
@@ -320,8 +336,9 @@ export default function Header({
 
               {/* Profile */}
               <button
+                onClick={onAccountClick}
                 className="p-2 text-white hover:text-[#7CFC89] transition-colors"
-                title="Profile"
+                title="Account"
               >
                 <svg
                   width="20"
@@ -569,57 +586,34 @@ export default function Header({
         {/* Search bar */}
         {searchOpen && (
           <div
-            className="dropdown-panel"
-            style={{
-              background: "rgba(10,10,10,0.98)",
-              borderTop: "1px solid rgba(53,148,61,0.2)",
-              padding: "20px 24px",
-            }}
+            id="header-search-panel"
+            className="dropdown-panel header-search-panel"
           >
             <form
               onSubmit={handleSearch}
-              style={{
-                maxWidth: 640,
-                margin: "0 auto",
-                display: "flex",
-                gap: 0,
-              }}
+              className="header-search-form"
             >
-              <input
-                autoFocus
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search for brands, sports, products..."
-                style={{
-                  flex: 1,
-                  background: "rgba(255,255,255,0.05)",
-                  border: "1px solid rgba(53,148,61,0.4)",
-                  borderRight: "none",
-                  borderRadius: "6px 0 0 6px",
-                  padding: "12px 20px",
-                  color: "#fff",
-                  fontFamily: "'Kantumruy Pro', sans-serif",
-                  fontSize: "0.9rem",
-                  outline: "none",
-                }}
-              />
-              <button
-                type="submit"
-                style={{
-                  background: "linear-gradient(135deg, #35943D, #254A2B)",
-                  border: "none",
-                  borderRadius: "0 6px 6px 0",
-                  padding: "12px 24px",
-                  color: "#fff",
-                  fontFamily: "'Kantumruy Pro', sans-serif",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  fontSize: "0.9rem",
-                  transition: "all 0.2s",
-                }}
-              >
-                Search
+              <div className="header-search-input">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+                </svg>
+                <input
+                  autoFocus
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search products, brands, sports and categories..."
+                  aria-label="Search the SportFusion store"
+                />
+                {searchQuery && (
+                  <button type="button" onClick={() => setSearchQuery("")} aria-label="Clear search">
+                    Clear
+                  </button>
+                )}
+              </div>
+              <button className="header-search-submit" type="submit">Search</button>
+              <button className="header-search-close" type="button" onClick={() => setSearchOpen(false)} aria-label="Close search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
               </button>
             </form>
           </div>

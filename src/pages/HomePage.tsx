@@ -22,6 +22,7 @@ interface Props {
   navigate: (page: Page, opts?: Record<string, unknown>) => void;
   onProductClick: (product: Product) => void;
   onAddToCart: (product: Product, size: string) => void;
+  onSearchSubmit: (query: string) => void;
   heroReady?: boolean;
 }
 
@@ -89,8 +90,9 @@ const whyChoose = [
   },
 ];
 
-export default function HomePage({ navigate, onProductClick, onAddToCart, heroReady = true }: Props) {
+export default function HomePage({ navigate, onProductClick, onAddToCart, onSearchSubmit, heroReady = true }: Props) {
   const [activeBrandFilter, setActiveBrandFilter] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
   const [heroBannerIdx, setHeroBannerIdx] = useState(0);
   const heroTabs = [
     { label: "Shoes", category: "Shoes" },
@@ -210,36 +212,33 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, heroRe
 
           {/* Search bar */}
           <form
-            onSubmit={(e) => { e.preventDefault(); navigate("listing"); }}
+            className="hero-search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (searchQuery.trim()) onSearchSubmit(searchQuery.trim());
+            }}
             style={{
               display: "flex",
               width: "100%",
               maxWidth: 580,
               marginBottom: 36,
-              borderRadius: 8,
-              overflow: "hidden",
-              boxShadow: "0 0 40px rgba(0,0,0,0.6)",
               opacity: heroReady ? 1 : 0,
               transform: heroReady ? "translateY(0)" : "translateY(24px)",
               transition: "opacity 0.7s ease 0.22s, transform 0.7s ease 0.22s",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", flex: 1, background: "rgba(255,255,255,0.92)", padding: "0 16px" }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#666" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+            <div className="hero-search-field">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                 <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
               </svg>
               <input
                 type="text"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Search for your favourite sportswear..."
-                style={{ flex: 1, border: "none", background: "transparent", padding: "15px 12px", fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.9rem", color: "#111", outline: "none" }}
               />
             </div>
-            <button
-              type="submit"
-              style={{ background: "linear-gradient(135deg, #35943D, #254A2B)", border: "none", padding: "0 28px", color: "#fff", fontFamily: "'Kantumruy Pro', sans-serif", fontWeight: 700, fontSize: "0.95rem", cursor: "pointer", letterSpacing: "0.04em", whiteSpace: "nowrap" }}
-            >
-              Search ↓
-            </button>
+            <button className="hero-search-submit" type="submit">Search</button>
           </form>
 
           {/* ── BRAND LEADERBOARD ── */}
