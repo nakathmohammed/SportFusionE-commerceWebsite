@@ -8,14 +8,17 @@ interface Props {
   onComplete: () => void;
 }
 
-type IntroPhase = "loading" | "ready" | "entering";
+type IntroPhase = "reveal" | "pause" | "loading" | "ready" | "entering";
 
 export default function LoadingScreen({ onReady, onComplete }: Props) {
-  const [phase, setPhase] = useState<IntroPhase>("loading");
+  const [phase, setPhase] = useState<IntroPhase>("reveal");
 
   useEffect(() => {
     let active = true;
-    const startedAt = Date.now();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealDuration = reducedMotion ? 500 : 1850;
+    const loadingDelay = reducedMotion ? 750 : 2300;
+    const loadingDuration = reducedMotion ? 700 : 1300;
 
     const loadAsset = (src: string) =>
       new Promise<void>((resolve) => {
@@ -32,18 +35,29 @@ export default function LoadingScreen({ onReady, onComplete }: Props) {
       document.fonts?.ready ?? Promise.resolve(),
     ]);
     const safetyTimeout = new Promise<void>((resolve) => window.setTimeout(resolve, 3500));
+    const assetsReady = Promise.race([assets.then(() => undefined), safetyTimeout]);
 
-    Promise.race([assets, safetyTimeout]).then(() => {
-      const minimumDelay = Math.max(0, 900 - (Date.now() - startedAt));
-      window.setTimeout(() => {
+    const pauseTimer = window.setTimeout(() => {
+      if (active) setPhase("pause");
+    }, revealDuration);
+
+    const loadingTimer = window.setTimeout(() => {
+      if (!active) return;
+      setPhase("loading");
+      Promise.all([
+        assetsReady,
+        new Promise<void>((resolve) => window.setTimeout(resolve, loadingDuration)),
+      ]).then(() => {
         if (!active) return;
         setPhase("ready");
         onReady();
-      }, minimumDelay);
-    });
+      });
+    }, loadingDelay);
 
     return () => {
       active = false;
+      window.clearTimeout(pauseTimer);
+      window.clearTimeout(loadingTimer);
     };
   }, [onReady]);
 
@@ -59,8 +73,8 @@ export default function LoadingScreen({ onReady, onComplete }: Props) {
       className={`sf-intro sf-intro-${phase}`}
       role="button"
       tabIndex={phase === "ready" ? 0 : -1}
-      aria-label={phase === "ready" ? "Enter SportFusion" : "SportFusion is loading"}
-      aria-busy={phase === "loading"}
+      aria-label={phase === "ready" ? "Enter SportFusion" : "SportFusion intro is loading"}
+      aria-busy={phase !== "ready" && phase !== "entering"}
       onClick={enterSite}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -84,7 +98,11 @@ export default function LoadingScreen({ onReady, onComplete }: Props) {
         </div>
 
         <p className="sf-intro-status" aria-live="polite">
-          {phase === "loading" ? "PREPARING YOUR EXPERIENCE" : "CLICK ANYWHERE TO ENTER"}
+          {phase === "loading"
+            ? "PREPARING YOUR EXPERIENCE"
+            : phase === "ready" || phase === "entering"
+            ? "CLICK ANYWHERE TO ENTER"
+            : "\u00A0"}
         </p>
         {phase === "ready" && <span className="sf-intro-enter-line" aria-hidden="true" />}
       </div>
