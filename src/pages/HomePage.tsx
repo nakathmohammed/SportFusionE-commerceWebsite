@@ -424,7 +424,7 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, heroRe
               {[...topBrandLogos, ...topBrandLogos].map((brand, i) => (
                 <button
                   key={`${brand.name}-${i}`}
-                  onClick={() => navigate("brands")}
+                  onClick={() => navigate("listing", { brand: brand.name })}
                   aria-label={`View ${brand.name}`}
                   style={{
                     display: "flex",

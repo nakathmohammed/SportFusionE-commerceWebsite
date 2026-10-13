@@ -1,5 +1,5 @@
-import { useState, useCallback } from "react";
-import { Product } from "./data/products";
+import { useState, useCallback, useEffect } from "react";
+import { brands, products, Product } from "./data/products";
 import LoadingScreen from "./components/LoadingScreen";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -48,10 +48,69 @@ interface NavState {
 
 let toastCounter = 0;
 
+const pagePaths: Partial<Record<Page, string>> = {
+  home: "/",
+  men: "/men",
+  women: "/women",
+  kids: "/kids",
+  sports: "/sports",
+  brands: "/brands",
+  sale: "/sale",
+  about: "/about",
+  contact: "/contact",
+  faq: "/faq",
+  shipping: "/shipping",
+  returns: "/returns",
+  sizeguide: "/size-guide",
+  trackorder: "/track-order",
+};
+
+const brandSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
+
+const getRouteFromLocation = (): { nav: NavState; product: Product | null } => {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const brandMatch = path.match(/^\/brands\/([^/]+)$/);
+  if (brandMatch) {
+    const brand = brands.find((item) => brandSlug(item.name) === decodeURIComponent(brandMatch[1]));
+    if (brand) return { nav: { page: "listing", opts: { brand: brand.name } }, product: null };
+  }
+
+  const productMatch = path.match(/^\/products\/(\d+)$/);
+  if (productMatch) {
+    const product = products.find((item) => item.id === Number(productMatch[1])) ?? null;
+    if (product) return { nav: { page: "detail" }, product };
+  }
+
+  if (path === "/products") {
+    const params = new URLSearchParams(window.location.search);
+    const opts = Object.fromEntries(params.entries());
+    return { nav: { page: "listing", opts }, product: null };
+  }
+
+  const page = (Object.entries(pagePaths).find(([, route]) => route === path)?.[0] ?? "home") as Page;
+  return { nav: { page }, product: null };
+};
+
+const getNavigationUrl = (page: Page, opts?: Record<string, unknown>) => {
+  if (page === "listing" && typeof opts?.brand === "string") {
+    return `/brands/${brandSlug(opts.brand)}`;
+  }
+  if (page === "listing") {
+    const params = new URLSearchParams();
+    Object.entries(opts ?? {}).forEach(([key, value]) => {
+      if (typeof value === "string" || typeof value === "boolean") params.set(key, String(value));
+    });
+    const query = params.toString();
+    return `/products${query ? `?${query}` : ""}`;
+  }
+  return pagePaths[page] ?? "/";
+};
+
 export default function App() {
+  const initialRoute = getRouteFromLocation();
   const [loading, setLoading] = useState(true);
-  const [navState, setNavState] = useState<NavState>({ page: "home" });
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [navState, setNavState] = useState<NavState>(initialRoute.nav);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(initialRoute.product);
   const [pageKey, setPageKey] = useState(0);
 
   // Cart
@@ -76,6 +135,7 @@ export default function App() {
   const navigate = useCallback((page: Page, opts?: Record<string, unknown>) => {
     setNavState({ page, opts });
     setPageKey((k) => k + 1);
+    window.history.pushState({}, "", getNavigationUrl(page, opts));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
@@ -83,7 +143,20 @@ export default function App() {
     setSelectedProduct(product);
     setNavState({ page: "detail" });
     setPageKey((k) => k + 1);
+    window.history.pushState({}, "", `/products/${product.id}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const route = getRouteFromLocation();
+      setNavState(route.nav);
+      setSelectedProduct(route.product);
+      setPageKey((key) => key + 1);
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
   const handleAddToCart = useCallback((product: Product, size: string, qty = 1) => {

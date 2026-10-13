@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { products } from "../data/products";
+import { brands, products } from "../data/products";
 import type { Product } from "../data/products";
 import ProductCard from "../components/ProductCard";
 
@@ -184,12 +184,20 @@ const FilterPill = ({ label, onRemove }: { label: string; onRemove: () => void }
 
 /* ═══════════════════════════════════════════════════════════════════ */
 export default function ProductListingPage({ navigate, onProductClick, onAddToCart, filter }: Props) {
+  const activeBrand = filter?.brand
+    ? brands.find((brand) => brand.name === filter.brand)
+    : undefined;
+  const scopedProducts = useMemo(
+    () => activeBrand ? products.filter((product) => product.brand === activeBrand.name) : products,
+    [activeBrand]
+  );
   // Initialise from incoming filter opts (e.g. navigating from Sports page)
   const [gender, setGender] = useState(filter?.gender || "all");
   const [type, setType] = useState(filter?.category || "all");
   const [selectedBrands, setSelectedBrands] = useState<Set<string>>(
-    filter?.brand ? new Set([filter.brand]) : new Set()
+    new Set()
   );
+  const [selectedSport, setSelectedSport] = useState(filter?.sport || "all");
   const [priceMax, setPriceMax] = useState(300);
   const [saleOnly, setSaleOnly] = useState(filter?.sale || false);
   const [sortBy, setSortBy] = useState("featured");
@@ -205,19 +213,22 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
     setGender("all");
     setType("all");
     setSelectedBrands(new Set());
+    setSelectedSport("all");
     setPriceMax(300);
     setSaleOnly(false);
     setSortBy("featured");
   };
 
   const filtered = useMemo(() => {
-    let list = products.filter((p) => {
+    let list = scopedProducts.filter((p) => {
       // Gender
       if (gender !== "all" && p.gender !== gender) return false;
       // Type / category
       if (type !== "all" && p.category !== type) return false;
       // Brands (multi-select — empty = all)
       if (selectedBrands.size > 0 && !selectedBrands.has(p.brand)) return false;
+      // Sport
+      if (selectedSport !== "all" && p.sport?.toLowerCase() !== selectedSport.toLowerCase()) return false;
       // Max price
       if (p.price > priceMax) return false;
       // Sale only
@@ -231,8 +242,6 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
           !p.sport?.toLowerCase().includes(q)
         ) return false;
       }
-      // Incoming sport filter (from Sports page)
-      if (filter?.sport && p.sport?.toLowerCase() !== filter.sport.toLowerCase()) return false;
       return true;
     });
 
@@ -243,16 +252,22 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
       if (sortBy === "newest") return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
       return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
     });
-  }, [gender, type, selectedBrands, priceMax, saleOnly, sortBy, filter]);
+  }, [gender, type, selectedBrands, selectedSport, priceMax, saleOnly, sortBy, filter, scopedProducts]);
 
   const hasFilter =
-    gender !== "all" || type !== "all" || selectedBrands.size > 0 || saleOnly || priceMax < 300;
+    gender !== "all" || type !== "all" || selectedBrands.size > 0 || selectedSport !== "all" || saleOnly || priceMax < 300;
+
+  const availableSports = useMemo(
+    () => Array.from(new Set(scopedProducts.map((product) => product.sport).filter(Boolean) as string[])).sort(),
+    [scopedProducts]
+  );
 
   // Per-brand counts across current gender+type+price (not brand) filters — for sidebar badges
   const brandCounts = useMemo(() => {
-    const base = products.filter((p) => {
+    const base = scopedProducts.filter((p) => {
       if (gender !== "all" && p.gender !== gender) return false;
       if (type !== "all" && p.category !== type) return false;
+      if (selectedSport !== "all" && p.sport?.toLowerCase() !== selectedSport.toLowerCase()) return false;
       if (p.price > priceMax) return false;
       if (saleOnly && !p.isSale) return false;
       if (filter?.search) {
@@ -264,10 +279,12 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
     const counts: Record<string, number> = {};
     BRANDS.forEach((b) => { counts[b] = base.filter((p) => p.brand === b).length; });
     return counts;
-  }, [gender, type, priceMax, saleOnly, filter]);
+  }, [gender, type, selectedSport, priceMax, saleOnly, filter, scopedProducts]);
 
   const pageTitle = filter?.search
     ? `RESULTS FOR "${filter.search.toUpperCase()}"`
+    : activeBrand
+    ? `${activeBrand.name.toUpperCase()}`
     : filter?.sport
     ? `${filter.sport.toUpperCase()} GEAR`
     : "ALL PRODUCTS";
@@ -277,7 +294,9 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
       {/* ── Page header ── */}
       <div style={{
         padding: "44px 24px 28px",
-        background: "linear-gradient(180deg, #0d1a0d 0%, #000 100%)",
+        background: activeBrand
+          ? `linear-gradient(90deg, rgba(0,0,0,0.94), rgba(13,26,13,0.82)), url("${activeBrand.heroImage}") center 42% / cover`
+          : "linear-gradient(180deg, #0d1a0d 0%, #000 100%)",
         borderBottom: "1px solid rgba(53,148,61,0.15)",
       }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
@@ -285,7 +304,8 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
           <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10, fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.78rem", color: "rgba(255,255,255,0.35)" }}>
             <button onClick={() => navigate("home")} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.35)", cursor: "pointer", fontFamily: "inherit", fontSize: "inherit", padding: 0 }}>Home</button>
             <span>›</span>
-            <span style={{ color: "#7CFC89" }}>Products</span>
+            {activeBrand && <><button onClick={() => navigate("brands")} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.35)", cursor: "pointer", fontFamily: "inherit", fontSize: "inherit", padding: 0 }}>Brands</button><span>›</span></>}
+            <span style={{ color: "#7CFC89" }}>{activeBrand?.name ?? "Products"}</span>
           </div>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
             <div>
@@ -372,6 +392,30 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
             </button>
           ))}
 
+          {/* Sport chips */}
+          <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.66rem", color: "rgba(255,255,255,0.28)", letterSpacing: "0.18em", flexShrink: 0, marginLeft: 8 }}>
+            SPORT:
+          </span>
+          {["all", ...availableSports].map((sport) => (
+            <button
+              key={sport}
+              onClick={() => setSelectedSport(sport)}
+              style={{
+                padding: "5px 13px",
+                borderRadius: 20,
+                border: selectedSport === sport ? "1px solid #35943D" : "1px solid rgba(255,255,255,0.1)",
+                background: selectedSport === sport ? "rgba(53,148,61,0.18)" : "transparent",
+                color: selectedSport === sport ? "#7CFC89" : "rgba(255,255,255,0.52)",
+                fontFamily: "'Kantumruy Pro', sans-serif",
+                fontSize: "0.77rem",
+                cursor: "pointer",
+                transition: "all 0.15s",
+              }}
+            >
+              {sport === "all" ? "All Sports" : sport}
+            </button>
+          ))}
+
           {/* Sale checkbox */}
           <label style={{ display: "flex", alignItems: "center", gap: 6, marginLeft: 10, cursor: "pointer" }}>
             <input
@@ -427,18 +471,24 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
           {/* ── BRAND (multi-select checkboxes) ── */}
           <div style={{ padding: "16px 18px", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
             <SLabel>Brand</SLabel>
-            {/* All Brands clears selection */}
-            <FilterRow onClick={() => setSelectedBrands(new Set())}>
+            {activeBrand ? (
+              <div style={{ display: "flex", alignItems: "center", gap: 9, padding: "7px 0" }}>
+                <RadioDot active />
+                <RowLabel active>{activeBrand.name}</RowLabel>
+                <CountBadge n={scopedProducts.length} />
+              </div>
+            ) : <FilterRow onClick={() => setSelectedBrands(new Set())}>
               <RadioDot active={selectedBrands.size === 0} />
               <RowLabel active={selectedBrands.size === 0}>All Brands</RowLabel>
-              <CountBadge n={products.filter((p) =>
+              <CountBadge n={scopedProducts.filter((p) =>
                 (gender === "all" || p.gender === gender) &&
                 (type === "all" || p.category === type) &&
+                (selectedSport === "all" || p.sport?.toLowerCase() === selectedSport.toLowerCase()) &&
                 p.price <= priceMax &&
                 (!saleOnly || p.isSale)
               ).length} />
-            </FilterRow>
-            {BRANDS.map((brand) => {
+            </FilterRow>}
+            {!activeBrand && BRANDS.map((brand) => {
               const checked = selectedBrands.has(brand);
               const count = brandCounts[brand] ?? 0;
               return (
@@ -489,6 +539,9 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
               {Array.from(selectedBrands).map((b) => (
                 <FilterPill key={b} label={b} onRemove={() => toggleBrand(b)} />
               ))}
+              {selectedSport !== "all" && (
+                <FilterPill label={selectedSport} onRemove={() => setSelectedSport("all")} />
+              )}
               {saleOnly && (
                 <span style={{
                   display: "inline-flex", alignItems: "center", gap: 5,

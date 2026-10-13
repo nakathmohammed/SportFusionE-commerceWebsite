@@ -221,10 +221,10 @@ export default function SportsPage({ navigate }: Props) {
             TOP BRANDS FOR EVERY SPORT
           </p>
           <div style={{ display: "flex", gap: 32, justifyContent: "center", flexWrap: "wrap" }}>
-            {["NIKE", "ADIDAS", "PUMA", "UNDER ARMOUR", "REEBOK"].map((name) => (
+            {["Nike", "Adidas", "Puma", "Under Armour", "Reebok"].map((name) => (
               <button
                 key={name}
-                onClick={() => navigate("brands")}
+                onClick={() => navigate("listing", { brand: name })}
                 style={{
                   fontFamily: "'Anton', sans-serif",
                   fontSize: "1.1rem",
@@ -238,7 +238,7 @@ export default function SportsPage({ navigate }: Props) {
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "#fff"; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.75)"; }}
               >
-                {name}
+                {name.toUpperCase()}
               </button>
             ))}
           </div>

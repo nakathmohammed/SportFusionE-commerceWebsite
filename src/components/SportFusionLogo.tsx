@@ -24,6 +24,18 @@ export default function SportFusionLogo({ variant }: Props) {
     );
   }
 
+  if (variant === "footer") {
+    return (
+      <div
+        className="sportfusion-logo sportfusion-logo-footer"
+        role="img"
+        aria-label="SportFusion — Multiple Brands. One Destination."
+      >
+        <img className="sportfusion-footer-reference" src={fullReference} alt="" />
+      </div>
+    );
+  }
+
   return (
     <div
       className={`sportfusion-logo sportfusion-logo-${variant}`}

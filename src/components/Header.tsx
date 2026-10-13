@@ -402,7 +402,7 @@ export default function Header({
                 <button
                   key={b.id}
                   onClick={() => {
-                    navigate("brands")
+                    navigate("listing", { brand: b.name })
                     setOpenDropdown(null)
                   }}
                   style={{
