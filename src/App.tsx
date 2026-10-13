@@ -69,9 +69,16 @@ const pagePaths: Partial<Record<Page, string>> = {
 };
 
 const brandSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
+const supportedSports = ["Baseball", "Basketball", "Football", "Golf", "Running", "Soccer", "Tennis", "Training", "Yoga"];
+const sportSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");
 
 const getRouteFromLocation = (): { nav: NavState; product: Product | null } => {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const sportMatch = path.match(/^\/sports\/([^/]+)$/);
+  if (sportMatch) {
+    const sport = supportedSports.find((item) => sportSlug(item) === decodeURIComponent(sportMatch[1]));
+    if (sport) return { nav: { page: "listing", opts: { sport } }, product: null };
+  }
   const brandMatch = path.match(/^\/brands\/([^/]+)$/);
   if (brandMatch) {
     const brand = brands.find((item) => brandSlug(item.name) === decodeURIComponent(brandMatch[1]));
@@ -95,6 +102,9 @@ const getRouteFromLocation = (): { nav: NavState; product: Product | null } => {
 };
 
 const getNavigationUrl = (page: Page, opts?: Record<string, unknown>) => {
+  if (page === "listing" && typeof opts?.sport === "string" && !opts.brand && !opts.search) {
+    return `/sports/${sportSlug(opts.sport)}`;
+  }
   if (page === "listing" && typeof opts?.brand === "string") {
     return `/brands/${brandSlug(opts.brand)}`;
   }
@@ -111,7 +121,8 @@ const getNavigationUrl = (page: Page, opts?: Record<string, unknown>) => {
 
 export default function App() {
   const initialRoute = getRouteFromLocation();
-  const [loading, setLoading] = useState(true);
+  const [introVisible, setIntroVisible] = useState(true);
+  const [appReady, setAppReady] = useState(false);
   const [navState, setNavState] = useState<NavState>(initialRoute.nav);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(initialRoute.product);
   const [pageKey, setPageKey] = useState(0);
@@ -244,8 +255,12 @@ export default function App() {
     navigate("listing", { search: query });
   }, [navigate]);
 
-  const handleLoadingComplete = useCallback(() => {
-    setLoading(false);
+  const handleIntroReady = useCallback(() => {
+    setAppReady(true);
+  }, []);
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroVisible(false);
   }, []);
 
   const filter = navState.opts as { gender?: string; category?: string; brand?: string; sale?: boolean; search?: string; sport?: string } | undefined;
@@ -256,7 +271,7 @@ export default function App() {
     const commonProps = { navigate, onProductClick: handleProductClick };
     switch (navState.page) {
       case "home":
-        return <HomePage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} onSearchSubmit={handleSearchSubmit} heroReady={!loading} />;
+        return <HomePage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} onSearchSubmit={handleSearchSubmit} heroReady={appReady} />;
       case "men":
         return <MenPage key={pageKey} {...commonProps} onAddToCart={handleAddToCart} />;
       case "women":
@@ -304,11 +319,11 @@ export default function App() {
 
   return (
     <WishlistProvider value={wishlistValue}>
-      {loading && <LoadingScreen onComplete={handleLoadingComplete} />}
+      {introVisible && <LoadingScreen onReady={handleIntroReady} onComplete={handleIntroComplete} />}
 
       <div
         style={{
-          opacity: loading ? 0 : 1,
+          opacity: appReady ? 1 : 0,
           transition: "opacity 0.6s ease",
           minHeight: "100vh",
           display: "flex",
@@ -318,6 +333,7 @@ export default function App() {
       >
         <Header
           currentPage={navState.page}
+          activeSport={filter?.sport}
           navigate={navigate}
           cartCount={cartCount}
           wishlistCount={wishlistItems.length}

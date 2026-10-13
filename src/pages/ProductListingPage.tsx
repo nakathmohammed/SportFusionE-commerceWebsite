@@ -228,9 +228,14 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
   const activeBrand = filter?.brand
     ? brands.find((brand) => brand.name === filter.brand)
     : undefined;
+  const activeSport = filter?.sport;
   const scopedProducts = useMemo(
-    () => activeBrand ? products.filter((product) => product.brand === activeBrand.name) : products,
-    [activeBrand]
+    () => products.filter((product) => {
+      if (activeBrand && product.brand !== activeBrand.name) return false;
+      if (activeSport && product.sport?.toLowerCase() !== activeSport.toLowerCase()) return false;
+      return true;
+    }),
+    [activeBrand, activeSport]
   );
   // Initialise from incoming filter opts (e.g. navigating from Sports page)
   const [gender, setGender] = useState(filter?.gender || "all");
@@ -238,7 +243,8 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
   const [selectedBrands, setSelectedBrands] = useState<Set<string>>(
     new Set()
   );
-  const [selectedSport, setSelectedSport] = useState(filter?.sport || "all");
+  const [selectedSport, setSelectedSport] = useState(activeSport || "all");
+  const [selectedSizes, setSelectedSizes] = useState<Set<string>>(new Set());
   const [priceMax, setPriceMax] = useState(300);
   const [saleOnly, setSaleOnly] = useState(filter?.sale || false);
   const [sortBy, setSortBy] = useState("featured");
@@ -250,11 +256,19 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
       return next;
     });
 
+  const toggleSize = (size: string) =>
+    setSelectedSizes((previous) => {
+      const next = new Set(previous);
+      next.has(size) ? next.delete(size) : next.add(size);
+      return next;
+    });
+
   const clearAll = () => {
     setGender("all");
     setType("all");
     setSelectedBrands(new Set());
-    setSelectedSport("all");
+    setSelectedSport(activeSport || "all");
+    setSelectedSizes(new Set());
     setPriceMax(300);
     setSaleOnly(false);
     setSortBy("featured");
@@ -270,6 +284,8 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
       if (selectedBrands.size > 0 && !selectedBrands.has(p.brand)) return false;
       // Sport
       if (selectedSport !== "all" && p.sport?.toLowerCase() !== selectedSport.toLowerCase()) return false;
+      // Size (any selected size can match)
+      if (selectedSizes.size > 0 && !p.sizes?.some((size) => selectedSizes.has(size))) return false;
       // Max price
       if (p.price > priceMax) return false;
       // Sale only
@@ -288,13 +304,19 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
       if (sortBy === "newest") return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
       return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
     });
-  }, [gender, type, selectedBrands, selectedSport, priceMax, saleOnly, sortBy, filter, scopedProducts]);
+  }, [gender, type, selectedBrands, selectedSport, selectedSizes, priceMax, saleOnly, sortBy, filter, scopedProducts]);
 
   const hasFilter =
-    gender !== "all" || type !== "all" || selectedBrands.size > 0 || selectedSport !== "all" || saleOnly || priceMax < 300;
+    gender !== "all" || type !== "all" || selectedBrands.size > 0 || (!activeSport && selectedSport !== "all") || selectedSizes.size > 0 || saleOnly || priceMax < 300;
 
   const availableSports = useMemo(
     () => Array.from(new Set(scopedProducts.map((product) => product.sport).filter(Boolean) as string[])).sort(),
+    [scopedProducts]
+  );
+  const availableSizes = useMemo(
+    () => Array.from(new Set(scopedProducts.flatMap((product) => product.sizes ?? []))).sort((a, b) =>
+      a.localeCompare(b, undefined, { numeric: true })
+    ),
     [scopedProducts]
   );
 
@@ -304,6 +326,7 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
       if (gender !== "all" && p.gender !== gender) return false;
       if (type !== "all" && p.category !== type) return false;
       if (selectedSport !== "all" && p.sport?.toLowerCase() !== selectedSport.toLowerCase()) return false;
+      if (selectedSizes.size > 0 && !p.sizes?.some((size) => selectedSizes.has(size))) return false;
       if (p.price > priceMax) return false;
       if (saleOnly && !p.isSale) return false;
       if (filter?.search) {
@@ -314,14 +337,14 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
     const counts: Record<string, number> = {};
     BRANDS.forEach((b) => { counts[b] = base.filter((p) => p.brand === b).length; });
     return counts;
-  }, [gender, type, selectedSport, priceMax, saleOnly, filter, scopedProducts]);
+  }, [gender, type, selectedSport, selectedSizes, priceMax, saleOnly, filter, scopedProducts]);
 
   const pageTitle = filter?.search
     ? `RESULTS FOR "${filter.search.toUpperCase()}"`
     : activeBrand
     ? `${activeBrand.name.toUpperCase()}`
-    : filter?.sport
-    ? `${filter.sport.toUpperCase()} GEAR`
+    : activeSport
+    ? `${activeSport.toUpperCase()} GEAR`
     : "ALL PRODUCTS";
 
   return (
@@ -339,8 +362,9 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
           <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10, fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.78rem", color: "rgba(255,255,255,0.35)" }}>
             <button onClick={() => navigate("home")} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.35)", cursor: "pointer", fontFamily: "inherit", fontSize: "inherit", padding: 0 }}>Home</button>
             <span>›</span>
+            {activeSport && <><button onClick={() => navigate("sports")} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.35)", cursor: "pointer", fontFamily: "inherit", fontSize: "inherit", padding: 0 }}>Sports</button><span>›</span></>}
             {activeBrand && <><button onClick={() => navigate("brands")} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.35)", cursor: "pointer", fontFamily: "inherit", fontSize: "inherit", padding: 0 }}>Brands</button><span>›</span></>}
-            <span style={{ color: "#7CFC89" }}>{activeBrand?.name ?? "Products"}</span>
+            <span style={{ color: "#7CFC89" }}>{activeBrand?.name ?? activeSport ?? "Products"}</span>
           </div>
           <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
             <div>
@@ -431,10 +455,10 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
           <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.66rem", color: "rgba(255,255,255,0.28)", letterSpacing: "0.18em", flexShrink: 0, marginLeft: 8 }}>
             SPORT:
           </span>
-          {["all", ...availableSports].map((sport) => (
+          {(activeSport ? [activeSport] : ["all", ...availableSports]).map((sport) => (
             <button
               key={sport}
-              onClick={() => setSelectedSport(sport)}
+              onClick={() => { if (!activeSport) setSelectedSport(sport); }}
               style={{
                 padding: "5px 13px",
                 borderRadius: 20,
@@ -443,7 +467,7 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
                 color: selectedSport === sport ? "#7CFC89" : "rgba(255,255,255,0.52)",
                 fontFamily: "'Kantumruy Pro', sans-serif",
                 fontSize: "0.77rem",
-                cursor: "pointer",
+                cursor: activeSport ? "default" : "pointer",
                 transition: "all 0.15s",
               }}
             >
@@ -519,6 +543,7 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
                 (gender === "all" || p.gender === gender) &&
                 (type === "all" || p.category === type) &&
                 (selectedSport === "all" || p.sport?.toLowerCase() === selectedSport.toLowerCase()) &&
+                (selectedSizes.size === 0 || p.sizes?.some((size) => selectedSizes.has(size))) &&
                 p.price <= priceMax &&
                 (!saleOnly || p.isSale)
               ).length} />
@@ -535,6 +560,37 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
               );
             })}
           </div>
+
+          {/* ── SIZE ── */}
+          {availableSizes.length > 0 && (
+            <div style={{ padding: "16px 18px", borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
+              <SLabel>Size</SLabel>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                {availableSizes.map((size) => {
+                  const checked = selectedSizes.has(size);
+                  return (
+                    <button
+                      key={size}
+                      onClick={() => toggleSize(size)}
+                      style={{
+                        minWidth: 34,
+                        padding: "5px 7px",
+                        borderRadius: 4,
+                        border: checked ? "1px solid #35943D" : "1px solid rgba(255,255,255,0.12)",
+                        background: checked ? "rgba(53,148,61,0.16)" : "transparent",
+                        color: checked ? "#7CFC89" : "rgba(255,255,255,0.55)",
+                        fontFamily: "'Kantumruy Pro', sans-serif",
+                        fontSize: "0.7rem",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {size}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
           {/* ── MAX PRICE slider ── */}
           <div style={{ padding: "16px 18px" }}>
@@ -574,9 +630,12 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
               {Array.from(selectedBrands).map((b) => (
                 <FilterPill key={b} label={b} onRemove={() => toggleBrand(b)} />
               ))}
-              {selectedSport !== "all" && (
+              {!activeSport && selectedSport !== "all" && (
                 <FilterPill label={selectedSport} onRemove={() => setSelectedSport("all")} />
               )}
+              {Array.from(selectedSizes).map((size) => (
+                <FilterPill key={size} label={`Size ${size}`} onRemove={() => toggleSize(size)} />
+              ))}
               {saleOnly && (
                 <span style={{
                   display: "inline-flex", alignItems: "center", gap: 5,

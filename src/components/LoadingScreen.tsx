@@ -1,108 +1,96 @@
 import { useEffect, useState } from "react";
 import SportFusionLogo from "./SportFusionLogo";
+import heroBackground from "@/imports/hero_BG.png";
+import logoSymbol from "@/imports/SPORTFUSION_S_SYMBOL.png";
 
 interface Props {
+  onReady: () => void;
   onComplete: () => void;
 }
 
-export default function LoadingScreen({ onComplete }: Props) {
-  const [phase, setPhase] = useState<"mark" | "logo" | "fade">("mark");
+type IntroPhase = "loading" | "ready" | "entering";
+
+export default function LoadingScreen({ onReady, onComplete }: Props) {
+  const [phase, setPhase] = useState<IntroPhase>("loading");
 
   useEffect(() => {
-    const t1 = setTimeout(() => setPhase("logo"), 700);
-    const t2 = setTimeout(() => setPhase("fade"), 2000);
-    const t3 = setTimeout(() => onComplete(), 2700);
-    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
-  }, [onComplete]);
+    let active = true;
+    const startedAt = Date.now();
+
+    const loadAsset = (src: string) =>
+      new Promise<void>((resolve) => {
+        const image = new Image();
+        image.onload = () => resolve();
+        image.onerror = () => resolve();
+        image.src = src;
+        if (image.complete) resolve();
+      });
+
+    const assets = Promise.allSettled([
+      loadAsset(heroBackground),
+      loadAsset(logoSymbol),
+      document.fonts?.ready ?? Promise.resolve(),
+    ]);
+    const safetyTimeout = new Promise<void>((resolve) => window.setTimeout(resolve, 3500));
+
+    Promise.race([assets, safetyTimeout]).then(() => {
+      const minimumDelay = Math.max(0, 900 - (Date.now() - startedAt));
+      window.setTimeout(() => {
+        if (!active) return;
+        setPhase("ready");
+        onReady();
+      }, minimumDelay);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [onReady]);
+
+  const enterSite = () => {
+    if (phase !== "ready") return;
+    setPhase("entering");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(onComplete, reducedMotion ? 450 : 1000);
+  };
 
   return (
     <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 9999,
-        backgroundColor: "#000",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 32,
-        animation: phase === "fade" ? "screenFadeOut 0.7s ease 0.2s forwards" : undefined,
+      className={`sf-intro sf-intro-${phase}`}
+      role="button"
+      tabIndex={phase === "ready" ? 0 : -1}
+      aria-label={phase === "ready" ? "Enter SportFusion" : "SportFusion is loading"}
+      aria-busy={phase === "loading"}
+      onClick={enterSite}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          enterSite();
+        }
       }}
     >
-      {/* S-mark pulse ring — visible only during 'mark' phase */}
-      <div
-        style={{
-          position: "absolute",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          opacity: phase === "mark" ? 1 : 0,
-          transition: "opacity 0.4s ease",
-        }}
-      >
-        <div
-          style={{
-            width: 80,
-            height: 80,
-            borderRadius: "50%",
-            border: "2px solid rgba(124,252,137,0.4)",
-            animation: "logoMarkPulse 1.4s ease infinite",
-          }}
-        />
-      </div>
+      <img className="sf-intro-background" src={heroBackground} alt="" />
+      <div className="sf-intro-shade" />
+      <div className="sf-intro-light sf-intro-light-left" />
+      <div className="sf-intro-light sf-intro-light-right" />
 
-      {/* Full logo — fades/scales in after mark phase */}
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 0,
-          animation:
-            phase === "mark"
-              ? "scaleIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards"
-              : phase === "logo"
-              ? "logoReveal 0.55s cubic-bezier(0.22,1,0.36,1) forwards"
-              : undefined,
-          opacity: 0,
-        }}
-      >
-        <div
-          style={{
-            filter:
-              phase === "logo" || phase === "fade"
-                ? "drop-shadow(0 0 24px rgba(124,252,137,0.5))"
-                : "drop-shadow(0 0 8px rgba(124,252,137,0.2))",
-            transition: "filter 0.6s ease",
-          }}
-        >
+      <div className="sf-intro-content">
+        <div className="sf-intro-logo">
           <SportFusionLogo variant="loading" />
         </div>
+
+        <div className="sf-intro-progress" aria-hidden="true">
+          <span />
+        </div>
+
+        <p className="sf-intro-status" aria-live="polite">
+          {phase === "loading" ? "PREPARING YOUR EXPERIENCE" : "CLICK ANYWHERE TO ENTER"}
+        </p>
+        {phase === "ready" && <span className="sf-intro-enter-line" aria-hidden="true" />}
       </div>
 
-      {/* Loading bar */}
-      <div
-        style={{
-          width: 200,
-          height: 2,
-          background: "rgba(255,255,255,0.08)",
-          borderRadius: 2,
-          overflow: "hidden",
-          opacity: phase === "logo" || phase === "fade" ? 1 : 0,
-          transition: "opacity 0.4s ease",
-        }}
-      >
-        <div
-          style={{
-            height: "100%",
-            background: "linear-gradient(90deg, #35943D, #7CFC89)",
-            borderRadius: 2,
-            width: phase === "fade" ? "100%" : phase === "logo" ? "55%" : "10%",
-            transition: "width 1.2s ease",
-          }}
-        />
-      </div>
+      <div className="sf-intro-blast" aria-hidden="true" />
+      <div className="sf-intro-wipe" aria-hidden="true" />
     </div>
   );
 }

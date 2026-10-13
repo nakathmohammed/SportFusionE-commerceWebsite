@@ -6,6 +6,7 @@ type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "
 
 interface Props {
   currentPage: Page
+  activeSport?: string
   navigate: (page: Page, opts?: Record<string, unknown>) => void
   cartCount: number
   wishlistCount: number
@@ -16,6 +17,7 @@ interface Props {
 }
 
 const sportItems = [
+  "Baseball",
   "Running",
   "Basketball",
   "Football",
@@ -35,6 +37,7 @@ const categoryItems = [
 
 export default function Header({
   currentPage,
+  activeSport,
   navigate,
   cartCount,
   wishlistCount,
@@ -92,23 +95,27 @@ export default function Header({
     }
   }
 
-  const navLink = (label: string, page: Page) => (
+  const navLink = (label: string, page: Page) => {
+    const active = currentPage === page || (page === "sports" && Boolean(activeSport))
+    return (
     <button
       onClick={() => handleNav(page)}
       className={`font-kantumruy font-medium text-sm px-1 py-1 transition-colors relative group ${
-        currentPage === page
+        active
           ? "text-[#7CFC89]"
           : "text-white hover:text-[#7CFC89]"
       }`}
+      aria-current={active ? "page" : undefined}
     >
       {label}
       <span
         className={`absolute bottom-0 left-0 h-0.5 bg-[#35943D] transition-all duration-200 ${
-          currentPage === page ? "w-full" : "w-0 group-hover:w-full"
+          active ? "w-full" : "w-0 group-hover:w-full"
         }`}
       />
     </button>
-  )
+    )
+  }
 
   return (
     <>
@@ -499,15 +506,15 @@ export default function Header({
                 <button
                   key={s}
                   onClick={() => {
-                    navigate("sports")
+                    navigate("listing", { sport: s })
                     setOpenDropdown(null)
                   }}
                   style={{
                     padding: "4px 14px",
                     borderRadius: 20,
-                    border: "1px solid rgba(255,255,255,0.12)",
-                    background: "transparent",
-                    color: "rgba(255,255,255,0.7)",
+                    border: activeSport === s ? "1px solid #35943D" : "1px solid rgba(255,255,255,0.12)",
+                    background: activeSport === s ? "rgba(53,148,61,0.16)" : "transparent",
+                    color: activeSport === s ? "#7CFC89" : "rgba(255,255,255,0.7)",
                     fontSize: "0.78rem",
                     fontFamily: "'Kantumruy Pro', sans-serif",
                     cursor: "pointer",
@@ -520,9 +527,9 @@ export default function Header({
                   }}
                   onMouseLeave={(e) => {
                     ;(e.currentTarget as HTMLElement).style.color =
-                      "rgba(255,255,255,0.7)"
+                      activeSport === s ? "#7CFC89" : "rgba(255,255,255,0.7)"
                     ;(e.currentTarget as HTMLElement).style.borderColor =
-                      "rgba(255,255,255,0.12)"
+                      activeSport === s ? "#35943D" : "rgba(255,255,255,0.12)"
                   }}
                 >
                   {s}
@@ -650,7 +657,7 @@ export default function Header({
                   fontFamily: "'Kantumruy Pro', sans-serif",
                   fontSize: "1rem",
                   fontWeight: 500,
-                  color: currentPage === page ? "#7CFC89" : "#fff",
+                  color: currentPage === page || (page === "sports" && Boolean(activeSport)) ? "#7CFC89" : "#fff",
                   background: "none",
                   cursor: "pointer",
                 }}

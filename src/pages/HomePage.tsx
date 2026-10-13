@@ -569,7 +569,7 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
             {sportCategories.map((sport) => (
               <button
                 key={sport.id}
-                onClick={() => navigate("sports")}
+                onClick={() => navigate("listing", { sport: sport.name })}
                 style={{
                   position: "relative",
                   borderRadius: 10,
