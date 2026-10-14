@@ -34,6 +34,9 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
         transform: hovered ? "translateY(-4px)" : "none",
         boxShadow: hovered ? "0 12px 40px rgba(53,148,61,0.2)" : "none",
         position: "relative",
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
       }}
     >
       {/* Image */}
@@ -46,6 +49,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
             : "rgba(20,30,20,0.5)",
           borderBottom: containedImage ? "1px solid rgba(0,240,255,0.28)" : "none",
           aspectRatio: "1",
+          flexShrink: 0,
         }}
       >
         <img
@@ -197,7 +201,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
       </div>
 
       {/* Info */}
-      <div style={{ padding: "14px 14px 16px" }}>
+      <div style={{ padding: "14px 14px 16px", display: "flex", flexDirection: "column", flex: 1 }}>
         <div
           style={{
             fontFamily: "'Kantumruy Pro', sans-serif",
@@ -218,9 +222,12 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
             color: "#fff",
             fontWeight: 500,
             marginBottom: 8,
-            whiteSpace: "nowrap",
+            minHeight: "2.5em",
+            lineHeight: 1.25,
+            display: "-webkit-box",
+            WebkitBoxOrient: "vertical",
+            WebkitLineClamp: 2,
             overflow: "hidden",
-            textOverflow: "ellipsis",
           }}
         >
           {product.name}
@@ -253,7 +260,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
         </div>
 
         {/* Price */}
-        <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: "auto" }}>
           <span
             style={{
               fontFamily: "'Anton', sans-serif",
