@@ -5,12 +5,17 @@ import adidasAdizeroGolfVisor from "@/imports/adidas-adizero-golf-visor.png";
 import adidasAdizeroTennisCap from "@/imports/adidas-adizero-tennis-cap.png";
 import adidasAeroreadyGolfCapWhite from "@/imports/adidas-aeroready-golf-cap-white.png";
 import adidasAeroreadyTennisCap from "@/imports/adidas-aeroready-tennis-cap.png";
+import adidasBasketballEssentialsPouch from "@/imports/adidas-basketball-essentials-pouch.png";
+import adidasBasketballGraphicTee from "@/imports/adidas-basketball-graphic-tee.png";
+import adidasBasketballTrainingBackpack from "@/imports/adidas-basketball-training-backpack.png";
 import adidasBlackClubTennisShorts from "@/imports/adidas-black-club-tennis-shorts.png";
+import adidasBlueBasketballJerseySet from "@/imports/adidas-blue-basketball-jersey-set.png";
 import adidasClassicWaistBag from "@/imports/adidas-classic-waist-bag.png";
 import adidasClimawarmGolfGloves from "@/imports/adidas-climawarm-golf-gloves.png";
 import adidasCloudfoamTrailRunner from "@/imports/adidas-cloudfoam-trail-runner.png";
 import adidasClimaproofCourtShoes from "@/imports/adidas-climaproof-court-shoes.png";
 import adidasColorblockPerformancePolo from "@/imports/adidas-colorblock-performance-polo.png";
+import adidasCourtSpeedBasketballShoes from "@/imports/adidas-court-speed-basketball-shoes.png";
 import adidasDuramoCourt from "@/imports/adidas-duramo-court.png";
 import adidasDuramoSpeedBlack from "@/imports/adidas-duramo-speed-black.png";
 import adidasGolfDuffelBag from "@/imports/adidas-golf-duffel-bag.png";
@@ -18,7 +23,9 @@ import adidasGolfHydrationBottle from "@/imports/adidas-golf-hydration-bottle.pn
 import adidasGolfTrainingPants from "@/imports/adidas-golf-training-pants.png";
 import adidasGolfWindJacket from "@/imports/adidas-golf-wind-jacket.png";
 import adidasGolfWristbands from "@/imports/adidas-golf-wristbands.png";
+import adidasGraphicIndoorBasketballRed from "@/imports/adidas-graphic-indoor-basketball-red.png";
 import adidasKnitSupportRunner from "@/imports/adidas-knit-support-runner.png";
+import adidasLightstrikeBasketballTrainingShoes from "@/imports/adidas-lightstrike-basketball-training-shoes.png";
 import adidasLightstrikeGolfTrainingShoes from "@/imports/adidas-lightstrike-golf-training-shoes.png";
 import adidasMeshCourtShorts from "@/imports/adidas-mesh-court-shorts.png";
 import adidasNavyCourtPolo from "@/imports/adidas-navy-court-polo.png";
@@ -27,11 +34,14 @@ import adidasResponseRunnerWhiteBlue from "@/imports/adidas-response-runner-whit
 import adidasRunfalconBlackWhite from "@/imports/adidas-runfalcon-black-white.png";
 import adidasRunningArmSleeves from "@/imports/adidas-running-arm-sleeves.png";
 import adidasRunningUtilityBelt from "@/imports/adidas-running-utility-belt.png";
+import adidasSignatureIndoorBasketballBlack from "@/imports/adidas-signature-indoor-basketball-black.png";
+import adidasSleevelessBasketballTrainingTee from "@/imports/adidas-sleeveless-basketball-training-tee.png";
 import adidasSleevelessCourtTennisSet from "@/imports/adidas-sleeveless-court-tennis-set.png";
 import adidasStructuredCushionRunner from "@/imports/adidas-structured-cushion-runner.png";
 import adidasTechfitCompressionTop from "@/imports/adidas-techfit-compression-top.png";
 import adidasTennisHeadbands from "@/imports/adidas-tennis-headbands.png";
 import adidasTerrexBucketHat from "@/imports/adidas-terrex-bucket-hat.png";
+import adidasThreeStripeBasketballShorts from "@/imports/adidas-three-stripe-basketball-shorts.png";
 import adidasThreeStripeRaglanTennisTee from "@/imports/adidas-three-stripe-raglan-tennis-tee.png";
 import adidasTrefoilMeshCap from "@/imports/adidas-trefoil-mesh-cap.png";
 import adidasUltraboostCourt from "@/imports/adidas-ultraboost-court.png";
@@ -1152,6 +1162,179 @@ export const products: Product[] = [
     colors: ["#FFFFFF", "#000000"],
     sizes: ["7", "8", "9", "10", "11", "12"],
     description: "White performance shoes with oversized black stripes and a thick Lightstrike cushioning platform.",
+  },
+  {
+    id: 141,
+    name: "Lightstrike Basketball Training Shoes",
+    brand: "Adidas",
+    price: 129.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Basketball",
+    image: adidasLightstrikeBasketballTrainingShoes,
+    imageFit: "contain",
+    imagePadding: 16,
+    isNew: true,
+    rating: 4.8,
+    reviews: 154,
+    colors: ["#FFFFFF", "#000000"],
+    sizes: ["7", "8", "9", "10", "11", "12"],
+    description: "White basketball training shoes with oversized black stripes and a thick Lightstrike cushioning platform.",
+  },
+  {
+    id: 142,
+    name: "Court Speed Basketball Shoes",
+    brand: "Adidas",
+    price: 94.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Basketball",
+    image: adidasCourtSpeedBasketballShoes,
+    imageFit: "contain",
+    imagePadding: 18,
+    rating: 4.6,
+    reviews: 137,
+    colors: ["#000000", "#FFFFFF"],
+    sizes: ["7", "8", "9", "10", "11", "12"],
+    description: "Black low-profile court shoes with bold white stripes, a breathable upper, and lightweight responsive cushioning.",
+  },
+  {
+    id: 143,
+    name: "Sleeveless Basketball Training Tee",
+    brand: "Adidas",
+    price: 44.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Basketball",
+    image: adidasSleevelessBasketballTrainingTee,
+    imageFit: "contain",
+    imagePadding: 8,
+    isNew: true,
+    rating: 4.6,
+    reviews: 108,
+    colors: ["#202020", "#BFC6CD"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description: "Black sleeveless basketball training tee with contrast piping and a loose, movement-friendly court fit.",
+  },
+  {
+    id: 144,
+    name: "Three-Stripe Basketball Shorts",
+    brand: "Adidas",
+    price: 39.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Basketball",
+    image: adidasThreeStripeBasketballShorts,
+    imageFit: "contain",
+    imagePadding: 24,
+    rating: 4.5,
+    reviews: 126,
+    colors: ["#000000", "#D8DCE0"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description: "Black basketball shorts with a grey side panel, curved three-stripe graphics, and a flexible elastic waistband.",
+  },
+  {
+    id: 145,
+    name: "Blue Basketball Jersey Set",
+    brand: "Adidas",
+    price: 79.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Basketball",
+    image: adidasBlueBasketballJerseySet,
+    imageFit: "contain",
+    imagePadding: 8,
+    rating: 4.7,
+    reviews: 119,
+    colors: ["#243EDB", "#FFFFFF"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description: "Coordinated royal blue basketball jersey and shorts set with contrast trim and a lightweight athletic silhouette.",
+  },
+  {
+    id: 146,
+    name: "Basketball Graphic Training Tee",
+    brand: "Adidas",
+    price: 34.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Basketball",
+    image: adidasBasketballGraphicTee,
+    imageFit: "contain",
+    imagePadding: 8,
+    rating: 4.6,
+    reviews: 142,
+    colors: ["#FFFFFF", "#27458A"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description: "White short-sleeve basketball tee with a blue chest graphic and an easy training fit for unrestricted movement.",
+  },
+  {
+    id: 147,
+    name: "Graphic Indoor Basketball Red",
+    brand: "Adidas",
+    price: 29.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Basketball",
+    image: adidasGraphicIndoorBasketballRed,
+    imageFit: "contain",
+    imagePadding: 18,
+    isNew: true,
+    rating: 4.7,
+    reviews: 164,
+    colors: ["#000000", "#D12635", "#FFFFFF"],
+    sizes: ["Size 7"],
+    description: "Black and red indoor basketball with an all-over geometric print and high-contrast white Adidas branding.",
+  },
+  {
+    id: 148,
+    name: "Signature Indoor Basketball Black",
+    brand: "Adidas",
+    price: 34.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Basketball",
+    image: adidasSignatureIndoorBasketballBlack,
+    imageFit: "contain",
+    imagePadding: 18,
+    rating: 4.7,
+    reviews: 151,
+    colors: ["#000000", "#C62828", "#BFC6CD"],
+    sizes: ["Size 7"],
+    description: "Black indoor basketball with silver channel lines, red branding, and a textured grip surface.",
+  },
+  {
+    id: 149,
+    name: "Basketball Training Backpack",
+    brand: "Adidas",
+    price: 59.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Basketball",
+    image: adidasBasketballTrainingBackpack,
+    imageFit: "contain",
+    imagePadding: 22,
+    rating: 4.6,
+    reviews: 117,
+    colors: ["#000000", "#FFFFFF"],
+    sizes: ["One Size"],
+    description: "Black basketball training backpack with multiple zip compartments, mesh side storage, and padded carry straps.",
+  },
+  {
+    id: 150,
+    name: "Basketball Essentials Pouch",
+    brand: "Adidas",
+    price: 19.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Basketball",
+    image: adidasBasketballEssentialsPouch,
+    imageFit: "contain",
+    imagePadding: 24,
+    rating: 4.5,
+    reviews: 83,
+    colors: ["#000000", "#FFFFFF"],
+    sizes: ["One Size"],
+    description: "Compact black zip pouch with oversized white Adidas branding for small court and travel essentials.",
   },
   // ── WOMEN ────────────────────────────────────────────────────────────────
   {
