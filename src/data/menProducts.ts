@@ -41,12 +41,6 @@ export const menProducts: Product[] = [
     isNew: true, rating: 4.6, reviews: 156, colors: ["#E31837", "#000000"], sizes: ["7","8","9","10","11"],
     description: "PWRPLATE carbon-infused propulsion plate inside NITRO foam for elite race-day energy return.",
   },
-  {
-    id: 205, name: "Nike Pegasus 41", brand: "Nike", price: 134.99,
-    category: "Shoes", gender: "men", sport: "Running", image: r(RUN_SHOE, 1),
-    isNew: true, rating: 4.8, reviews: 312, colors: ["#FF6B35", "#000000", "#FFFFFF"], sizes: ["7","8","9","10","11","12"],
-    description: "ReactX foam with Air Zoom unit for a springy, energised feeling mile after mile.",
-  },
 
   // ── BASKETBALL · SHOES ────────────────────────────────────────
   {
@@ -78,12 +72,6 @@ export const menProducts: Product[] = [
 
   // ── GOLF · SHOES ──────────────────────────────────────────────
   {
-    id: 220, name: "Nike Air Max 270 Golf", brand: "Nike", price: 159.99,
-    category: "Shoes", gender: "men", sport: "Golf", image: r(COURT, 0),
-    rating: 4.5, reviews: 134, colors: ["#FFFFFF", "#000000", "#336600"], sizes: ["7","8","9","10","11","12"],
-    description: "Air Max cushioning meets golf-specific traction. Comfort for 18 holes without sacrificing stability.",
-  },
-  {
     id: 222, name: "Puma Ignite Fasten8 Pro", brand: "Puma", price: 134.99,
     category: "Shoes", gender: "men", sport: "Golf", image: r(COURT, 0),
     rating: 4.4, reviews: 98, colors: ["#000000", "#E31837"], sizes: ["8","9","10","11","12"],
@@ -111,13 +99,6 @@ export const menProducts: Product[] = [
 
   // ── TENNIS · SHOES ───────────────────────────────────────────
   {
-    id: 230, name: "Nike Court Air Zoom Vapor 11", brand: "Nike", price: 149.99,
-    category: "Shoes", gender: "men", sport: "Tennis", image: r(COURT, 0),
-    isNew: true, rating: 4.7, reviews: 223, colors: ["#FF6B35", "#FFFFFF", "#000000"], sizes: ["7","8","9","10","11","12"],
-    description: "Air Zoom technology with herringbone outsole. The preferred shoe of ATP clay and hard court pros.",
-    featured: true,
-  },
-  {
     id: 232, name: "Puma Slam Shield", brand: "Puma", price: 99.99,
     originalPrice: 119.99, category: "Shoes", gender: "men", sport: "Tennis", image: r(COURT, 0),
     isSale: true, salePercent: 16, rating: 4.3, reviews: 134,
@@ -139,12 +120,6 @@ export const menProducts: Product[] = [
   },
 
   // ── BASEBALL · SHOES ─────────────────────────────────────────
-  {
-    id: 240, name: "Nike Force Zoom Trout 9", brand: "Nike", price: 119.99,
-    category: "Shoes", gender: "men", sport: "Baseball", image: r(RUN_SHOE, 3),
-    isNew: true, rating: 4.7, reviews: 178, colors: ["#000000", "#E31837"], sizes: ["8","9","10","11","12"],
-    description: "Zoom Air cushioning with engineered mesh upper. Mike Trout's signature cleat for fielders.",
-  },
   {
     id: 242, name: "UA Harper 7 Low", brand: "Under Armour", price: 124.99,
     category: "Shoes", gender: "men", sport: "Baseball", image: r(RUN_SHOE, 2),
@@ -177,13 +152,6 @@ export const menProducts: Product[] = [
     category: "Apparel", gender: "men", sport: "Running", image: r(APPAREL, 0),
     isNew: true, rating: 4.6, reviews: 198, colors: ["#000000", "#7CFC89", "#FF6B35"], sizes: ["S","M","L","XL","XXL"],
     description: "Sweat-wicking Dri-FIT fabric with reflective details for low-light visibility on morning runs.",
-  },
-  {
-    id: 251, name: "Adidas Own The Run Tee", brand: "Adidas", price: 39.99,
-    originalPrice: 49.99, category: "Apparel", gender: "men", sport: "Running", image: r(APPAREL, 1),
-    isSale: true, salePercent: 20, rating: 4.5, reviews: 167,
-    colors: ["#FFFFFF", "#000000", "#1976D2"], sizes: ["S","M","L","XL","XXL"],
-    description: "AEROREADY moisture management with slim fit construction. Light and breathable for fast training days.",
   },
   {
     id: 252, name: "Puma Run Favourite Tee", brand: "Puma", price: 34.99,
@@ -220,12 +188,6 @@ export const menProducts: Product[] = [
     featured: true,
   },
   {
-    id: 261, name: "Adidas Select Basketball Tee", brand: "Adidas", price: 44.99,
-    category: "Apparel", gender: "men", sport: "Basketball", image: r(APPAREL, 3),
-    rating: 4.5, reviews: 156, colors: ["#000000", "#FFFFFF", "#FFD700"], sizes: ["S","M","L","XL","XXL"],
-    description: "AEROREADY fabric with mesh inserts for breathability during intense court sessions.",
-  },
-  {
     id: 262, name: "UA Baseline Curry Hoodie", brand: "Under Armour", price: 64.99,
     originalPrice: 79.99, category: "Apparel", gender: "men", sport: "Basketball", image: r(APPAREL, 0),
     isSale: true, salePercent: 19, rating: 4.6, reviews: 143,
@@ -259,13 +221,6 @@ export const menProducts: Product[] = [
     isNew: true, rating: 4.8, reviews: 267, colors: ["#FFFFFF", "#000000", "#336600"], sizes: ["S","M","L","XL","XXL"],
     description: "Dri-FIT ADV fabric with stretchy woven texture. The official polo of Tiger Woods.",
     featured: true,
-  },
-  {
-    id: 271, name: "Adidas Ultimate365 Polo", brand: "Adidas", price: 64.99,
-    originalPrice: 79.99, category: "Apparel", gender: "men", sport: "Golf", image: r(APPAREL, 1),
-    isSale: true, salePercent: 19, rating: 4.6, reviews: 198,
-    colors: ["#FFFFFF", "#336600", "#1976D2"], sizes: ["S","M","L","XL","XXL"],
-    description: "PRIMEGREEN recycled material with 4-way stretch. Performance eco polo for the modern golfer.",
   },
   {
     id: 272, name: "Puma CLOUDSPUN Polo", brand: "Puma", price: 69.99,
@@ -328,13 +283,6 @@ export const menProducts: Product[] = [
     description: "Dri-FIT mesh jersey with tackle-twill number option. Team-grade construction for competitive play.",
   },
   {
-    id: 291, name: "Adidas Batting Practice Jersey", brand: "Adidas", price: 59.99,
-    originalPrice: 74.99, category: "Apparel", gender: "men", sport: "Baseball", image: r(APPAREL, 0),
-    isSale: true, salePercent: 20, rating: 4.4, reviews: 134,
-    colors: ["#FFFFFF", "#000000", "#1976D2"], sizes: ["S","M","L","XL","XXL"],
-    description: "Full-button AEROREADY jersey with mesh back panel. Stay cool in the dugout and on deck.",
-  },
-  {
     id: 292, name: "UA Performance Baseball Tee", brand: "Under Armour", price: 49.99,
     category: "Apparel", gender: "men", sport: "Baseball", image: r(APPAREL, 1),
     rating: 4.5, reviews: 112, colors: ["#1976D2", "#E31837", "#FFFFFF"], sizes: ["S","M","L","XL","XXL"],
@@ -360,13 +308,6 @@ export const menProducts: Product[] = [
     category: "Accessories", gender: "men", sport: "Running", image: r(ACCESSORY, 0),
     isNew: true, rating: 4.6, reviews: 212, colors: ["#000000", "#7CFC89"], sizes: ["One Size"],
     description: "Zippered expandable pouch with phone pocket and water bottle sleeve. Adjustable waist band.",
-  },
-  {
-    id: 301, name: "Adidas Running Cap", brand: "Adidas", price: 22.99,
-    originalPrice: 29.99, category: "Accessories", gender: "men", sport: "Running", image: r(ACCESSORY, 1),
-    isSale: true, salePercent: 23, rating: 4.5, reviews: 178,
-    colors: ["#000000", "#FFFFFF", "#1976D2"], sizes: ["One Size"],
-    description: "AEROREADY moisture-wicking sweatband with UPF 30+ crown. Perforated back panel for airflow.",
   },
   {
     id: 302, name: "UA HOVR Arm Sleeve", brand: "Under Armour", price: 19.99,
@@ -407,23 +348,10 @@ export const menProducts: Product[] = [
     description: "Vented shoe compartment with padded team backpack straps. Fits a full kit plus hydration.",
   },
   {
-    id: 312, name: "Adidas Basketball Shooting Sleeve", brand: "Adidas", price: 19.99,
-    category: "Accessories", gender: "men", sport: "Basketball", image: r(ACCESSORY, 2),
-    rating: 4.4, reviews: 134, colors: ["#000000", "#FFD700", "#FFFFFF"], sizes: ["S","M","L","XL"],
-    description: "Compression shooting sleeve with ergonomic elbow joint. Worn by NBA players worldwide.",
-  },
-  {
     id: 313, name: "Nike Golf Cap", brand: "Nike", price: 27.99,
     category: "Accessories", gender: "men", sport: "Golf", image: r(ACCESSORY, 0),
     isNew: true, rating: 4.7, reviews: 167, colors: ["#FFFFFF", "#000000", "#336600"], sizes: ["One Size"],
     description: "Dri-FIT fabric with adjustable back strap. Low-profile 6-panel design for on-course style.",
-  },
-  {
-    id: 314, name: "Adidas Golf Glove", brand: "Adidas", price: 19.99,
-    originalPrice: 24.99, category: "Accessories", gender: "men", sport: "Golf", image: r(ACCESSORY, 1),
-    isSale: true, salePercent: 20, rating: 4.5, reviews: 134,
-    colors: ["#FFFFFF"], sizes: ["S","M","L","XL"],
-    description: "Premium Cabretta leather palm with synthetic back. Tour-level grip and breathability.",
   },
   {
     id: 315, name: "UA Storm Golf Bag", brand: "Under Armour", price: 179.99,
@@ -455,12 +383,6 @@ export const menProducts: Product[] = [
     isSale: true, salePercent: 19, rating: 4.6, reviews: 112,
     colors: ["#E31837", "#000000", "#FFFFFF"], sizes: ["S","M","L"],
     description: "ABS shell with EPS foam liner. Ventilated interior keeps you cool at the plate.",
-  },
-  {
-    id: 324, name: "Adidas Baseball Cap", brand: "Adidas", price: 24.99,
-    category: "Accessories", gender: "men", sport: "Baseball", image: r(ACCESSORY, 2),
-    rating: 4.5, reviews: 187, colors: ["#000000", "#E31837", "#FFFFFF"], sizes: ["One Size"],
-    description: "Structured crown with pre-curved bill. AEROREADY sweatband for a cool, focused game.",
   },
   {
     id: 325, name: "Reebok Running Headband", brand: "Reebok", price: 9.99,
