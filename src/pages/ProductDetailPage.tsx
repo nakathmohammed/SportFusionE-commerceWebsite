@@ -163,9 +163,9 @@ export default function ProductDetailPage({ product, navigate, onProductClick, o
                   borderRadius: 14,
                   overflow: "hidden",
                   background: containedImage
-                    ? "linear-gradient(145deg, rgba(49,71,41,0.42), rgba(37,74,43,0.16))"
+                    ? "linear-gradient(145deg, rgba(0,240,255,0.24), rgba(0,240,255,0.08))"
                     : "rgba(20,30,20,0.4)",
-                  border: "1px solid rgba(53,148,61,0.15)",
+                  border: containedImage ? "1px solid rgba(0,240,255,0.28)" : "1px solid rgba(53,148,61,0.15)",
                   aspectRatio: "1",
                   display: "flex",
                   alignItems: "center",
@@ -182,7 +182,7 @@ export default function ProductDetailPage({ product, navigate, onProductClick, o
                     width: "100%",
                     height: "100%",
                     objectFit: containedImage ? "contain" : "cover",
-                    padding: containedImage ? "clamp(24px, 7%, 52px)" : 0,
+                    padding: containedImage ? Math.max(product.imagePadding ?? 24, 12) : 0,
                     transition: "opacity 0.3s ease, transform 0.4s ease",
                     opacity: imageLoading ? 0.4 : 1,
                     transform: imageLoading ? "scale(1.03)" : "scale(1)",
@@ -249,7 +249,7 @@ export default function ProductDetailPage({ product, navigate, onProductClick, o
                         flex: "0 0 auto",
                         padding: 0,
                         position: "relative",
-                        background: "#0a0a0a",
+                        background: containedImage ? "rgba(0,240,255,0.1)" : "#0a0a0a",
                         transition: "all 0.2s",
                         boxShadow: active ? "0 0 12px rgba(53,148,61,0.35)" : "none",
                         outline: "none",

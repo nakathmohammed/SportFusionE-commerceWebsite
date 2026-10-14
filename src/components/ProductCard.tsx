@@ -42,9 +42,9 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
           position: "relative",
           overflow: "hidden",
           background: containedImage
-            ? "linear-gradient(145deg, rgba(49,71,41,0.42), rgba(37,74,43,0.16))"
+            ? "linear-gradient(145deg, rgba(0,240,255,0.24), rgba(0,240,255,0.08))"
             : "rgba(20,30,20,0.5)",
-          borderBottom: containedImage ? "1px solid rgba(124,252,137,0.12)" : "none",
+          borderBottom: containedImage ? "1px solid rgba(0,240,255,0.28)" : "none",
           aspectRatio: "1",
         }}
       >
@@ -55,7 +55,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
             width: "100%",
             height: "100%",
             objectFit: containedImage ? "contain" : "cover",
-            padding: containedImage ? "clamp(18px, 7%, 30px)" : 0,
+            padding: containedImage ? product.imagePadding ?? 24 : 0,
             transition: "transform 0.4s ease",
             transform: hovered ? `scale(${containedImage ? 1.04 : 1.07})` : "scale(1)",
           }}
