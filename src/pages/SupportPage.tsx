@@ -84,15 +84,15 @@ const content: Record<SupportType, { title: string; sub: string; sections: { hea
     sections: [
       {
         heading: "UK Standard Delivery",
-        body: "Free on orders over £50. £3.99 on orders under £50. Delivered in 3–5 business days via Royal Mail Tracked.",
+        body: "Free on orders over $50. $3.99 on orders under $50. Delivered in 3–5 business days with tracked shipping.",
       },
       {
         heading: "UK Express Delivery",
-        body: "£5.99. Order by 2pm GMT for next business day delivery via DPD.",
+        body: "$5.99. Order by 2pm for next business day delivery.",
       },
       {
         heading: "International Delivery",
-        body: "Available to 40+ countries. Rates start at £9.99 for Europe and £14.99 for the rest of the world. Delivery in 5–10 business days.",
+        body: "Available to 40+ countries. Rates start at $9.99 for nearby regions and $14.99 for the rest of the world. Delivery in 5–10 business days.",
       },
       {
         heading: "Order Processing",

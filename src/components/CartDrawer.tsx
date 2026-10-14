@@ -114,7 +114,7 @@ export default function CartDrawer({ open, onClose, items, onRemove, onQtyChange
         {subtotal < 50 && (
           <div style={{ padding: "12px 24px", background: "rgba(53,148,61,0.08)", borderBottom: "1px solid rgba(53,148,61,0.12)" }}>
             <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.78rem", color: "#7CFC89", marginBottom: 6 }}>
-              Add <strong>£{(50 - subtotal).toFixed(2)}</strong> more for free shipping!
+              Add <strong>${(50 - subtotal).toFixed(2)}</strong> more for free shipping!
             </p>
             <div style={{ height: 4, background: "rgba(255,255,255,0.08)", borderRadius: 2, overflow: "hidden" }}>
               <div
@@ -199,7 +199,12 @@ export default function CartDrawer({ open, onClose, items, onRemove, onQtyChange
                     <img
                       src={item.product.image}
                       alt={item.product.name}
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: item.product.imageFit === "contain" ? "contain" : "cover",
+                        padding: item.product.imageFit === "contain" ? 8 : 0,
+                      }}
                     />
                   </div>
 
@@ -241,7 +246,7 @@ export default function CartDrawer({ open, onClose, items, onRemove, onQtyChange
 
                       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                         <span style={{ fontFamily: "'Anton', sans-serif", fontSize: "0.95rem", color: item.product.isSale ? "#7CFC89" : "#fff", letterSpacing: "0.02em" }}>
-                          £{(item.product.price * item.qty).toFixed(2)}
+                          ${(item.product.price * item.qty).toFixed(2)}
                         </span>
                         <button
                           onClick={() => onRemove(item.product.id, item.size)}
@@ -277,17 +282,17 @@ export default function CartDrawer({ open, onClose, items, onRemove, onQtyChange
             <div style={{ marginBottom: 16 }}>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
                 <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.82rem", color: "rgba(255,255,255,0.5)" }}>Subtotal</span>
-                <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.82rem", color: "#fff" }}>£{subtotal.toFixed(2)}</span>
+                <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.82rem", color: "#fff" }}>${subtotal.toFixed(2)}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 10 }}>
                 <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.82rem", color: "rgba(255,255,255,0.5)" }}>Shipping</span>
                 <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.82rem", color: shipping === 0 ? "#7CFC89" : "#fff" }}>
-                  {shipping === 0 ? "FREE" : `£${shipping.toFixed(2)}`}
+                  {shipping === 0 ? "FREE" : `$${shipping.toFixed(2)}`}
                 </span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
                 <span style={{ fontFamily: "'Anton', sans-serif", fontSize: "1rem", color: "#fff", letterSpacing: "0.04em" }}>TOTAL</span>
-                <span style={{ fontFamily: "'Anton', sans-serif", fontSize: "1.1rem", color: "#7CFC89", letterSpacing: "0.02em" }}>£{total.toFixed(2)}</span>
+                <span style={{ fontFamily: "'Anton', sans-serif", fontSize: "1.1rem", color: "#7CFC89", letterSpacing: "0.02em" }}>${total.toFixed(2)}</span>
               </div>
             </div>
 

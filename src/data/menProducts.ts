@@ -138,12 +138,6 @@ export const menProducts: Product[] = [
     featured: true,
   },
   {
-    id: 231, name: "Adidas Barricade 13", brand: "Adidas", price: 139.99,
-    category: "Shoes", gender: "men", sport: "Tennis", image: r(COURT, 1),
-    rating: 4.6, reviews: 189, colors: ["#FFFFFF", "#000000"], sizes: ["7","8","9","10","11","12"],
-    description: "Adituff toe reinforcement with GEOFIT collar foam. Built for baseline players who drag their feet.",
-  },
-  {
     id: 232, name: "Puma Slam Shield", brand: "Puma", price: 99.99,
     originalPrice: 119.99, category: "Shoes", gender: "men", sport: "Tennis", image: r(COURT, 0),
     isSale: true, salePercent: 16, rating: 4.3, reviews: 134,
@@ -334,13 +328,6 @@ export const menProducts: Product[] = [
     description: "Dri-FIT technology polo as worn by Rafa Nadal. Court-ready style with breathable mesh panels.",
   },
   {
-    id: 281, name: "Adidas Freelift Match Polo", brand: "Adidas", price: 59.99,
-    originalPrice: 74.99, category: "Apparel", gender: "men", sport: "Tennis", image: r(APPAREL, 3),
-    isSale: true, salePercent: 20, rating: 4.5, reviews: 134,
-    colors: ["#FFFFFF", "#000000"], sizes: ["S","M","L","XL","XXL"],
-    description: "Climalite fabric with 4-way stretch FreeLift design. Elevated arm mobility for serves and volleys.",
-  },
-  {
     id: 282, name: "UA Challenger II Polo", brand: "Under Armour", price: 54.99,
     category: "Apparel", gender: "men", sport: "Tennis", image: r(APPAREL, 0),
     rating: 4.4, reviews: 98, colors: ["#1976D2", "#FFFFFF"], sizes: ["S","M","L","XL"],
@@ -482,13 +469,6 @@ export const menProducts: Product[] = [
     category: "Accessories", gender: "men", sport: "Tennis", image: r(ACCESSORY, 1),
     isNew: true, rating: 4.6, reviews: 134, colors: ["#FF6B35", "#000000"], sizes: ["One Size"],
     description: "Thermo-guard racket compartment with side accessory pockets. Holds two rackets easily.",
-  },
-  {
-    id: 321, name: "Adidas Tennis Wristband", brand: "Adidas", price: 12.99,
-    originalPrice: 16.99, category: "Accessories", gender: "men", sport: "Tennis", image: r(ACCESSORY, 2),
-    isSale: true, salePercent: 24, rating: 4.5, reviews: 198,
-    colors: ["#FFFFFF", "#000000", "#1976D2"], sizes: ["One Size"],
-    description: "Terry cloth sweatband with AEROREADY integration. Stays in place through five-set matches.",
   },
   {
     id: 322, name: "UA Baseball Batting Glove", brand: "Under Armour", price: 34.99,

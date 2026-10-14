@@ -597,7 +597,7 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 10 }}>
               <SLabel>Max Price</SLabel>
               <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.83rem", color: "#7CFC89", fontWeight: 600, marginTop: -10 }}>
-                £{priceMax}
+                ${priceMax}
               </span>
             </div>
             <input
@@ -610,8 +610,8 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
               style={{ width: "100%", accentColor: "#35943D", cursor: "pointer" }}
             />
             <div style={{ display: "flex", justifyContent: "space-between", marginTop: 5 }}>
-              <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.64rem", color: "rgba(255,255,255,0.22)" }}>£20</span>
-              <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.64rem", color: "rgba(255,255,255,0.22)" }}>£300</span>
+              <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.64rem", color: "rgba(255,255,255,0.22)" }}>$20</span>
+              <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.64rem", color: "rgba(255,255,255,0.22)" }}>$300</span>
             </div>
           </div>
         </aside>
@@ -648,7 +648,7 @@ export default function ProductListingPage({ navigate, onProductClick, onAddToCa
                 </span>
               )}
               {priceMax < 300 && (
-                <FilterPill label={`Max £${priceMax}`} onRemove={() => setPriceMax(300)} />
+                <FilterPill label={`Max $${priceMax}`} onRemove={() => setPriceMax(300)} />
               )}
               <button
                 onClick={clearAll}

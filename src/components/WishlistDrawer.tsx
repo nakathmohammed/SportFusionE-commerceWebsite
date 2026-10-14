@@ -66,12 +66,16 @@ export default function WishlistDrawer({ open, onClose, onProductClick, onAddToC
                     }}
                     aria-label={`View ${product.name}`}
                   >
-                    <img src={product.image} alt="" />
+                    <img
+                      src={product.image}
+                      alt=""
+                      style={product.imageFit === "contain" ? { objectFit: "contain", padding: 8 } : undefined}
+                    />
                   </button>
                   <div className="sf-wishlist-copy">
                     <span>{product.brand}</span>
                     <button onClick={() => { onClose(); onProductClick(product); }}>{product.name}</button>
-                    <strong>£{product.price.toFixed(2)}</strong>
+                    <strong>${product.price.toFixed(2)}</strong>
                     <div>
                       <button
                         className="sf-small-action"

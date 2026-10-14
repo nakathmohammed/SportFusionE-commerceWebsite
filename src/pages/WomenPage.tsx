@@ -275,12 +275,12 @@ export default function WomenPage({ navigate, onProductClick, onAddToCart }: Pro
             <div style={{ padding: "16px 18px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 10 }}>
                 <SLabel>Max Price</SLabel>
-                <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.83rem", color: "#7CFC89", fontWeight: 600, marginTop: -10 }}>£{priceMax}</span>
+                <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.83rem", color: "#7CFC89", fontWeight: 600, marginTop: -10 }}>${priceMax}</span>
               </div>
               <input type="range" min={20} max={300} step={5} value={priceMax} onChange={(e) => setPriceMax(Number(e.target.value))} style={{ width: "100%", accentColor: "#35943D", cursor: "pointer" }} />
               <div style={{ display: "flex", justifyContent: "space-between", marginTop: 5 }}>
-                <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.64rem", color: "rgba(255,255,255,0.22)" }}>£20</span>
-                <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.64rem", color: "rgba(255,255,255,0.22)" }}>£300</span>
+                <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.64rem", color: "rgba(255,255,255,0.22)" }}>$20</span>
+                <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.64rem", color: "rgba(255,255,255,0.22)" }}>$300</span>
               </div>
             </div>
           </aside>

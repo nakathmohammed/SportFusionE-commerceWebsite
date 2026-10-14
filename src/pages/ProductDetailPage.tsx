@@ -56,6 +56,7 @@ const SIZE_GUIDE = {
 
 export default function ProductDetailPage({ product, navigate, onProductClick, onAddToCart, onBuyNow }: Props) {
   const thumbs = useMemo(() => deriveThumbUrls(product.image), [product.image]);
+  const containedImage = product.imageFit === "contain";
 
   const [activeImage, setActiveImage] = useState(thumbs[0]);
   const [activeThumbnail, setActiveThumbnail] = useState(0);
@@ -161,7 +162,9 @@ export default function ProductDetailPage({ product, navigate, onProductClick, o
                 style={{
                   borderRadius: 14,
                   overflow: "hidden",
-                  background: "rgba(20,30,20,0.4)",
+                  background: containedImage
+                    ? "linear-gradient(145deg, rgba(49,71,41,0.42), rgba(37,74,43,0.16))"
+                    : "rgba(20,30,20,0.4)",
                   border: "1px solid rgba(53,148,61,0.15)",
                   aspectRatio: "1",
                   display: "flex",
@@ -178,7 +181,8 @@ export default function ProductDetailPage({ product, navigate, onProductClick, o
                   style={{
                     width: "100%",
                     height: "100%",
-                    objectFit: "cover",
+                    objectFit: containedImage ? "contain" : "cover",
+                    padding: containedImage ? "clamp(24px, 7%, 52px)" : 0,
                     transition: "opacity 0.3s ease, transform 0.4s ease",
                     opacity: imageLoading ? 0.4 : 1,
                     transform: imageLoading ? "scale(1.03)" : "scale(1)",
@@ -254,7 +258,14 @@ export default function ProductDetailPage({ product, navigate, onProductClick, o
                       <img
                         src={thumb}
                         alt={labels[i]}
-                        style={{ width: "100%", height: "100%", objectFit: "cover", opacity: active ? 1 : 0.6, transition: "opacity 0.2s" }}
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: containedImage ? "contain" : "cover",
+                          padding: containedImage ? 8 : 0,
+                          opacity: active ? 1 : 0.6,
+                          transition: "opacity 0.2s",
+                        }}
                       />
                       <div
                         style={{
@@ -314,12 +325,12 @@ export default function ProductDetailPage({ product, navigate, onProductClick, o
               {/* Price */}
               <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
                 <span style={{ fontFamily: "'Anton', sans-serif", fontSize: "2.2rem", color: product.isSale ? "#7CFC89" : "#fff", letterSpacing: "0.02em", textShadow: product.isSale ? "0 0 20px rgba(124,252,137,0.3)" : undefined }}>
-                  £{product.price.toFixed(2)}
+                  ${product.price.toFixed(2)}
                 </span>
                 {product.originalPrice && (
                   <>
                     <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "1.05rem", color: "rgba(255,255,255,0.3)", textDecoration: "line-through" }}>
-                      £{product.originalPrice.toFixed(2)}
+                      ${product.originalPrice.toFixed(2)}
                     </span>
                     <span style={{ background: "linear-gradient(135deg, #E31837, #FF4757)", borderRadius: 4, padding: "3px 10px", fontFamily: "'Anton', sans-serif", fontSize: "0.8rem", color: "#fff", letterSpacing: "0.04em" }}>
                       SAVE {discount}%
@@ -492,7 +503,7 @@ export default function ProductDetailPage({ product, navigate, onProductClick, o
               {/* Trust badges */}
               <div style={{ display: "flex", gap: 16, flexWrap: "wrap", paddingTop: 4 }}>
                 {[
-                  { icon: "🚚", text: "Free shipping over £50" },
+                  { icon: "🚚", text: "Free shipping over $50" },
                   { icon: "↩️", text: "30-day returns" },
                   { icon: "✅", text: "100% authentic" },
                 ].map((badge) => (

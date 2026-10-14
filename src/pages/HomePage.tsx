@@ -59,7 +59,7 @@ const whyChoose = [
       </svg>
     ),
     title: "Fast Shipping",
-    desc: "Express delivery on all orders. Free shipping on orders over £50 across the UK.",
+    desc: "Express delivery on all orders. Free shipping on orders over $50 across the US.",
   },
   {
     icon: (

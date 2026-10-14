@@ -13,6 +13,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
   const [quickAdded, setQuickAdded] = useState(false);
   const { isWishlisted, toggleWishlist } = useWishlist();
   const wishlisted = isWishlisted(product.id);
+  const containedImage = product.imageFit === "contain";
 
   const discount = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
@@ -40,7 +41,10 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
         style={{
           position: "relative",
           overflow: "hidden",
-          background: "rgba(20,30,20,0.5)",
+          background: containedImage
+            ? "linear-gradient(145deg, rgba(49,71,41,0.42), rgba(37,74,43,0.16))"
+            : "rgba(20,30,20,0.5)",
+          borderBottom: containedImage ? "1px solid rgba(124,252,137,0.12)" : "none",
           aspectRatio: "1",
         }}
       >
@@ -50,9 +54,10 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
           style={{
             width: "100%",
             height: "100%",
-            objectFit: "cover",
+            objectFit: containedImage ? "contain" : "cover",
+            padding: containedImage ? "clamp(18px, 7%, 30px)" : 0,
             transition: "transform 0.4s ease",
-            transform: hovered ? "scale(1.07)" : "scale(1)",
+            transform: hovered ? `scale(${containedImage ? 1.04 : 1.07})` : "scale(1)",
           }}
         />
 
@@ -257,7 +262,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
               letterSpacing: "0.02em",
             }}
           >
-            £{product.price.toFixed(2)}
+            ${product.price.toFixed(2)}
           </span>
           {product.originalPrice && (
             <span
@@ -268,7 +273,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
                 textDecoration: "line-through",
               }}
             >
-              £{product.originalPrice.toFixed(2)}
+              ${product.originalPrice.toFixed(2)}
             </span>
           )}
         </div>
