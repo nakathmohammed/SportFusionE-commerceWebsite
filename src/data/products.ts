@@ -1,18 +1,28 @@
 import adidasAdicolorNavyTennisShorts from "@/imports/adidas-adicolor-navy-tennis-shorts.png";
 import adidasAdicolorRunningTracksuit from "@/imports/adidas-adicolor-running-tracksuit.png";
 import adidasAdizeroCourtPro from "@/imports/adidas-adizero-court-pro.png";
+import adidasAdizeroGolfVisor from "@/imports/adidas-adizero-golf-visor.png";
 import adidasAdizeroTennisCap from "@/imports/adidas-adizero-tennis-cap.png";
+import adidasAeroreadyGolfCapWhite from "@/imports/adidas-aeroready-golf-cap-white.png";
 import adidasAeroreadyTennisCap from "@/imports/adidas-aeroready-tennis-cap.png";
 import adidasBlackClubTennisShorts from "@/imports/adidas-black-club-tennis-shorts.png";
 import adidasClassicWaistBag from "@/imports/adidas-classic-waist-bag.png";
+import adidasClimawarmGolfGloves from "@/imports/adidas-climawarm-golf-gloves.png";
 import adidasCloudfoamTrailRunner from "@/imports/adidas-cloudfoam-trail-runner.png";
 import adidasClimaproofCourtShoes from "@/imports/adidas-climaproof-court-shoes.png";
 import adidasColorblockPerformancePolo from "@/imports/adidas-colorblock-performance-polo.png";
 import adidasDuramoCourt from "@/imports/adidas-duramo-court.png";
 import adidasDuramoSpeedBlack from "@/imports/adidas-duramo-speed-black.png";
+import adidasGolfDuffelBag from "@/imports/adidas-golf-duffel-bag.png";
+import adidasGolfHydrationBottle from "@/imports/adidas-golf-hydration-bottle.png";
+import adidasGolfTrainingPants from "@/imports/adidas-golf-training-pants.png";
+import adidasGolfWindJacket from "@/imports/adidas-golf-wind-jacket.png";
+import adidasGolfWristbands from "@/imports/adidas-golf-wristbands.png";
 import adidasKnitSupportRunner from "@/imports/adidas-knit-support-runner.png";
+import adidasLightstrikeGolfTrainingShoes from "@/imports/adidas-lightstrike-golf-training-shoes.png";
 import adidasMeshCourtShorts from "@/imports/adidas-mesh-court-shorts.png";
 import adidasNavyCourtPolo from "@/imports/adidas-navy-court-polo.png";
+import adidasPerforatedGolfCapBlue from "@/imports/adidas-perforated-golf-cap-blue.png";
 import adidasResponseRunnerWhiteBlue from "@/imports/adidas-response-runner-white-blue.png";
 import adidasRunfalconBlackWhite from "@/imports/adidas-runfalcon-black-white.png";
 import adidasRunningArmSleeves from "@/imports/adidas-running-arm-sleeves.png";
@@ -968,6 +978,180 @@ export const products: Product[] = [
     colors: ["#22272E", "#A9ADB1"],
     sizes: ["One Size"],
     description: "Slim running belt with a secure zip compartment, adjustable side straps, and external bungee storage.",
+  },
+  {
+    id: 131,
+    name: "Golf Training Duffel Bag",
+    brand: "Adidas",
+    price: 64.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Golf",
+    image: adidasGolfDuffelBag,
+    imageFit: "contain",
+    imagePadding: 18,
+    isNew: true,
+    rating: 4.7,
+    reviews: 138,
+    colors: ["#000000", "#FFFFFF"],
+    sizes: ["One Size"],
+    description: "Black golf training duffel with dual carry straps, mesh side panels, and a spacious zip compartment.",
+  },
+  {
+    id: 132,
+    name: "Perforated Golf Cap Blue",
+    brand: "Adidas",
+    price: 29.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Golf",
+    image: adidasPerforatedGolfCapBlue,
+    imageFit: "contain",
+    imagePadding: 20,
+    rating: 4.6,
+    reviews: 112,
+    colors: ["#AFC7F6", "#000000"],
+    sizes: ["One Size"],
+    description: "Light blue golf cap with perforated side stripes, a curved brim, and contrasting black Adidas branding.",
+  },
+  {
+    id: 133,
+    name: "Aeroready Golf Cap White",
+    brand: "Adidas",
+    price: 29.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Golf",
+    image: adidasAeroreadyGolfCapWhite,
+    imageFit: "contain",
+    imagePadding: 20,
+    isNew: true,
+    rating: 4.7,
+    reviews: 126,
+    colors: ["#FFFFFF", "#000000"],
+    sizes: ["One Size"],
+    description: "White performance golf cap with ventilated side panels, black logo detailing, and a structured curved brim.",
+  },
+  {
+    id: 134,
+    name: "Adizero Golf Visor",
+    brand: "Adidas",
+    price: 27.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Golf",
+    image: adidasAdizeroGolfVisor,
+    imageFit: "contain",
+    imagePadding: 18,
+    rating: 4.6,
+    reviews: 94,
+    colors: ["#000000", "#E31837"],
+    sizes: ["One Size"],
+    description: "Black open-crown golf visor with bright red trim, a curved bill, and embroidered Adidas detailing.",
+  },
+  {
+    id: 135,
+    name: "Golf Hydration Bottle",
+    brand: "Adidas",
+    price: 24.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Golf",
+    image: adidasGolfHydrationBottle,
+    imageFit: "contain",
+    imagePadding: 28,
+    rating: 4.5,
+    reviews: 87,
+    colors: ["#FFFFFF", "#000000"],
+    sizes: ["One Size"],
+    description: "White golf hydration bottle with a secure screw lid, carry loop, and clean black Adidas branding.",
+  },
+  {
+    id: 136,
+    name: "Climawarm Golf Gloves",
+    brand: "Adidas",
+    price: 34.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Golf",
+    image: adidasClimawarmGolfGloves,
+    imageFit: "contain",
+    imagePadding: 16,
+    rating: 4.6,
+    reviews: 103,
+    colors: ["#000000", "#FFFFFF"],
+    sizes: ["S", "M", "L", "XL"],
+    description: "Black full-finger golf gloves with textured grip zones and close-fitting stretch cuffs for cooler rounds.",
+  },
+  {
+    id: 137,
+    name: "Golf Wristbands 2-Pack",
+    brand: "Adidas",
+    price: 16.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Golf",
+    image: adidasGolfWristbands,
+    imageFit: "contain",
+    imagePadding: 30,
+    rating: 4.4,
+    reviews: 72,
+    colors: ["#000000", "#FFFFFF"],
+    sizes: ["One Size"],
+    description: "Pair of black stretch wristbands with embroidered white Adidas marks for comfortable moisture control.",
+  },
+  {
+    id: 138,
+    name: "Golf Wind Jacket",
+    brand: "Adidas",
+    price: 89.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Golf",
+    image: adidasGolfWindJacket,
+    imageFit: "contain",
+    imagePadding: 20,
+    isNew: true,
+    rating: 4.7,
+    reviews: 119,
+    colors: ["#000000", "#BFC6CD"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description: "Black zip-front golf jacket with a high collar, perforated shoulder panels, and reflective three-stripe details.",
+  },
+  {
+    id: 139,
+    name: "Golf Training Pants",
+    brand: "Adidas",
+    price: 69.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Golf",
+    image: adidasGolfTrainingPants,
+    imageFit: "contain",
+    imagePadding: 12,
+    rating: 4.5,
+    reviews: 98,
+    colors: ["#10131D", "#F50057"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description: "Tapered black training pants with bright pink side stripes and a flexible close-to-body fit.",
+  },
+  {
+    id: 140,
+    name: "Lightstrike Golf Training Shoes",
+    brand: "Adidas",
+    price: 129.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Golf",
+    image: adidasLightstrikeGolfTrainingShoes,
+    imageFit: "contain",
+    imagePadding: 14,
+    isNew: true,
+    rating: 4.8,
+    reviews: 147,
+    colors: ["#FFFFFF", "#000000"],
+    sizes: ["7", "8", "9", "10", "11", "12"],
+    description: "White performance shoes with oversized black stripes and a thick Lightstrike cushioning platform.",
   },
   // ── WOMEN ────────────────────────────────────────────────────────────────
   {
