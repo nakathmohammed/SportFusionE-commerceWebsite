@@ -42,13 +42,6 @@ export const menProducts: Product[] = [
     description: "PWRPLATE carbon-infused propulsion plate inside NITRO foam for elite race-day energy return.",
   },
   {
-    id: 204, name: "Adidas Adizero Boston 12", brand: "Adidas", price: 139.99,
-    originalPrice: 159.99, category: "Shoes", gender: "men", sport: "Running", image: r(RUN_SHOE, 0),
-    isSale: true, salePercent: 13, rating: 4.5, reviews: 198,
-    colors: ["#FFFFFF", "#000000", "#FFD700"], sizes: ["7","8","9","10","11","12"],
-    description: "LIGHTSTRIKE PRO midsole and Continental rubber outsole for fast, durable training miles.",
-  },
-  {
     id: 205, name: "Nike Pegasus 41", brand: "Nike", price: 134.99,
     category: "Shoes", gender: "men", sport: "Running", image: r(RUN_SHOE, 1),
     isNew: true, rating: 4.8, reviews: 312, colors: ["#FF6B35", "#000000", "#FFFFFF"], sizes: ["7","8","9","10","11","12"],
@@ -62,12 +55,6 @@ export const menProducts: Product[] = [
     isNew: true, rating: 4.9, reviews: 421, colors: ["#6B0000", "#FFD700", "#000000"], sizes: ["8","9","10","11","12"],
     description: "Air Zoom cushioning with encapsulated heel unit. Supports LeBron-level performance on the court.",
     featured: true,
-  },
-  {
-    id: 211, name: "Adidas Harden Vol. 8", brand: "Adidas", price: 154.99,
-    category: "Shoes", gender: "men", sport: "Basketball", image: r(BBALL, 1),
-    rating: 4.6, reviews: 203, colors: ["#000000", "#E31837"], sizes: ["8","9","10","11","12"],
-    description: "BOUNCE Pro cushioning with ankle support strap. Designed with James Harden for explosive guards.",
   },
   {
     id: 212, name: "Puma Stewie 3", brand: "Puma", price: 129.99,
@@ -95,13 +82,6 @@ export const menProducts: Product[] = [
     category: "Shoes", gender: "men", sport: "Golf", image: r(COURT, 0),
     rating: 4.5, reviews: 134, colors: ["#FFFFFF", "#000000", "#336600"], sizes: ["7","8","9","10","11","12"],
     description: "Air Max cushioning meets golf-specific traction. Comfort for 18 holes without sacrificing stability.",
-  },
-  {
-    id: 221, name: "Adidas CodeChaos 24", brand: "Adidas", price: 144.99,
-    originalPrice: 169.99, category: "Shoes", gender: "men", sport: "Golf", image: r(COURT, 1),
-    isSale: true, salePercent: 14, rating: 4.6, reviews: 156,
-    colors: ["#FFFFFF", "#336600"], sizes: ["7","8","9","10","11","12"],
-    description: "Lightmotion EVA midsole with Twist Grip outsole for natural rotational movement through your swing.",
   },
   {
     id: 222, name: "Puma Ignite Fasten8 Pro", brand: "Puma", price: 134.99,
@@ -164,13 +144,6 @@ export const menProducts: Product[] = [
     category: "Shoes", gender: "men", sport: "Baseball", image: r(RUN_SHOE, 3),
     isNew: true, rating: 4.7, reviews: 178, colors: ["#000000", "#E31837"], sizes: ["8","9","10","11","12"],
     description: "Zoom Air cushioning with engineered mesh upper. Mike Trout's signature cleat for fielders.",
-  },
-  {
-    id: 241, name: "Adidas Icon 8 Cleats", brand: "Adidas", price: 109.99,
-    originalPrice: 129.99, category: "Shoes", gender: "men", sport: "Baseball", image: r(RUN_SHOE, 0),
-    isSale: true, salePercent: 15, rating: 4.5, reviews: 134,
-    colors: ["#FFFFFF", "#000000"], sizes: ["8","9","10","11","12"],
-    description: "BOUNCE cushioning with TPU cleat plate. Lateral stability for quick turns in the infield.",
   },
   {
     id: 242, name: "UA Harper 7 Low", brand: "Under Armour", price: 124.99,
