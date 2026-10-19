@@ -22,7 +22,7 @@ const TAB_CAT_MAP: Record<string, string> = {
   Accessories: "Accessories",
 };
 // Sport chips — multi-select; "All" clears the set
-const SPORT_CHIPS = ["All", "Running", "Basketball", "Golf", "Tennis", "Baseball"] as const;
+const SPORT_CHIPS = ["All", "Running", "Basketball", "Golf", "Tennis", "Baseball", "Football"] as const;
 const BRANDS = ["Nike", "Adidas", "Puma", "Under Armour", "Reebok", "New Balance"] as const;
 
 const brandAccent: Record<string, string> = {

@@ -20,7 +20,7 @@ const AGE_MAP: Record<AgeGroup, string | null> = {
   "Big Kids (7-14)": "big",
 };
 
-const SPORT_CHIPS = ["All", "Running", "Basketball", "Golf", "Tennis", "Baseball"] as const;
+const SPORT_CHIPS = ["All", "Running", "Basketball", "Golf", "Tennis", "Baseball", "Football"] as const;
 const CATEGORY_TABS = ["All Products", "Shoes", "Apparel", "Accessories"] as const;
 const TAB_CAT_MAP: Record<string, string> = {
   "All Products": "All",

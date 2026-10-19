@@ -11,7 +11,7 @@ interface Props {
   onAddToCart: (product: Product, size: string) => void;
 }
 
-const SPORT_CHIPS = ["All", "Running", "Basketball", "Golf", "Tennis", "Baseball"] as const;
+const SPORT_CHIPS = ["All", "Running", "Basketball", "Golf", "Tennis", "Baseball", "Football"] as const;
 const CATEGORY_TABS = ["All Products", "Shoes", "Apparel", "Accessories"] as const;
 const TAB_CAT_MAP: Record<string, string> = {
   "All Products": "All",
