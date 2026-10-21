@@ -2440,7 +2440,7 @@ export const products: Product[] = [
     name: "White Pink Football Match Ball",
     brand: "Nike",
     price: 39.99,
-    category: "Equipment",
+    category: "Accessories",
     gender: "men",
     sport: "Football",
     image: nikeFootballWhitePinkMatchBall,
