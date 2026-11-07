@@ -135,7 +135,12 @@ export default function App() {
   const [wishlistIds, setWishlistIds] = useState<Set<number>>(() => {
     try {
       const stored = JSON.parse(window.localStorage.getItem("sportfusion-wishlist") ?? "[]");
-      return new Set(Array.isArray(stored) ? stored.filter((id) => typeof id === "number") : []);
+      const activeProductIds = new Set(products.map((product) => product.id));
+      return new Set(
+        Array.isArray(stored)
+          ? stored.filter((id) => typeof id === "number" && activeProductIds.has(id))
+          : []
+      );
     } catch {
       return new Set();
     }
