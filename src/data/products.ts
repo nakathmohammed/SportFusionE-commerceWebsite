@@ -5314,26 +5314,6 @@ export const products: Product[] = [
     sizes: ["5", "6", "7", "8", "9", "10"],
     description: "White lightweight running shoes with lilac vector details, breathable textile uppers, and a streamlined cushioned sole.",
   },
-  // ── KIDS ─────────────────────────────────────────────────────────────────
-  // Toddler (0-4)
-  {
-    id: 16,
-    name: "Revolution 6 Toddler",
-    brand: "Nike",
-    price: 44.99,
-    category: "Shoes",
-    gender: "kids",
-    sport: "Running",
-    ageGroup: "toddler",
-    image: U("1512374382149-233c42b6a83b"),
-    isNew: true,
-    rating: 4.7,
-    reviews: 234,
-    colors: ["#FF6B35", "#35943D", "#000000"],
-    sizes: ["2", "3", "4"],
-    description: "Easy slip-on kids running shoe with foam midsole for toddler comfort. Machine washable.",
-    featured: true,
-  },
 ];
 
 export const saleProducts = products.filter((p) => p.isSale);
