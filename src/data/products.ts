@@ -150,7 +150,9 @@ import nikeKidsGolfGrayLavenderShoes from "@/imports/nike-kids-golf-gray-lavende
 import nikeKidsGolfLightBlueGlove from "@/imports/nike-kids-golf-light-blue-glove.png";
 import nikeKidsGolfRedPolo from "@/imports/nike-kids-golf-red-polo.png";
 import nikeKidsGolfWhiteBlackVoltShoes from "@/imports/nike-kids-golf-white-black-volt-shoes.png";
+import nikeKidsGolfWhiteCroppedPants from "@/imports/nike-kids-golf-white-cropped-pants.png";
 import nikeKidsGolfWhiteGreenShoes from "@/imports/nike-kids-golf-white-green-shoes.png";
+import nikeKidsGolfWhiteStrappyTank from "@/imports/nike-kids-golf-white-strappy-tank.png";
 import nikeKidsGolfWhiteWebBelt from "@/imports/nike-kids-golf-white-web-belt.png";
 import nikeKidsRunningBlackCalfSleeves from "@/imports/nike-kids-running-black-calf-sleeves.png";
 import nikeKidsRunningBlackLeggings from "@/imports/nike-kids-running-black-leggings.png";
@@ -5884,6 +5886,7 @@ export const products: Product[] = [
     category: "Accessories",
     gender: "kids",
     sport: "Golf",
+    ageGroup: "big",
     image: nikeKidsGolfWhiteWebBelt,
     imageFit: "contain",
     imagePadding: 12,
@@ -5902,6 +5905,7 @@ export const products: Product[] = [
     category: "Accessories",
     gender: "kids",
     sport: "Golf",
+    ageGroup: "big",
     image: nikeKidsGolfGrayLavenderCartBag,
     imageFit: "contain",
     imagePadding: 6,
@@ -5920,6 +5924,7 @@ export const products: Product[] = [
     category: "Accessories",
     gender: "kids",
     sport: "Golf",
+    ageGroup: "big",
     image: nikeKidsGolfLightBlueGlove,
     imageFit: "contain",
     imagePadding: 8,
@@ -5938,6 +5943,7 @@ export const products: Product[] = [
     category: "Apparel",
     gender: "kids",
     sport: "Golf",
+    ageGroup: "big",
     image: nikeKidsGolfRedPolo,
     imageFit: "contain",
     imagePadding: 7,
@@ -5956,6 +5962,7 @@ export const products: Product[] = [
     category: "Apparel",
     gender: "kids",
     sport: "Golf",
+    ageGroup: "big",
     image: nikeKidsGolfBlackMeshSkort,
     imageFit: "contain",
     imagePadding: 8,
@@ -5974,6 +5981,7 @@ export const products: Product[] = [
     category: "Shoes",
     gender: "kids",
     sport: "Golf",
+    ageGroup: "big",
     image: nikeKidsGolfWhiteBlackVoltShoes,
     imageFit: "contain",
     imagePadding: 7,
@@ -5992,6 +6000,7 @@ export const products: Product[] = [
     category: "Shoes",
     gender: "kids",
     sport: "Golf",
+    ageGroup: "big",
     image: nikeKidsGolfWhiteGreenShoes,
     imageFit: "contain",
     imagePadding: 7,
@@ -6010,6 +6019,7 @@ export const products: Product[] = [
     category: "Shoes",
     gender: "kids",
     sport: "Golf",
+    ageGroup: "big",
     image: nikeKidsGolfGrayLavenderShoes,
     imageFit: "contain",
     imagePadding: 7,
@@ -6019,6 +6029,44 @@ export const products: Product[] = [
     colors: ["#85888E", "#7E87C5", "#C9F173"],
     sizes: ["11C", "12C", "13C", "1", "2", "3", "4", "5", "6"],
     description: "Gray kids golf shoes with a lavender sculpted midsole, lime accents, and low-profile traction along the course outsole.",
+  },
+  {
+    id: 423,
+    name: "White Big Kids Golf Cropped Pants",
+    brand: "Nike",
+    price: 49.99,
+    category: "Apparel",
+    gender: "kids",
+    sport: "Golf",
+    ageGroup: "big",
+    image: nikeKidsGolfWhiteCroppedPants,
+    imageFit: "contain",
+    imagePadding: 7,
+    isNew: true,
+    rating: 4.7,
+    reviews: 93,
+    colors: ["#F2F4F5", "#111111"],
+    sizes: ["S", "M", "L", "XL"],
+    description: "White Big Kids golf pants with a cropped athletic cut, structured waistband, and clean black Swoosh detail.",
+  },
+  {
+    id: 424,
+    name: "White Big Kids Golf Strappy Tank",
+    brand: "Nike",
+    price: 34.99,
+    category: "Apparel",
+    gender: "kids",
+    sport: "Golf",
+    ageGroup: "big",
+    image: nikeKidsGolfWhiteStrappyTank,
+    imageFit: "contain",
+    imagePadding: 7,
+    isNew: true,
+    rating: 4.7,
+    reviews: 89,
+    colors: ["#FFFFFF", "#111111"],
+    sizes: ["S", "M", "L", "XL"],
+    description: "White Big Kids golf tank with slim adjustable straps, a crossed back, and a lightweight fitted silhouette.",
   },
 ];
 
