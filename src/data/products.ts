@@ -308,6 +308,7 @@ import pumaKidsRunningBlackStrapShoes from "@/imports/puma-kids-running-black-st
 import pumaKidsRunningBlueSlipOnShoes from "@/imports/puma-kids-running-blue-slip-on-shoes.png";
 import pumaKidsRunningLilacCap from "@/imports/puma-kids-running-lilac-cap.png";
 import pumaKidsRunningLimeSleevelessTop from "@/imports/puma-kids-running-lime-sleeveless-top.png";
+import pumaKidsRunningMulticolorSportsBra from "@/imports/puma-kids-running-multicolor-sports-bra.png";
 import pumaKidsRunningNavyDoubleStrapShoes from "@/imports/puma-kids-running-navy-double-strap-shoes.png";
 import pumaKidsRunningPurpleLeggings from "@/imports/puma-kids-running-purple-leggings.png";
 import pumaKidsRunningSmokeWaterBottle from "@/imports/puma-kids-running-smoke-water-bottle.png";
@@ -6851,6 +6852,25 @@ export const products: Product[] = [
     colors: ["#16233E", "#FFFFFF"],
     sizes: ["2C", "3C", "4C", "5C"],
     description: "Navy toddler running shoes with two easy hook-and-loop straps, white side stripes, and a cushioned layered sole.",
+  },
+  {
+    id: 464,
+    name: "Multicolor Big Kids Running Sports Bra",
+    brand: "Puma",
+    price: 34.99,
+    category: "Apparel",
+    gender: "kids",
+    sport: "Running",
+    ageGroup: "big",
+    image: pumaKidsRunningMulticolorSportsBra,
+    imageFit: "contain",
+    imagePadding: 8,
+    isNew: true,
+    rating: 4.8,
+    reviews: 104,
+    colors: ["#E067B4", "#6299E9", "#111111"],
+    sizes: ["S", "M", "L", "XL"],
+    description: "Multicolor Big Kids running sports bra with a striped pink-and-blue pattern, racerback straps, and a wide black support band.",
   },
 ];
 
