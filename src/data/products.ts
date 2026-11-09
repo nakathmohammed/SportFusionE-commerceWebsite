@@ -1,403 +1,413 @@
-import adidasAdicolorNavyTennisShorts from "@/imports/adidas-adicolor-navy-tennis-shorts.png";
-import adidasAdicolorRunningTracksuit from "@/imports/adidas-adicolor-running-tracksuit.png";
-import adidasAdizeroCourtPro from "@/imports/adidas-adizero-court-pro.png";
-import adidasAdizeroGolfVisor from "@/imports/adidas-adizero-golf-visor.png";
-import adidasAdizeroTennisCap from "@/imports/adidas-adizero-tennis-cap.png";
-import adidasAeroreadyGolfCapWhite from "@/imports/adidas-aeroready-golf-cap-white.png";
-import adidasAeroreadyTennisCap from "@/imports/adidas-aeroready-tennis-cap.png";
-import adidasBaseballBlackButtonJersey from "@/imports/adidas-baseball-black-button-jersey.png";
-import adidasBaseballBlackLowCleats from "@/imports/adidas-baseball-black-low-cleats.png";
-import adidasBaseballBlackTrainingShoes from "@/imports/adidas-baseball-black-training-shoes.png";
-import adidasBaseballBlackUniformSet from "@/imports/adidas-baseball-black-uniform-set.png";
-import adidasBaseballBlackWhiteSpeedCleats from "@/imports/adidas-baseball-black-white-speed-cleats.png";
-import adidasBaseballBlackWhiteTrainers from "@/imports/adidas-baseball-black-white-trainers.png";
-import adidasBaseballBlueMetalCleats from "@/imports/adidas-baseball-blue-metal-cleats.png";
-import adidasBaseballBlueTrainingTee from "@/imports/adidas-baseball-blue-training-tee.png";
-import adidasBaseballDrawstringTrainingBag from "@/imports/adidas-baseball-drawstring-training-bag.png";
-import adidasBaseballGraySupportTrainers from "@/imports/adidas-baseball-gray-support-trainers.png";
-import adidasBaseballGrayTrainingHoodie from "@/imports/adidas-baseball-gray-training-hoodie.png";
-import adidasBaseballGrayTrainingTee from "@/imports/adidas-baseball-gray-training-tee.png";
-import adidasBaseballGreenTrainingJacket from "@/imports/adidas-baseball-green-training-jacket.png";
-import adidasBaseballGripGloves from "@/imports/adidas-baseball-grip-gloves.png";
-import adidasBaseballHydrationBottle from "@/imports/adidas-baseball-hydration-bottle.png";
-import adidasBaseballTrainingGlovesBlack from "@/imports/adidas-baseball-training-gloves-black.png";
-import adidasBaseballTrainingGlovesBlue from "@/imports/adidas-baseball-training-gloves-blue.png";
-import adidasBaseballWhiteGamePants from "@/imports/adidas-baseball-white-game-pants.png";
-import adidasBaseballWhiteSilverTrainers from "@/imports/adidas-baseball-white-silver-trainers.png";
-import adidasBaseballWhiteTurfShoes from "@/imports/adidas-baseball-white-turf-shoes.png";
-import adidasBasketballEssentialsPouch from "@/imports/adidas-basketball-essentials-pouch.png";
-import adidasBasketballGraphicTee from "@/imports/adidas-basketball-graphic-tee.png";
-import adidasBasketballTrainingBackpack from "@/imports/adidas-basketball-training-backpack.png";
-import adidasBlackClubTennisShorts from "@/imports/adidas-black-club-tennis-shorts.png";
-import adidasBlueBasketballJerseySet from "@/imports/adidas-blue-basketball-jersey-set.png";
-import adidasClassicWaistBag from "@/imports/adidas-classic-waist-bag.png";
-import adidasClimawarmGolfGloves from "@/imports/adidas-climawarm-golf-gloves.png";
-import adidasCloudfoamTrailRunner from "@/imports/adidas-cloudfoam-trail-runner.png";
-import adidasClimaproofCourtShoes from "@/imports/adidas-climaproof-court-shoes.png";
-import adidasColorblockPerformancePolo from "@/imports/adidas-colorblock-performance-polo.png";
-import adidasCourtSpeedBasketballShoes from "@/imports/adidas-court-speed-basketball-shoes.png";
-import adidasDuramoCourt from "@/imports/adidas-duramo-court.png";
-import adidasDuramoSpeedBlack from "@/imports/adidas-duramo-speed-black.png";
-import adidasFootballBlackDrawstringBag from "@/imports/adidas-football-black-drawstring-bag.png";
-import adidasFootballBlackLimeSpeedBoots from "@/imports/adidas-football-black-lime-speed-boots.png";
-import adidasFootballBlackTrainingShorts from "@/imports/adidas-football-black-training-shorts.png";
-import adidasFootballBlackWhiteMidBoots from "@/imports/adidas-football-black-white-mid-boots.png";
-import adidasFootballGreenControlBoots from "@/imports/adidas-football-green-control-boots.png";
-import adidasFootballGreenPerformanceSocks from "@/imports/adidas-football-green-performance-socks.png";
-import adidasFootballPaddedLegSleeves from "@/imports/adidas-football-padded-leg-sleeves.png";
-import adidasFootballTripleBlackBoots from "@/imports/adidas-football-triple-black-boots.png";
-import adidasFootballWhiteShortsSocksSet from "@/imports/adidas-football-white-shorts-socks-set.png";
-import adidasFootballYellowKitSet from "@/imports/adidas-football-yellow-kit-set.png";
-import adidasWomenFootballBlackGameShorts from "@/imports/adidas-women-football-black-game-shorts.png";
-import adidasWomenFootballBlueItalyMatchKit from "@/imports/adidas-women-football-blue-italy-match-kit.png";
-import adidasWomenFootballLilacHighBoots from "@/imports/adidas-women-football-lilac-high-boots.png";
-import adidasWomenFootballPinkGermanyJersey from "@/imports/adidas-women-football-pink-germany-jersey.png";
-import adidasWomenFootballPinkLowBoots from "@/imports/adidas-women-football-pink-low-boots.png";
-import adidasWomenFootballRedTeamDuffel from "@/imports/adidas-women-football-red-team-duffel.png";
-import adidasWomenFootballWhiteCoralHighBoots from "@/imports/adidas-women-football-white-coral-high-boots.png";
-import adidasWomenFootballWhiteGermanyMatchKit from "@/imports/adidas-women-football-white-germany-match-kit.png";
-import adidasWomenFootballWhiteMulticolorMatchBall from "@/imports/adidas-women-football-white-multicolor-match-ball.png";
-import adidasWomenFootballWhiteStripeBottle from "@/imports/adidas-women-football-white-stripe-bottle.png";
-import adidasGolfDuffelBag from "@/imports/adidas-golf-duffel-bag.png";
-import adidasGolfHydrationBottle from "@/imports/adidas-golf-hydration-bottle.png";
-import adidasGolfTrainingPants from "@/imports/adidas-golf-training-pants.png";
-import adidasGolfWindJacket from "@/imports/adidas-golf-wind-jacket.png";
-import adidasGolfWristbands from "@/imports/adidas-golf-wristbands.png";
-import adidasGraphicIndoorBasketballRed from "@/imports/adidas-graphic-indoor-basketball-red.png";
-import adidasKidsRunningBlackCropTank from "@/imports/adidas-kids-running-black-crop-tank.png";
-import adidasKidsRunningBlackHeadband from "@/imports/adidas-kids-running-black-headband.png";
-import adidasKidsRunningBlackHydrationBackpack from "@/imports/adidas-kids-running-black-hydration-backpack.png";
-import adidasKidsRunningBlackLeggings from "@/imports/adidas-kids-running-black-leggings.png";
-import adidasKidsRunningBlackLimeBottle from "@/imports/adidas-kids-running-black-lime-bottle.png";
-import adidasKidsRunningBlackPurpleShoes from "@/imports/adidas-kids-running-black-purple-shoes.png";
-import adidasKidsRunningBlackRedStrapShoes from "@/imports/adidas-kids-running-black-red-strap-shoes.png";
-import adidasKidsRunningBlackShorts from "@/imports/adidas-kids-running-black-shorts.png";
-import adidasKidsRunningLightBlueTee from "@/imports/adidas-kids-running-light-blue-tee.png";
-import adidasKidsRunningMintPinkStrapShoes from "@/imports/adidas-kids-running-mint-pink-strap-shoes.png";
-import adidasKnitSupportRunner from "@/imports/adidas-knit-support-runner.png";
-import adidasLightstrikeBasketballTrainingShoes from "@/imports/adidas-lightstrike-basketball-training-shoes.png";
-import adidasLightstrikeGolfTrainingShoes from "@/imports/adidas-lightstrike-golf-training-shoes.png";
-import adidasMeshCourtShorts from "@/imports/adidas-mesh-court-shorts.png";
-import adidasNavyCourtPolo from "@/imports/adidas-navy-court-polo.png";
-import adidasPerforatedGolfCapBlue from "@/imports/adidas-perforated-golf-cap-blue.png";
-import adidasResponseRunnerWhiteBlue from "@/imports/adidas-response-runner-white-blue.png";
-import adidasRunfalconBlackWhite from "@/imports/adidas-runfalcon-black-white.png";
-import adidasRunningArmSleeves from "@/imports/adidas-running-arm-sleeves.png";
-import adidasRunningUtilityBelt from "@/imports/adidas-running-utility-belt.png";
-import adidasSignatureIndoorBasketballBlack from "@/imports/adidas-signature-indoor-basketball-black.png";
-import adidasSleevelessBasketballTrainingTee from "@/imports/adidas-sleeveless-basketball-training-tee.png";
-import adidasSleevelessCourtTennisSet from "@/imports/adidas-sleeveless-court-tennis-set.png";
-import adidasStructuredCushionRunner from "@/imports/adidas-structured-cushion-runner.png";
-import adidasTechfitCompressionTop from "@/imports/adidas-techfit-compression-top.png";
-import adidasTennisHeadbands from "@/imports/adidas-tennis-headbands.png";
-import adidasTerrexBucketHat from "@/imports/adidas-terrex-bucket-hat.png";
-import adidasThreeStripeBasketballShorts from "@/imports/adidas-three-stripe-basketball-shorts.png";
-import adidasThreeStripeRaglanTennisTee from "@/imports/adidas-three-stripe-raglan-tennis-tee.png";
-import adidasTrefoilMeshCap from "@/imports/adidas-trefoil-mesh-cap.png";
-import adidasUltraboostCourt from "@/imports/adidas-ultraboost-court.png";
-import adidasWhiteCourtTennisSet from "@/imports/adidas-white-court-tennis-set.png";
-import adidasWhitePerformanceTennisShorts from "@/imports/adidas-white-performance-tennis-shorts.png";
-import nikeBaseballBlackSlidingMitt from "@/imports/nike-baseball-black-sliding-mitt.png";
-import nikeBaseballBlackTrainingGloves from "@/imports/nike-baseball-black-training-gloves.png";
-import nikeBaseballBlackWhiteHighCleats from "@/imports/nike-baseball-black-white-high-cleats.png";
-import nikeBaseballCamoHighCleats from "@/imports/nike-baseball-camo-high-cleats.png";
-import nikeBaseballCardinalJersey from "@/imports/nike-baseball-cardinal-jersey.png";
-import nikeBaseballGrayGamePants from "@/imports/nike-baseball-gray-game-pants.png";
-import nikeBaseballWhiteGamePants from "@/imports/nike-baseball-white-game-pants.png";
-import nikeBaseballWhiteLowCleats from "@/imports/nike-baseball-white-low-cleats.png";
-import nikeBaseballWhiteOrangeJersey from "@/imports/nike-baseball-white-orange-jersey.png";
-import nikeBasketballBlackBronzeLowShoes from "@/imports/nike-basketball-black-bronze-low-shoes.png";
-import nikeBasketballBlackNbaHeadband from "@/imports/nike-basketball-black-nba-headband.png";
-import nikeBasketballBlackUniformSet from "@/imports/nike-basketball-black-uniform-set.png";
-import nikeBasketballBlackWhiteLowShoes from "@/imports/nike-basketball-black-white-low-shoes.png";
-import nikeBasketballBlackWhiteMidShoes from "@/imports/nike-basketball-black-white-mid-shoes.png";
-import nikeBasketballGrayDuffelBag from "@/imports/nike-basketball-gray-duffel-bag.png";
-import nikeBasketballGrayPerformanceShorts from "@/imports/nike-basketball-gray-performance-shorts.png";
-import nikeBasketballRedSleevelessJersey from "@/imports/nike-basketball-red-sleeveless-jersey.png";
-import nikeBasketballWhiteLowShoes from "@/imports/nike-basketball-white-low-shoes.png";
-import nikeBasketballWhiteNbaWristbands from "@/imports/nike-basketball-white-nba-wristbands.png";
-import nikeFootballBarcelonaNavyMatchShorts from "@/imports/nike-football-barcelona-navy-match-shorts.png";
-import nikeFootballBlackBluePerformanceSocks from "@/imports/nike-football-black-blue-performance-socks.png";
-import nikeFootballBlackGraphicTrainingShorts from "@/imports/nike-football-black-graphic-training-shorts.png";
-import nikeFootballBlackShinGuardSleeves from "@/imports/nike-football-black-shin-guard-sleeves.png";
-import nikeFootballBlackTrainingShortsInAction from "@/imports/nike-football-black-training-shorts-in-action.png";
-import nikeFootballBlackVoltHighBoots from "@/imports/nike-football-black-volt-high-boots.png";
-import nikeFootballNavyTrainingShirt from "@/imports/nike-football-navy-training-shirt.png";
-import nikeFootballWhitePinkMatchBall from "@/imports/nike-football-white-pink-match-ball.png";
-import nikeFootballWhiteRedSpeedBoots from "@/imports/nike-football-white-red-speed-boots.png";
-import nikeFootballWhiteVoltLowBoots from "@/imports/nike-football-white-volt-low-boots.png";
-import nikeGolfBlackHydrationBottle from "@/imports/nike-golf-black-hydration-bottle.png";
-import nikeGolfBlackPerformancePolo from "@/imports/nike-golf-black-performance-polo.png";
-import nikeGolfBlueShoeBag from "@/imports/nike-golf-blue-shoe-bag.png";
-import nikeGolfGrayQuarterZip from "@/imports/nike-golf-gray-quarter-zip.png";
-import nikeGolfRedWristbands from "@/imports/nike-golf-red-wristbands.png";
-import nikeGolfWhiteBlackGlove from "@/imports/nike-golf-white-black-glove.png";
-import nikeGolfWhiteBlueSpikedShoes from "@/imports/nike-golf-white-blue-spiked-shoes.png";
-import nikeGolfWhiteDialShoes from "@/imports/nike-golf-white-dial-shoes.png";
-import nikeGolfWhiteStripePolo from "@/imports/nike-golf-white-stripe-polo.png";
-import nikeKidsBaseballBlackBatBackpack from "@/imports/nike-kids-baseball-black-bat-backpack.png";
-import nikeKidsBaseballBlackLogoHeadband from "@/imports/nike-kids-baseball-black-logo-headband.png";
-import nikeKidsBaseballBlackStrapCleats from "@/imports/nike-kids-baseball-black-strap-cleats.png";
-import nikeKidsBaseballBlueGraphicTee from "@/imports/nike-kids-baseball-blue-graphic-tee.png";
-import nikeKidsBaseballBlueTrainingShorts from "@/imports/nike-kids-baseball-blue-training-shorts.png";
-import nikeKidsBaseballPinkHeadbandSet from "@/imports/nike-kids-baseball-pink-headband-set.png";
-import nikeKidsBaseballSlateGameShorts from "@/imports/nike-kids-baseball-slate-game-shorts.png";
-import nikeKidsBaseballWhiteBlackLowCleats from "@/imports/nike-kids-baseball-white-black-low-cleats.png";
-import nikeKidsBaseballWhiteBlackMoldedCleats from "@/imports/nike-kids-baseball-white-black-molded-cleats.png";
-import nikeKidsBasketballAquaLowShoes from "@/imports/nike-kids-basketball-aqua-low-shoes.png";
-import nikeKidsBasketballBlackGameShorts from "@/imports/nike-kids-basketball-black-game-shorts.png";
-import nikeKidsBasketballBlackRedCrewSocks from "@/imports/nike-kids-basketball-black-red-crew-socks.png";
-import nikeKidsBasketballBlackRedUniformSet from "@/imports/nike-kids-basketball-black-red-uniform-set.png";
-import nikeKidsBasketballBlackSqueezeBottle from "@/imports/nike-kids-basketball-black-squeeze-bottle.png";
-import nikeKidsBasketballPinkOrangeLowShoes from "@/imports/nike-kids-basketball-pink-orange-low-shoes.png";
-import nikeKidsBasketballWhiteGameShorts from "@/imports/nike-kids-basketball-white-game-shorts.png";
-import nikeKidsBasketballWhiteGraphicTrainingSet from "@/imports/nike-kids-basketball-white-graphic-training-set.png";
-import nikeKidsBasketballWhiteLowShoes from "@/imports/nike-kids-basketball-white-low-shoes.png";
-import nikeKidsBasketballWhitePaddedElbowSleeves from "@/imports/nike-kids-basketball-white-padded-elbow-sleeves.png";
-import nikeKidsFootballAquaBarcelonaShorts from "@/imports/nike-kids-football-aqua-barcelona-shorts.png";
-import nikeKidsFootballBlackMouthguard from "@/imports/nike-kids-football-black-mouthguard.png";
-import nikeKidsFootballBlackShinGuards from "@/imports/nike-kids-football-black-shin-guards.png";
-import nikeKidsFootballBurgundyTrainingShorts from "@/imports/nike-kids-football-burgundy-training-shorts.png";
-import nikeKidsFootballGreenBrazilJersey from "@/imports/nike-kids-football-green-brazil-jersey.png";
-import nikeKidsFootballMintFranceJersey from "@/imports/nike-kids-football-mint-france-jersey.png";
-import nikeKidsFootballMintOrangeHighCleats from "@/imports/nike-kids-football-mint-orange-high-cleats.png";
-import nikeKidsFootballRedAquaSlipOnCleats from "@/imports/nike-kids-football-red-aqua-slip-on-cleats.png";
-import nikeKidsFootballWhiteGraphicBall from "@/imports/nike-kids-football-white-graphic-ball.png";
-import nikeKidsFootballYellowPinkMidCleats from "@/imports/nike-kids-football-yellow-pink-mid-cleats.png";
-import nikeKidsGolfBlackMeshSkort from "@/imports/nike-kids-golf-black-mesh-skort.png";
-import nikeKidsGolfGrayLavenderCartBag from "@/imports/nike-kids-golf-gray-lavender-cart-bag.png";
-import nikeKidsGolfGrayLavenderShoes from "@/imports/nike-kids-golf-gray-lavender-shoes.png";
-import nikeKidsGolfLightBlueGlove from "@/imports/nike-kids-golf-light-blue-glove.png";
-import nikeKidsGolfRedPolo from "@/imports/nike-kids-golf-red-polo.png";
-import nikeKidsGolfWhiteBlackVoltShoes from "@/imports/nike-kids-golf-white-black-volt-shoes.png";
-import nikeKidsGolfWhiteCroppedPants from "@/imports/nike-kids-golf-white-cropped-pants.png";
-import nikeKidsGolfWhiteGreenShoes from "@/imports/nike-kids-golf-white-green-shoes.png";
-import nikeKidsGolfWhiteStrappyTank from "@/imports/nike-kids-golf-white-strappy-tank.png";
-import nikeKidsGolfWhiteWebBelt from "@/imports/nike-kids-golf-white-web-belt.png";
-import nikeKidsRunningBlackCalfSleeves from "@/imports/nike-kids-running-black-calf-sleeves.png";
-import nikeKidsRunningBlackLeggings from "@/imports/nike-kids-running-black-leggings.png";
-import nikeKidsRunningBlackTrainingSet from "@/imports/nike-kids-running-black-training-set.png";
-import nikeKidsRunningBurgundyCompressionShorts from "@/imports/nike-kids-running-burgundy-compression-shorts.png";
-import nikeKidsRunningCoralStrapShoes from "@/imports/nike-kids-running-coral-strap-shoes.png";
-import nikeKidsRunningPinkSlipOnShoes from "@/imports/nike-kids-running-pink-slip-on-shoes.png";
-import nikeKidsRunningRedWaterBottle from "@/imports/nike-kids-running-red-water-bottle.png";
-import nikeKidsRunningWhiteBlueStrapShoes from "@/imports/nike-kids-running-white-blue-strap-shoes.png";
-import nikeKidsRunningWhiteCrewSocks from "@/imports/nike-kids-running-white-crew-socks.png";
-import nikeKidsRunningWhitePinkTrainingSet from "@/imports/nike-kids-running-white-pink-training-set.png";
-import nikeKidsTennisBlackCoralBackpack from "@/imports/nike-kids-tennis-black-coral-backpack.png";
-import nikeKidsTennisBlackStrapShoes from "@/imports/nike-kids-tennis-black-strap-shoes.png";
-import nikeKidsTennisBlueSleevelessDress from "@/imports/nike-kids-tennis-blue-sleeveless-dress.png";
-import nikeKidsTennisLilacSkirtSet from "@/imports/nike-kids-tennis-lilac-skirt-set.png";
-import nikeKidsTennisLimeGripHeadband from "@/imports/nike-kids-tennis-lime-grip-headband.png";
-import nikeKidsTennisOrangeWhiteSet from "@/imports/nike-kids-tennis-orange-white-set.png";
-import nikeKidsTennisPastelSlipOnShoes from "@/imports/nike-kids-tennis-pastel-slip-on-shoes.png";
-import nikeKidsTennisWhiteCrewSocks from "@/imports/nike-kids-tennis-white-crew-socks.png";
-import nikeKidsTennisWhiteGraphicTee from "@/imports/nike-kids-tennis-white-graphic-tee.png";
-import nikeKidsTennisWhitePinkLowShoes from "@/imports/nike-kids-tennis-white-pink-low-shoes.png";
-import nikeRunningBlackAnkleSupport from "@/imports/nike-running-black-ankle-support.png";
-import nikeRunningBlackCushionShoes from "@/imports/nike-running-black-cushion-shoes.png";
-import nikeRunningBlackKneeSleeves from "@/imports/nike-running-black-knee-sleeves.png";
-import nikeRunningBlackRaceTank from "@/imports/nike-running-black-race-tank.png";
-import nikeRunningBlackSleevelessTop from "@/imports/nike-running-black-sleeveless-top.png";
-import nikeRunningBlackStrideShorts from "@/imports/nike-running-black-stride-shorts.png";
-import nikeRunningBlackTrackPants from "@/imports/nike-running-black-track-pants.png";
-import nikeRunningGrayCushionShoes from "@/imports/nike-running-gray-cushion-shoes.png";
-import nikeRunningHydrationBelt from "@/imports/nike-running-hydration-belt.png";
-import nikeRunningWhiteZoomShoes from "@/imports/nike-running-white-zoom-shoes.png";
-import nikeTennisBlackCourtTrainers from "@/imports/nike-tennis-black-court-trainers.png";
-import nikeTennisBlackDuffelBag from "@/imports/nike-tennis-black-duffel-bag.png";
-import nikeTennisBlueMatchSet from "@/imports/nike-tennis-blue-match-set.png";
-import nikeTennisBlueTieHeadband from "@/imports/nike-tennis-blue-tie-headband.png";
-import nikeTennisGrayPerformanceShirt from "@/imports/nike-tennis-gray-performance-shirt.png";
-import nikeTennisPerformanceCapPack from "@/imports/nike-tennis-performance-cap-pack.png";
-import nikeTennisRedPerformanceShorts from "@/imports/nike-tennis-red-performance-shorts.png";
-import nikeTennisWhiteCourtTrainers from "@/imports/nike-tennis-white-court-trainers.png";
-import nikeTennisWhiteGreenCourtTrainers from "@/imports/nike-tennis-white-green-court-trainers.png";
-import nikeWomenBaseballBlackBatBackpack from "@/imports/nike-women-baseball-black-bat-backpack.png";
-import nikeWomenBaseballBlackBattingBelt from "@/imports/nike-women-baseball-black-batting-belt.png";
-import nikeWomenBaseballBlackGoldMetalCleats from "@/imports/nike-women-baseball-black-gold-metal-cleats.png";
-import nikeWomenBaseballBlackWhiteMoldedCleats from "@/imports/nike-women-baseball-black-white-molded-cleats.png";
-import nikeWomenBaseballBlueDodgersJersey from "@/imports/nike-women-baseball-blue-dodgers-jersey.png";
-import nikeWomenBaseballCreamBrewersJersey from "@/imports/nike-women-baseball-cream-brewers-jersey.png";
-import nikeWomenBaseballMintFieldingGlove from "@/imports/nike-women-baseball-mint-fielding-glove.png";
-import nikeWomenBaseballMintLowCleats from "@/imports/nike-women-baseball-mint-low-cleats.png";
-import nikeWomenBaseballWhiteGamePants from "@/imports/nike-women-baseball-white-game-pants.png";
-import nikeWomenBaseballWhiteOrangeUniform from "@/imports/nike-women-baseball-white-orange-uniform.png";
-import nikeWomenBasketballBlackJumpmanHeadband from "@/imports/nike-women-basketball-black-jumpman-headband.png";
-import nikeWomenBasketballBlackJumpmanVisor from "@/imports/nike-women-basketball-black-jumpman-visor.png";
-import nikeWomenBasketballBlackWhiteTrainingSet from "@/imports/nike-women-basketball-black-white-training-set.png";
-import nikeWomenBasketballPinkRedLowShoes from "@/imports/nike-women-basketball-pink-red-low-shoes.png";
-import nikeWomenBasketballRedBlackLowShoes from "@/imports/nike-women-basketball-red-black-low-shoes.png";
-import nikeWomenBasketballWhiteBlackGameShorts from "@/imports/nike-women-basketball-white-black-game-shorts.png";
-import nikeWomenBasketballWhiteBlackSportsBra from "@/imports/nike-women-basketball-white-black-sports-bra.png";
-import nikeWomenBasketballWhiteBlueAirShoes from "@/imports/nike-women-basketball-white-blue-air-shoes.png";
-import nikeWomenBasketballWhiteOrangeGameShorts from "@/imports/nike-women-basketball-white-orange-game-shorts.png";
-import nikeWomenBasketballWhiteRedCrewSocks from "@/imports/nike-women-basketball-white-red-crew-socks.png";
-import nikeWomenFootballBlackBlueHighBoots from "@/imports/nike-women-football-black-blue-high-boots.png";
-import nikeWomenFootballBlackEquipmentBag from "@/imports/nike-women-football-black-equipment-bag.png";
-import nikeWomenFootballBlackGreenMatchBall from "@/imports/nike-women-football-black-green-match-ball.png";
-import nikeWomenFootballBlackTrainingSet from "@/imports/nike-women-football-black-training-set.png";
-import nikeWomenFootballBlackWhiteGameShorts from "@/imports/nike-women-football-black-white-game-shorts.png";
-import nikeWomenFootballPinkBlackHighBoots from "@/imports/nike-women-football-pink-black-high-boots.png";
-import nikeWomenFootballRedStripedTrainingShirt from "@/imports/nike-women-football-red-striped-training-shirt.png";
-import nikeWomenFootballWhiteBlueHighBoots from "@/imports/nike-women-football-white-blue-high-boots.png";
-import nikeWomenFootballWhiteKneeSocks from "@/imports/nike-women-football-white-knee-socks.png";
-import nikeWomenFootballWhiteNavyMatchKit from "@/imports/nike-women-football-white-navy-match-kit.png";
-import nikeWomenGolfAquaCropTop from "@/imports/nike-women-golf-aqua-crop-top.png";
-import nikeWomenGolfBlackBronzeSpikedShoes from "@/imports/nike-women-golf-black-bronze-spiked-shoes.png";
-import nikeWomenGolfGreenPerformancePolo from "@/imports/nike-women-golf-green-performance-polo.png";
-import nikeWomenGolfLightBlueGlove from "@/imports/nike-women-golf-light-blue-glove.png";
-import nikeWomenGolfMintStandBag from "@/imports/nike-women-golf-mint-stand-bag.png";
-import nikeWomenGolfNeonTealSkirtSet from "@/imports/nike-women-golf-neon-teal-skirt-set.png";
-import nikeWomenGolfWhiteGreenSpikelessShoes from "@/imports/nike-women-golf-white-green-spikeless-shoes.png";
-import nikeWomenGolfWhiteRedPleatedSkirt from "@/imports/nike-women-golf-white-red-pleated-skirt.png";
-import nikeWomenGolfWhiteSilverSpikelessShoes from "@/imports/nike-women-golf-white-silver-spikeless-shoes.png";
-import nikeWomenRunningBlackCushionShoes from "@/imports/nike-women-running-black-cushion-shoes.png";
-import nikeWomenRunningBlackHydrationBelt from "@/imports/nike-women-running-black-hydration-belt.png";
-import nikeWomenRunningBlackLayeredShorts from "@/imports/nike-women-running-black-layered-shorts.png";
-import nikeWomenRunningBlackLogoLeggings from "@/imports/nike-women-running-black-logo-leggings.png";
-import nikeWomenRunningBlackLongSleeveBodysuit from "@/imports/nike-women-running-black-long-sleeve-bodysuit.png";
-import nikeWomenRunningBlackSpeedShoes from "@/imports/nike-women-running-black-speed-shoes.png";
-import nikeWomenRunningBlackStorageBelt from "@/imports/nike-women-running-black-storage-belt.png";
-import nikeWomenRunningGrayRacerbackTank from "@/imports/nike-women-running-gray-racerback-tank.png";
-import nikeWomenRunningWhiteRedRoadShoes from "@/imports/nike-women-running-white-red-road-shoes.png";
-import nikeWomenRunningWhiteSqueezeBottle from "@/imports/nike-women-running-white-squeeze-bottle.png";
-import nikeWomenTennisBlackPatternDress from "@/imports/nike-women-tennis-black-pattern-dress.png";
-import nikeWomenTennisBlackPinkCourtShoes from "@/imports/nike-women-tennis-black-pink-court-shoes.png";
-import nikeWomenTennisBlueSportsBra from "@/imports/nike-women-tennis-blue-sports-bra.png";
-import nikeWomenTennisGrayPinkCourtShoes from "@/imports/nike-women-tennis-gray-pink-court-shoes.png";
-import nikeWomenTennisLilacLayeredShorts from "@/imports/nike-women-tennis-lilac-layered-shorts.png";
-import nikeWomenTennisNavyCourtDuffel from "@/imports/nike-women-tennis-navy-court-duffel.png";
-import nikeWomenTennisPinkStretchHeadband from "@/imports/nike-women-tennis-pink-stretch-headband.png";
-import nikeWomenTennisPinkTieHeadband from "@/imports/nike-women-tennis-pink-tie-headband.png";
-import nikeWomenTennisWhiteBikeShorts from "@/imports/nike-women-tennis-white-bike-shorts.png";
-import nikeWomenTennisWhiteRoseCourtShoes from "@/imports/nike-women-tennis-white-rose-court-shoes.png";
-import pumaBaseballBlackLeatherTrainingShoes from "@/imports/puma-baseball-black-leather-training-shoes.png";
-import pumaBaseballBlackOrangeButtonJersey from "@/imports/puma-baseball-black-orange-button-jersey.png";
-import pumaBaseballBlackProtectiveGuards from "@/imports/puma-baseball-black-protective-guards.png";
-import pumaBaseballBlackStripeTrainingPants from "@/imports/puma-baseball-black-stripe-training-pants.png";
-import pumaBaseballNavyCompactShoulderBag from "@/imports/puma-baseball-navy-compact-shoulder-bag.png";
-import pumaBaseballNavySidePanelPants from "@/imports/puma-baseball-navy-side-panel-pants.png";
-import pumaBaseballNavyTrainingTracksuit from "@/imports/puma-baseball-navy-training-tracksuit.png";
-import pumaBaseballRedPaddedFieldGloves from "@/imports/puma-baseball-red-padded-field-gloves.png";
-import pumaBaseballWhiteMetalSpikeShoes from "@/imports/puma-baseball-white-metal-spike-shoes.png";
-import pumaBaseballWhiteOrangeSpikeShoes from "@/imports/puma-baseball-white-orange-spike-shoes.png";
-import pumaBasketballBlackBlueMidShoes from "@/imports/puma-basketball-black-blue-mid-shoes.png";
-import pumaBasketballBlackGraphicShorts from "@/imports/puma-basketball-black-graphic-shorts.png";
-import pumaBasketballBlackGraphicTee from "@/imports/puma-basketball-black-graphic-tee.png";
-import pumaBasketballBlackHydrationBottle from "@/imports/puma-basketball-black-hydration-bottle.png";
-import pumaBasketballBlackRedLowShoes from "@/imports/puma-basketball-black-red-low-shoes.png";
-import pumaBasketballBlackTeamDuffel from "@/imports/puma-basketball-black-team-duffel.png";
-import pumaBasketballBlueBlackLowShoes from "@/imports/puma-basketball-blue-black-low-shoes.png";
-import pumaBasketballBlueGameJersey from "@/imports/puma-basketball-blue-game-jersey.png";
-import pumaBasketballLimeMeshTrainingVest from "@/imports/puma-basketball-lime-mesh-training-vest.png";
-import pumaBasketballOrangeGameBall from "@/imports/puma-basketball-orange-game-ball.png";
-import pumaGolfBlackGreenSpikedShoes from "@/imports/puma-golf-black-green-spiked-shoes.png";
-import pumaGolfBlackStretchPants from "@/imports/puma-golf-black-stretch-pants.png";
-import pumaGolfBlackTaperedPants from "@/imports/puma-golf-black-tapered-pants.png";
-import pumaGolfBlackWebBelt from "@/imports/puma-golf-black-web-belt.png";
-import pumaGolfBlackWhitePerformanceShoes from "@/imports/puma-golf-black-white-performance-shoes.png";
-import pumaGolfBurgundyCamoPolo from "@/imports/puma-golf-burgundy-camo-polo.png";
-import pumaGolfGreenPerformancePolo from "@/imports/puma-golf-green-performance-polo.png";
-import pumaGolfWhiteBlackCap from "@/imports/puma-golf-white-black-cap.png";
-import pumaGolfWhiteBlackSpikelessShoes from "@/imports/puma-golf-white-black-spikeless-shoes.png";
-import pumaGolfWhiteGrayGlove from "@/imports/puma-golf-white-gray-glove.png";
-import pumaKidsRunningBlackCalfSleeves from "@/imports/puma-kids-running-black-calf-sleeves.png";
-import pumaKidsRunningBlackShorts from "@/imports/puma-kids-running-black-shorts.png";
-import pumaKidsRunningBlackStrapShoes from "@/imports/puma-kids-running-black-strap-shoes.png";
-import pumaKidsRunningBlueSlipOnShoes from "@/imports/puma-kids-running-blue-slip-on-shoes.png";
-import pumaKidsRunningLilacCap from "@/imports/puma-kids-running-lilac-cap.png";
-import pumaKidsRunningLimeSleevelessTop from "@/imports/puma-kids-running-lime-sleeveless-top.png";
-import pumaKidsRunningMulticolorSportsBra from "@/imports/puma-kids-running-multicolor-sports-bra.png";
-import pumaKidsRunningNavyDoubleStrapShoes from "@/imports/puma-kids-running-navy-double-strap-shoes.png";
-import pumaKidsRunningPurpleLeggings from "@/imports/puma-kids-running-purple-leggings.png";
-import pumaKidsRunningSmokeWaterBottle from "@/imports/puma-kids-running-smoke-water-bottle.png";
-import pumaRunningBlackAmgShoes from "@/imports/puma-running-black-amg-shoes.png";
-import pumaRunningBlackArmSleeves from "@/imports/puma-running-black-arm-sleeves.png";
-import pumaRunningBlackCompressionShorts from "@/imports/puma-running-black-compression-shorts.png";
-import pumaRunningBlackCushionShoes from "@/imports/puma-running-black-cushion-shoes.png";
-import pumaRunningBlackDrawstringBag from "@/imports/puma-running-black-drawstring-bag.png";
-import pumaRunningBlackGraphicTank from "@/imports/puma-running-black-graphic-tank.png";
-import pumaRunningBlackQuarterZipTop from "@/imports/puma-running-black-quarter-zip-top.png";
-import pumaRunningBlackTrackPants from "@/imports/puma-running-black-track-pants.png";
-import pumaRunningLimeHydrationBottle from "@/imports/puma-running-lime-hydration-bottle.png";
-import pumaRunningNavyGoldShoes from "@/imports/puma-running-navy-gold-shoes.png";
-import pumaWomenRunningBlackCoralLeggings from "@/imports/puma-women-running-black-coral-leggings.png";
-import pumaWomenRunningBlackLongSleeveSet from "@/imports/puma-women-running-black-long-sleeve-set.png";
-import pumaWomenRunningBlackStretchHeadband from "@/imports/puma-women-running-black-stretch-headband.png";
-import pumaWomenRunningBlushLaceShoes from "@/imports/puma-women-running-blush-lace-shoes.png";
-import pumaWomenRunningBlushSlipOnShoes from "@/imports/puma-women-running-blush-slip-on-shoes.png";
-import pumaWomenRunningBurgundyCropTank from "@/imports/puma-women-running-burgundy-crop-tank.png";
-import pumaWomenRunningCoralBlackTrainingSet from "@/imports/puma-women-running-coral-black-training-set.png";
-import pumaWomenRunningCreamStorageBelt from "@/imports/puma-women-running-cream-storage-belt.png";
-import pumaWomenRunningLavenderCushionShoes from "@/imports/puma-women-running-lavender-cushion-shoes.png";
-import pumaWomenRunningSmokeWaterBottle from "@/imports/puma-women-running-smoke-water-bottle.png";
-import pumaTennisAquaPerformanceShorts from "@/imports/puma-tennis-aqua-performance-shorts.png";
-import pumaTennisBlackBlueCourtShoes from "@/imports/puma-tennis-black-blue-court-shoes.png";
-import pumaTennisBlackHeadbands from "@/imports/puma-tennis-black-headbands.png";
-import pumaTennisBlueCourtPaddle from "@/imports/puma-tennis-blue-court-paddle.png";
-import pumaTennisGreenTrainingSet from "@/imports/puma-tennis-green-training-set.png";
-import pumaTennisMulticolorAnkleSocks from "@/imports/puma-tennis-multicolor-ankle-socks.png";
-import pumaTennisRedPerformanceTee from "@/imports/puma-tennis-red-performance-tee.png";
-import pumaTennisWhiteBlackCourtShoes from "@/imports/puma-tennis-white-black-court-shoes.png";
-import pumaTennisWhiteBlueCourtShoes from "@/imports/puma-tennis-white-blue-court-shoes.png";
-import pumaTennisWhiteLayeredShorts from "@/imports/puma-tennis-white-layered-shorts.png";
-import reebokWomenRunningBlackArmSleeves from "@/imports/reebok-women-running-black-arm-sleeves.png";
-import reebokWomenRunningBlackCreamLeggings from "@/imports/reebok-women-running-black-cream-leggings.png";
-import reebokWomenRunningBlackOrangeTrainingSet from "@/imports/reebok-women-running-black-orange-training-set.png";
-import reebokWomenRunningGreenCoolingSpray from "@/imports/reebok-women-running-green-cooling-spray.png";
-import reebokWomenRunningMauveCushionShoes from "@/imports/reebok-women-running-mauve-cushion-shoes.png";
-import reebokWomenRunningNavyCushionShoes from "@/imports/reebok-women-running-navy-cushion-shoes.png";
-import reebokWomenRunningRedPerformanceShorts from "@/imports/reebok-women-running-red-performance-shorts.png";
-import reebokWomenRunningRedRacerbackBra from "@/imports/reebok-women-running-red-racerback-bra.png";
-import reebokWomenRunningWhiteLilacShoes from "@/imports/reebok-women-running-white-lilac-shoes.png";
-import underArmourWomenRunningBlackFlarePants from "@/imports/under-armour-women-running-black-flare-pants.png";
-import underArmourWomenRunningBlackThreePieceSet from "@/imports/under-armour-women-running-black-three-piece-set.png";
-import underArmourWomenRunningMauveCushionShoes from "@/imports/under-armour-women-running-mauve-cushion-shoes.png";
-import underArmourWomenRunningPinkSlingBag from "@/imports/under-armour-women-running-pink-sling-bag.png";
-import underArmourWomenRunningPinkStorageBelt from "@/imports/under-armour-women-running-pink-storage-belt.png";
-import underArmourWomenRunningPurpleWaterBottle from "@/imports/under-armour-women-running-purple-water-bottle.png";
-import underArmourWomenRunningWhiteBlackTrainingSet from "@/imports/under-armour-women-running-white-black-training-set.png";
-import underArmourWomenRunningWhiteBlueCushionShoes from "@/imports/under-armour-women-running-white-blue-cushion-shoes.png";
-import underArmourWomenRunningWhiteCushionShoes from "@/imports/under-armour-women-running-white-cushion-shoes.png";
-import underArmourWomenRunningWhiteRacerbackTank from "@/imports/under-armour-women-running-white-racerback-tank.png";
+import adidasAdicolorNavyTennisShorts from "@/imports/adidas-adicolor-navy-tennis-shorts.png"
+import adidasAdicolorRunningTracksuit from "@/imports/adidas-adicolor-running-tracksuit.png"
+import adidasAdizeroCourtPro from "@/imports/adidas-adizero-court-pro.png"
+import adidasAdizeroGolfVisor from "@/imports/adidas-adizero-golf-visor.png"
+import adidasAdizeroTennisCap from "@/imports/adidas-adizero-tennis-cap.png"
+import adidasAeroreadyGolfCapWhite from "@/imports/adidas-aeroready-golf-cap-white.png"
+import adidasAeroreadyTennisCap from "@/imports/adidas-aeroready-tennis-cap.png"
+import adidasBaseballBlackButtonJersey from "@/imports/adidas-baseball-black-button-jersey.png"
+import adidasBaseballBlackLowCleats from "@/imports/adidas-baseball-black-low-cleats.png"
+import adidasBaseballBlackTrainingShoes from "@/imports/adidas-baseball-black-training-shoes.png"
+import adidasBaseballBlackUniformSet from "@/imports/adidas-baseball-black-uniform-set.png"
+import adidasBaseballBlackWhiteSpeedCleats from "@/imports/adidas-baseball-black-white-speed-cleats.png"
+import adidasBaseballBlackWhiteTrainers from "@/imports/adidas-baseball-black-white-trainers.png"
+import adidasBaseballBlueMetalCleats from "@/imports/adidas-baseball-blue-metal-cleats.png"
+import adidasBaseballBlueTrainingTee from "@/imports/adidas-baseball-blue-training-tee.png"
+import adidasBaseballDrawstringTrainingBag from "@/imports/adidas-baseball-drawstring-training-bag.png"
+import adidasBaseballGraySupportTrainers from "@/imports/adidas-baseball-gray-support-trainers.png"
+import adidasBaseballGrayTrainingHoodie from "@/imports/adidas-baseball-gray-training-hoodie.png"
+import adidasBaseballGrayTrainingTee from "@/imports/adidas-baseball-gray-training-tee.png"
+import adidasBaseballGreenTrainingJacket from "@/imports/adidas-baseball-green-training-jacket.png"
+import adidasBaseballGripGloves from "@/imports/adidas-baseball-grip-gloves.png"
+import adidasBaseballHydrationBottle from "@/imports/adidas-baseball-hydration-bottle.png"
+import adidasBaseballTrainingGlovesBlack from "@/imports/adidas-baseball-training-gloves-black.png"
+import adidasBaseballTrainingGlovesBlue from "@/imports/adidas-baseball-training-gloves-blue.png"
+import adidasBaseballWhiteGamePants from "@/imports/adidas-baseball-white-game-pants.png"
+import adidasBaseballWhiteSilverTrainers from "@/imports/adidas-baseball-white-silver-trainers.png"
+import adidasBaseballWhiteTurfShoes from "@/imports/adidas-baseball-white-turf-shoes.png"
+import adidasBasketballEssentialsPouch from "@/imports/adidas-basketball-essentials-pouch.png"
+import adidasBasketballGraphicTee from "@/imports/adidas-basketball-graphic-tee.png"
+import adidasBasketballTrainingBackpack from "@/imports/adidas-basketball-training-backpack.png"
+import adidasBlackClubTennisShorts from "@/imports/adidas-black-club-tennis-shorts.png"
+import adidasBlueBasketballJerseySet from "@/imports/adidas-blue-basketball-jersey-set.png"
+import adidasClassicWaistBag from "@/imports/adidas-classic-waist-bag.png"
+import adidasClimawarmGolfGloves from "@/imports/adidas-climawarm-golf-gloves.png"
+import adidasCloudfoamTrailRunner from "@/imports/adidas-cloudfoam-trail-runner.png"
+import adidasClimaproofCourtShoes from "@/imports/adidas-climaproof-court-shoes.png"
+import adidasColorblockPerformancePolo from "@/imports/adidas-colorblock-performance-polo.png"
+import adidasCourtSpeedBasketballShoes from "@/imports/adidas-court-speed-basketball-shoes.png"
+import adidasDuramoCourt from "@/imports/adidas-duramo-court.png"
+import adidasDuramoSpeedBlack from "@/imports/adidas-duramo-speed-black.png"
+import adidasFootballBlackDrawstringBag from "@/imports/adidas-football-black-drawstring-bag.png"
+import adidasFootballBlackLimeSpeedBoots from "@/imports/adidas-football-black-lime-speed-boots.png"
+import adidasFootballBlackTrainingShorts from "@/imports/adidas-football-black-training-shorts.png"
+import adidasFootballBlackWhiteMidBoots from "@/imports/adidas-football-black-white-mid-boots.png"
+import adidasFootballGreenControlBoots from "@/imports/adidas-football-green-control-boots.png"
+import adidasFootballGreenPerformanceSocks from "@/imports/adidas-football-green-performance-socks.png"
+import adidasFootballPaddedLegSleeves from "@/imports/adidas-football-padded-leg-sleeves.png"
+import adidasFootballTripleBlackBoots from "@/imports/adidas-football-triple-black-boots.png"
+import adidasFootballWhiteShortsSocksSet from "@/imports/adidas-football-white-shorts-socks-set.png"
+import adidasFootballYellowKitSet from "@/imports/adidas-football-yellow-kit-set.png"
+import adidasWomenFootballBlackGameShorts from "@/imports/adidas-women-football-black-game-shorts.png"
+import adidasWomenFootballBlueItalyMatchKit from "@/imports/adidas-women-football-blue-italy-match-kit.png"
+import adidasWomenFootballLilacHighBoots from "@/imports/adidas-women-football-lilac-high-boots.png"
+import adidasWomenFootballPinkGermanyJersey from "@/imports/adidas-women-football-pink-germany-jersey.png"
+import adidasWomenFootballPinkLowBoots from "@/imports/adidas-women-football-pink-low-boots.png"
+import adidasWomenFootballRedTeamDuffel from "@/imports/adidas-women-football-red-team-duffel.png"
+import adidasWomenFootballWhiteCoralHighBoots from "@/imports/adidas-women-football-white-coral-high-boots.png"
+import adidasWomenFootballWhiteGermanyMatchKit from "@/imports/adidas-women-football-white-germany-match-kit.png"
+import adidasWomenFootballWhiteMulticolorMatchBall from "@/imports/adidas-women-football-white-multicolor-match-ball.png"
+import adidasWomenFootballWhiteStripeBottle from "@/imports/adidas-women-football-white-stripe-bottle.png"
+import adidasGolfDuffelBag from "@/imports/adidas-golf-duffel-bag.png"
+import adidasGolfHydrationBottle from "@/imports/adidas-golf-hydration-bottle.png"
+import adidasGolfTrainingPants from "@/imports/adidas-golf-training-pants.png"
+import adidasGolfWindJacket from "@/imports/adidas-golf-wind-jacket.png"
+import adidasGolfWristbands from "@/imports/adidas-golf-wristbands.png"
+import adidasGraphicIndoorBasketballRed from "@/imports/adidas-graphic-indoor-basketball-red.png"
+import adidasKidsRunningBlackCropTank from "@/imports/adidas-kids-running-black-crop-tank.png"
+import adidasKidsRunningBlackHeadband from "@/imports/adidas-kids-running-black-headband.png"
+import adidasKidsRunningBlackHydrationBackpack from "@/imports/adidas-kids-running-black-hydration-backpack.png"
+import adidasKidsRunningBlackLeggings from "@/imports/adidas-kids-running-black-leggings.png"
+import adidasKidsRunningBlackLimeBottle from "@/imports/adidas-kids-running-black-lime-bottle.png"
+import adidasKidsRunningBlackPurpleShoes from "@/imports/adidas-kids-running-black-purple-shoes.png"
+import adidasKidsRunningBlackRedStrapShoes from "@/imports/adidas-kids-running-black-red-strap-shoes.png"
+import adidasKidsRunningBlackShorts from "@/imports/adidas-kids-running-black-shorts.png"
+import adidasKidsRunningLightBlueTee from "@/imports/adidas-kids-running-light-blue-tee.png"
+import adidasKidsRunningMintPinkStrapShoes from "@/imports/adidas-kids-running-mint-pink-strap-shoes.png"
+import adidasKnitSupportRunner from "@/imports/adidas-knit-support-runner.png"
+import adidasLightstrikeBasketballTrainingShoes from "@/imports/adidas-lightstrike-basketball-training-shoes.png"
+import adidasLightstrikeGolfTrainingShoes from "@/imports/adidas-lightstrike-golf-training-shoes.png"
+import adidasMeshCourtShorts from "@/imports/adidas-mesh-court-shorts.png"
+import adidasNavyCourtPolo from "@/imports/adidas-navy-court-polo.png"
+import adidasPerforatedGolfCapBlue from "@/imports/adidas-perforated-golf-cap-blue.png"
+import adidasResponseRunnerWhiteBlue from "@/imports/adidas-response-runner-white-blue.png"
+import adidasRunfalconBlackWhite from "@/imports/adidas-runfalcon-black-white.png"
+import adidasRunningArmSleeves from "@/imports/adidas-running-arm-sleeves.png"
+import adidasRunningUtilityBelt from "@/imports/adidas-running-utility-belt.png"
+import adidasSignatureIndoorBasketballBlack from "@/imports/adidas-signature-indoor-basketball-black.png"
+import adidasSleevelessBasketballTrainingTee from "@/imports/adidas-sleeveless-basketball-training-tee.png"
+import adidasSleevelessCourtTennisSet from "@/imports/adidas-sleeveless-court-tennis-set.png"
+import adidasStructuredCushionRunner from "@/imports/adidas-structured-cushion-runner.png"
+import adidasTechfitCompressionTop from "@/imports/adidas-techfit-compression-top.png"
+import adidasTennisHeadbands from "@/imports/adidas-tennis-headbands.png"
+import adidasTerrexBucketHat from "@/imports/adidas-terrex-bucket-hat.png"
+import adidasThreeStripeBasketballShorts from "@/imports/adidas-three-stripe-basketball-shorts.png"
+import adidasThreeStripeRaglanTennisTee from "@/imports/adidas-three-stripe-raglan-tennis-tee.png"
+import adidasTrefoilMeshCap from "@/imports/adidas-trefoil-mesh-cap.png"
+import adidasUltraboostCourt from "@/imports/adidas-ultraboost-court.png"
+import adidasWhiteCourtTennisSet from "@/imports/adidas-white-court-tennis-set.png"
+import adidasWhitePerformanceTennisShorts from "@/imports/adidas-white-performance-tennis-shorts.png"
+import nikeBaseballBlackSlidingMitt from "@/imports/nike-baseball-black-sliding-mitt.png"
+import nikeBaseballBlackTrainingGloves from "@/imports/nike-baseball-black-training-gloves.png"
+import nikeBaseballBlackWhiteHighCleats from "@/imports/nike-baseball-black-white-high-cleats.png"
+import nikeBaseballCamoHighCleats from "@/imports/nike-baseball-camo-high-cleats.png"
+import nikeBaseballCardinalJersey from "@/imports/nike-baseball-cardinal-jersey.png"
+import nikeBaseballGrayGamePants from "@/imports/nike-baseball-gray-game-pants.png"
+import nikeBaseballWhiteGamePants from "@/imports/nike-baseball-white-game-pants.png"
+import nikeBaseballWhiteLowCleats from "@/imports/nike-baseball-white-low-cleats.png"
+import nikeBaseballWhiteOrangeJersey from "@/imports/nike-baseball-white-orange-jersey.png"
+import nikeBasketballBlackBronzeLowShoes from "@/imports/nike-basketball-black-bronze-low-shoes.png"
+import nikeBasketballBlackNbaHeadband from "@/imports/nike-basketball-black-nba-headband.png"
+import nikeBasketballBlackUniformSet from "@/imports/nike-basketball-black-uniform-set.png"
+import nikeBasketballBlackWhiteLowShoes from "@/imports/nike-basketball-black-white-low-shoes.png"
+import nikeBasketballBlackWhiteMidShoes from "@/imports/nike-basketball-black-white-mid-shoes.png"
+import nikeBasketballGrayDuffelBag from "@/imports/nike-basketball-gray-duffel-bag.png"
+import nikeBasketballGrayPerformanceShorts from "@/imports/nike-basketball-gray-performance-shorts.png"
+import nikeBasketballRedSleevelessJersey from "@/imports/nike-basketball-red-sleeveless-jersey.png"
+import nikeBasketballWhiteLowShoes from "@/imports/nike-basketball-white-low-shoes.png"
+import nikeBasketballWhiteNbaWristbands from "@/imports/nike-basketball-white-nba-wristbands.png"
+import nikeFootballBarcelonaNavyMatchShorts from "@/imports/nike-football-barcelona-navy-match-shorts.png"
+import nikeFootballBlackBluePerformanceSocks from "@/imports/nike-football-black-blue-performance-socks.png"
+import nikeFootballBlackGraphicTrainingShorts from "@/imports/nike-football-black-graphic-training-shorts.png"
+import nikeFootballBlackShinGuardSleeves from "@/imports/nike-football-black-shin-guard-sleeves.png"
+import nikeFootballBlackTrainingShortsInAction from "@/imports/nike-football-black-training-shorts-in-action.png"
+import nikeFootballBlackVoltHighBoots from "@/imports/nike-football-black-volt-high-boots.png"
+import nikeFootballNavyTrainingShirt from "@/imports/nike-football-navy-training-shirt.png"
+import nikeFootballWhitePinkMatchBall from "@/imports/nike-football-white-pink-match-ball.png"
+import nikeFootballWhiteRedSpeedBoots from "@/imports/nike-football-white-red-speed-boots.png"
+import nikeFootballWhiteVoltLowBoots from "@/imports/nike-football-white-volt-low-boots.png"
+import nikeGolfBlackHydrationBottle from "@/imports/nike-golf-black-hydration-bottle.png"
+import nikeGolfBlackPerformancePolo from "@/imports/nike-golf-black-performance-polo.png"
+import nikeGolfBlueShoeBag from "@/imports/nike-golf-blue-shoe-bag.png"
+import nikeGolfGrayQuarterZip from "@/imports/nike-golf-gray-quarter-zip.png"
+import nikeGolfRedWristbands from "@/imports/nike-golf-red-wristbands.png"
+import nikeGolfWhiteBlackGlove from "@/imports/nike-golf-white-black-glove.png"
+import nikeGolfWhiteBlueSpikedShoes from "@/imports/nike-golf-white-blue-spiked-shoes.png"
+import nikeGolfWhiteDialShoes from "@/imports/nike-golf-white-dial-shoes.png"
+import nikeGolfWhiteStripePolo from "@/imports/nike-golf-white-stripe-polo.png"
+import nikeKidsBaseballBlackBatBackpack from "@/imports/nike-kids-baseball-black-bat-backpack.png"
+import nikeKidsBaseballBlackLogoHeadband from "@/imports/nike-kids-baseball-black-logo-headband.png"
+import nikeKidsBaseballBlackStrapCleats from "@/imports/nike-kids-baseball-black-strap-cleats.png"
+import nikeKidsBaseballBlueGraphicTee from "@/imports/nike-kids-baseball-blue-graphic-tee.png"
+import nikeKidsBaseballBlueTrainingShorts from "@/imports/nike-kids-baseball-blue-training-shorts.png"
+import nikeKidsBaseballPinkHeadbandSet from "@/imports/nike-kids-baseball-pink-headband-set.png"
+import nikeKidsBaseballSlateGameShorts from "@/imports/nike-kids-baseball-slate-game-shorts.png"
+import nikeKidsBaseballWhiteBlackLowCleats from "@/imports/nike-kids-baseball-white-black-low-cleats.png"
+import nikeKidsBaseballWhiteBlackMoldedCleats from "@/imports/nike-kids-baseball-white-black-molded-cleats.png"
+import nikeKidsBasketballAquaLowShoes from "@/imports/nike-kids-basketball-aqua-low-shoes.png"
+import nikeKidsBasketballBlackGameShorts from "@/imports/nike-kids-basketball-black-game-shorts.png"
+import nikeKidsBasketballBlackRedCrewSocks from "@/imports/nike-kids-basketball-black-red-crew-socks.png"
+import nikeKidsBasketballBlackRedUniformSet from "@/imports/nike-kids-basketball-black-red-uniform-set.png"
+import nikeKidsBasketballBlackSqueezeBottle from "@/imports/nike-kids-basketball-black-squeeze-bottle.png"
+import nikeKidsBasketballPinkOrangeLowShoes from "@/imports/nike-kids-basketball-pink-orange-low-shoes.png"
+import nikeKidsBasketballWhiteGameShorts from "@/imports/nike-kids-basketball-white-game-shorts.png"
+import nikeKidsBasketballWhiteGraphicTrainingSet from "@/imports/nike-kids-basketball-white-graphic-training-set.png"
+import nikeKidsBasketballWhiteLowShoes from "@/imports/nike-kids-basketball-white-low-shoes.png"
+import nikeKidsBasketballWhitePaddedElbowSleeves from "@/imports/nike-kids-basketball-white-padded-elbow-sleeves.png"
+import nikeKidsFootballAquaBarcelonaShorts from "@/imports/nike-kids-football-aqua-barcelona-shorts.png"
+import nikeKidsFootballBlackMouthguard from "@/imports/nike-kids-football-black-mouthguard.png"
+import nikeKidsFootballBlackShinGuards from "@/imports/nike-kids-football-black-shin-guards.png"
+import nikeKidsFootballBurgundyTrainingShorts from "@/imports/nike-kids-football-burgundy-training-shorts.png"
+import nikeKidsFootballGreenBrazilJersey from "@/imports/nike-kids-football-green-brazil-jersey.png"
+import nikeKidsFootballMintFranceJersey from "@/imports/nike-kids-football-mint-france-jersey.png"
+import nikeKidsFootballMintOrangeHighCleats from "@/imports/nike-kids-football-mint-orange-high-cleats.png"
+import nikeKidsFootballRedAquaSlipOnCleats from "@/imports/nike-kids-football-red-aqua-slip-on-cleats.png"
+import nikeKidsFootballWhiteGraphicBall from "@/imports/nike-kids-football-white-graphic-ball.png"
+import nikeKidsFootballYellowPinkMidCleats from "@/imports/nike-kids-football-yellow-pink-mid-cleats.png"
+import nikeKidsGolfBlackMeshSkort from "@/imports/nike-kids-golf-black-mesh-skort.png"
+import nikeKidsGolfGrayLavenderCartBag from "@/imports/nike-kids-golf-gray-lavender-cart-bag.png"
+import nikeKidsGolfGrayLavenderShoes from "@/imports/nike-kids-golf-gray-lavender-shoes.png"
+import nikeKidsGolfLightBlueGlove from "@/imports/nike-kids-golf-light-blue-glove.png"
+import nikeKidsGolfRedPolo from "@/imports/nike-kids-golf-red-polo.png"
+import nikeKidsGolfWhiteBlackVoltShoes from "@/imports/nike-kids-golf-white-black-volt-shoes.png"
+import nikeKidsGolfWhiteCroppedPants from "@/imports/nike-kids-golf-white-cropped-pants.png"
+import nikeKidsGolfWhiteGreenShoes from "@/imports/nike-kids-golf-white-green-shoes.png"
+import nikeKidsGolfWhiteStrappyTank from "@/imports/nike-kids-golf-white-strappy-tank.png"
+import nikeKidsGolfWhiteWebBelt from "@/imports/nike-kids-golf-white-web-belt.png"
+import nikeKidsRunningBlackCalfSleeves from "@/imports/nike-kids-running-black-calf-sleeves.png"
+import nikeKidsRunningBlackLeggings from "@/imports/nike-kids-running-black-leggings.png"
+import nikeKidsRunningBlackTrainingSet from "@/imports/nike-kids-running-black-training-set.png"
+import nikeKidsRunningBurgundyCompressionShorts from "@/imports/nike-kids-running-burgundy-compression-shorts.png"
+import nikeKidsRunningCoralStrapShoes from "@/imports/nike-kids-running-coral-strap-shoes.png"
+import nikeKidsRunningPinkSlipOnShoes from "@/imports/nike-kids-running-pink-slip-on-shoes.png"
+import nikeKidsRunningRedWaterBottle from "@/imports/nike-kids-running-red-water-bottle.png"
+import nikeKidsRunningWhiteBlueStrapShoes from "@/imports/nike-kids-running-white-blue-strap-shoes.png"
+import nikeKidsRunningWhiteCrewSocks from "@/imports/nike-kids-running-white-crew-socks.png"
+import nikeKidsRunningWhitePinkTrainingSet from "@/imports/nike-kids-running-white-pink-training-set.png"
+import nikeKidsTennisBlackCoralBackpack from "@/imports/nike-kids-tennis-black-coral-backpack.png"
+import nikeKidsTennisBlackStrapShoes from "@/imports/nike-kids-tennis-black-strap-shoes.png"
+import nikeKidsTennisBlueSleevelessDress from "@/imports/nike-kids-tennis-blue-sleeveless-dress.png"
+import nikeKidsTennisLilacSkirtSet from "@/imports/nike-kids-tennis-lilac-skirt-set.png"
+import nikeKidsTennisLimeGripHeadband from "@/imports/nike-kids-tennis-lime-grip-headband.png"
+import nikeKidsTennisOrangeWhiteSet from "@/imports/nike-kids-tennis-orange-white-set.png"
+import nikeKidsTennisPastelSlipOnShoes from "@/imports/nike-kids-tennis-pastel-slip-on-shoes.png"
+import nikeKidsTennisWhiteCrewSocks from "@/imports/nike-kids-tennis-white-crew-socks.png"
+import nikeKidsTennisWhiteGraphicTee from "@/imports/nike-kids-tennis-white-graphic-tee.png"
+import nikeKidsTennisWhitePinkLowShoes from "@/imports/nike-kids-tennis-white-pink-low-shoes.png"
+import nikeRunningBlackAnkleSupport from "@/imports/nike-running-black-ankle-support.png"
+import nikeRunningBlackCushionShoes from "@/imports/nike-running-black-cushion-shoes.png"
+import nikeRunningBlackKneeSleeves from "@/imports/nike-running-black-knee-sleeves.png"
+import nikeRunningBlackRaceTank from "@/imports/nike-running-black-race-tank.png"
+import nikeRunningBlackSleevelessTop from "@/imports/nike-running-black-sleeveless-top.png"
+import nikeRunningBlackStrideShorts from "@/imports/nike-running-black-stride-shorts.png"
+import nikeRunningBlackTrackPants from "@/imports/nike-running-black-track-pants.png"
+import nikeRunningGrayCushionShoes from "@/imports/nike-running-gray-cushion-shoes.png"
+import nikeRunningHydrationBelt from "@/imports/nike-running-hydration-belt.png"
+import nikeRunningWhiteZoomShoes from "@/imports/nike-running-white-zoom-shoes.png"
+import nikeTennisBlackCourtTrainers from "@/imports/nike-tennis-black-court-trainers.png"
+import nikeTennisBlackDuffelBag from "@/imports/nike-tennis-black-duffel-bag.png"
+import nikeTennisBlueMatchSet from "@/imports/nike-tennis-blue-match-set.png"
+import nikeTennisBlueTieHeadband from "@/imports/nike-tennis-blue-tie-headband.png"
+import nikeTennisGrayPerformanceShirt from "@/imports/nike-tennis-gray-performance-shirt.png"
+import nikeTennisPerformanceCapPack from "@/imports/nike-tennis-performance-cap-pack.png"
+import nikeTennisRedPerformanceShorts from "@/imports/nike-tennis-red-performance-shorts.png"
+import nikeTennisWhiteCourtTrainers from "@/imports/nike-tennis-white-court-trainers.png"
+import nikeTennisWhiteGreenCourtTrainers from "@/imports/nike-tennis-white-green-court-trainers.png"
+import nikeWomenBaseballBlackBatBackpack from "@/imports/nike-women-baseball-black-bat-backpack.png"
+import nikeWomenBaseballBlackBattingBelt from "@/imports/nike-women-baseball-black-batting-belt.png"
+import nikeWomenBaseballBlackGoldMetalCleats from "@/imports/nike-women-baseball-black-gold-metal-cleats.png"
+import nikeWomenBaseballBlackWhiteMoldedCleats from "@/imports/nike-women-baseball-black-white-molded-cleats.png"
+import nikeWomenBaseballBlueDodgersJersey from "@/imports/nike-women-baseball-blue-dodgers-jersey.png"
+import nikeWomenBaseballCreamBrewersJersey from "@/imports/nike-women-baseball-cream-brewers-jersey.png"
+import nikeWomenBaseballMintFieldingGlove from "@/imports/nike-women-baseball-mint-fielding-glove.png"
+import nikeWomenBaseballMintLowCleats from "@/imports/nike-women-baseball-mint-low-cleats.png"
+import nikeWomenBaseballWhiteGamePants from "@/imports/nike-women-baseball-white-game-pants.png"
+import nikeWomenBaseballWhiteOrangeUniform from "@/imports/nike-women-baseball-white-orange-uniform.png"
+import nikeWomenBasketballBlackJumpmanHeadband from "@/imports/nike-women-basketball-black-jumpman-headband.png"
+import nikeWomenBasketballBlackJumpmanVisor from "@/imports/nike-women-basketball-black-jumpman-visor.png"
+import nikeWomenBasketballBlackWhiteTrainingSet from "@/imports/nike-women-basketball-black-white-training-set.png"
+import nikeWomenBasketballPinkRedLowShoes from "@/imports/nike-women-basketball-pink-red-low-shoes.png"
+import nikeWomenBasketballRedBlackLowShoes from "@/imports/nike-women-basketball-red-black-low-shoes.png"
+import nikeWomenBasketballWhiteBlackGameShorts from "@/imports/nike-women-basketball-white-black-game-shorts.png"
+import nikeWomenBasketballWhiteBlackSportsBra from "@/imports/nike-women-basketball-white-black-sports-bra.png"
+import nikeWomenBasketballWhiteBlueAirShoes from "@/imports/nike-women-basketball-white-blue-air-shoes.png"
+import nikeWomenBasketballWhiteOrangeGameShorts from "@/imports/nike-women-basketball-white-orange-game-shorts.png"
+import nikeWomenBasketballWhiteRedCrewSocks from "@/imports/nike-women-basketball-white-red-crew-socks.png"
+import nikeWomenFootballBlackBlueHighBoots from "@/imports/nike-women-football-black-blue-high-boots.png"
+import nikeWomenFootballBlackEquipmentBag from "@/imports/nike-women-football-black-equipment-bag.png"
+import nikeWomenFootballBlackGreenMatchBall from "@/imports/nike-women-football-black-green-match-ball.png"
+import nikeWomenFootballBlackTrainingSet from "@/imports/nike-women-football-black-training-set.png"
+import nikeWomenFootballBlackWhiteGameShorts from "@/imports/nike-women-football-black-white-game-shorts.png"
+import nikeWomenFootballPinkBlackHighBoots from "@/imports/nike-women-football-pink-black-high-boots.png"
+import nikeWomenFootballRedStripedTrainingShirt from "@/imports/nike-women-football-red-striped-training-shirt.png"
+import nikeWomenFootballWhiteBlueHighBoots from "@/imports/nike-women-football-white-blue-high-boots.png"
+import nikeWomenFootballWhiteKneeSocks from "@/imports/nike-women-football-white-knee-socks.png"
+import nikeWomenFootballWhiteNavyMatchKit from "@/imports/nike-women-football-white-navy-match-kit.png"
+import nikeWomenGolfAquaCropTop from "@/imports/nike-women-golf-aqua-crop-top.png"
+import nikeWomenGolfBlackBronzeSpikedShoes from "@/imports/nike-women-golf-black-bronze-spiked-shoes.png"
+import nikeWomenGolfGreenPerformancePolo from "@/imports/nike-women-golf-green-performance-polo.png"
+import nikeWomenGolfLightBlueGlove from "@/imports/nike-women-golf-light-blue-glove.png"
+import nikeWomenGolfMintStandBag from "@/imports/nike-women-golf-mint-stand-bag.png"
+import nikeWomenGolfNeonTealSkirtSet from "@/imports/nike-women-golf-neon-teal-skirt-set.png"
+import nikeWomenGolfWhiteGreenSpikelessShoes from "@/imports/nike-women-golf-white-green-spikeless-shoes.png"
+import nikeWomenGolfWhiteRedPleatedSkirt from "@/imports/nike-women-golf-white-red-pleated-skirt.png"
+import nikeWomenGolfWhiteSilverSpikelessShoes from "@/imports/nike-women-golf-white-silver-spikeless-shoes.png"
+import nikeWomenRunningBlackCushionShoes from "@/imports/nike-women-running-black-cushion-shoes.png"
+import nikeWomenRunningBlackHydrationBelt from "@/imports/nike-women-running-black-hydration-belt.png"
+import nikeWomenRunningBlackLayeredShorts from "@/imports/nike-women-running-black-layered-shorts.png"
+import nikeWomenRunningBlackLogoLeggings from "@/imports/nike-women-running-black-logo-leggings.png"
+import nikeWomenRunningBlackLongSleeveBodysuit from "@/imports/nike-women-running-black-long-sleeve-bodysuit.png"
+import nikeWomenRunningBlackSpeedShoes from "@/imports/nike-women-running-black-speed-shoes.png"
+import nikeWomenRunningBlackStorageBelt from "@/imports/nike-women-running-black-storage-belt.png"
+import nikeWomenRunningGrayRacerbackTank from "@/imports/nike-women-running-gray-racerback-tank.png"
+import nikeWomenRunningWhiteRedRoadShoes from "@/imports/nike-women-running-white-red-road-shoes.png"
+import nikeWomenRunningWhiteSqueezeBottle from "@/imports/nike-women-running-white-squeeze-bottle.png"
+import nikeWomenTennisBlackPatternDress from "@/imports/nike-women-tennis-black-pattern-dress.png"
+import nikeWomenTennisBlackPinkCourtShoes from "@/imports/nike-women-tennis-black-pink-court-shoes.png"
+import nikeWomenTennisBlueSportsBra from "@/imports/nike-women-tennis-blue-sports-bra.png"
+import nikeWomenTennisGrayPinkCourtShoes from "@/imports/nike-women-tennis-gray-pink-court-shoes.png"
+import nikeWomenTennisLilacLayeredShorts from "@/imports/nike-women-tennis-lilac-layered-shorts.png"
+import nikeWomenTennisNavyCourtDuffel from "@/imports/nike-women-tennis-navy-court-duffel.png"
+import nikeWomenTennisPinkStretchHeadband from "@/imports/nike-women-tennis-pink-stretch-headband.png"
+import nikeWomenTennisPinkTieHeadband from "@/imports/nike-women-tennis-pink-tie-headband.png"
+import nikeWomenTennisWhiteBikeShorts from "@/imports/nike-women-tennis-white-bike-shorts.png"
+import nikeWomenTennisWhiteRoseCourtShoes from "@/imports/nike-women-tennis-white-rose-court-shoes.png"
+import pumaBaseballBlackLeatherTrainingShoes from "@/imports/puma-baseball-black-leather-training-shoes.png"
+import pumaBaseballBlackOrangeButtonJersey from "@/imports/puma-baseball-black-orange-button-jersey.png"
+import pumaBaseballBlackProtectiveGuards from "@/imports/puma-baseball-black-protective-guards.png"
+import pumaBaseballBlackStripeTrainingPants from "@/imports/puma-baseball-black-stripe-training-pants.png"
+import pumaBaseballNavyCompactShoulderBag from "@/imports/puma-baseball-navy-compact-shoulder-bag.png"
+import pumaBaseballNavySidePanelPants from "@/imports/puma-baseball-navy-side-panel-pants.png"
+import pumaBaseballNavyTrainingTracksuit from "@/imports/puma-baseball-navy-training-tracksuit.png"
+import pumaBaseballRedPaddedFieldGloves from "@/imports/puma-baseball-red-padded-field-gloves.png"
+import pumaBaseballWhiteMetalSpikeShoes from "@/imports/puma-baseball-white-metal-spike-shoes.png"
+import pumaBaseballWhiteOrangeSpikeShoes from "@/imports/puma-baseball-white-orange-spike-shoes.png"
+import pumaBasketballBlackBlueMidShoes from "@/imports/puma-basketball-black-blue-mid-shoes.png"
+import pumaBasketballBlackGraphicShorts from "@/imports/puma-basketball-black-graphic-shorts.png"
+import pumaBasketballBlackGraphicTee from "@/imports/puma-basketball-black-graphic-tee.png"
+import pumaBasketballBlackHydrationBottle from "@/imports/puma-basketball-black-hydration-bottle.png"
+import pumaBasketballBlackRedLowShoes from "@/imports/puma-basketball-black-red-low-shoes.png"
+import pumaBasketballBlackTeamDuffel from "@/imports/puma-basketball-black-team-duffel.png"
+import pumaBasketballBlueBlackLowShoes from "@/imports/puma-basketball-blue-black-low-shoes.png"
+import pumaBasketballBlueGameJersey from "@/imports/puma-basketball-blue-game-jersey.png"
+import pumaBasketballLimeMeshTrainingVest from "@/imports/puma-basketball-lime-mesh-training-vest.png"
+import pumaBasketballOrangeGameBall from "@/imports/puma-basketball-orange-game-ball.png"
+import pumaGolfBlackGreenSpikedShoes from "@/imports/puma-golf-black-green-spiked-shoes.png"
+import pumaGolfBlackStretchPants from "@/imports/puma-golf-black-stretch-pants.png"
+import pumaGolfBlackTaperedPants from "@/imports/puma-golf-black-tapered-pants.png"
+import pumaGolfBlackWebBelt from "@/imports/puma-golf-black-web-belt.png"
+import pumaGolfBlackWhitePerformanceShoes from "@/imports/puma-golf-black-white-performance-shoes.png"
+import pumaGolfBurgundyCamoPolo from "@/imports/puma-golf-burgundy-camo-polo.png"
+import pumaGolfGreenPerformancePolo from "@/imports/puma-golf-green-performance-polo.png"
+import pumaGolfWhiteBlackCap from "@/imports/puma-golf-white-black-cap.png"
+import pumaGolfWhiteBlackSpikelessShoes from "@/imports/puma-golf-white-black-spikeless-shoes.png"
+import pumaGolfWhiteGrayGlove from "@/imports/puma-golf-white-gray-glove.png"
+import pumaKidsRunningBlackCalfSleeves from "@/imports/puma-kids-running-black-calf-sleeves.png"
+import pumaKidsRunningBlackShorts from "@/imports/puma-kids-running-black-shorts.png"
+import pumaKidsRunningBlackStrapShoes from "@/imports/puma-kids-running-black-strap-shoes.png"
+import pumaKidsRunningBlueSlipOnShoes from "@/imports/puma-kids-running-blue-slip-on-shoes.png"
+import pumaKidsRunningLilacCap from "@/imports/puma-kids-running-lilac-cap.png"
+import pumaKidsRunningLimeSleevelessTop from "@/imports/puma-kids-running-lime-sleeveless-top.png"
+import pumaKidsRunningMulticolorSportsBra from "@/imports/puma-kids-running-multicolor-sports-bra.png"
+import pumaKidsRunningNavyDoubleStrapShoes from "@/imports/puma-kids-running-navy-double-strap-shoes.png"
+import pumaKidsRunningPurpleLeggings from "@/imports/puma-kids-running-purple-leggings.png"
+import pumaKidsRunningSmokeWaterBottle from "@/imports/puma-kids-running-smoke-water-bottle.png"
+import pumaRunningBlackAmgShoes from "@/imports/puma-running-black-amg-shoes.png"
+import pumaRunningBlackArmSleeves from "@/imports/puma-running-black-arm-sleeves.png"
+import pumaRunningBlackCompressionShorts from "@/imports/puma-running-black-compression-shorts.png"
+import pumaRunningBlackCushionShoes from "@/imports/puma-running-black-cushion-shoes.png"
+import pumaRunningBlackDrawstringBag from "@/imports/puma-running-black-drawstring-bag.png"
+import pumaRunningBlackGraphicTank from "@/imports/puma-running-black-graphic-tank.png"
+import pumaRunningBlackQuarterZipTop from "@/imports/puma-running-black-quarter-zip-top.png"
+import pumaRunningBlackTrackPants from "@/imports/puma-running-black-track-pants.png"
+import pumaRunningLimeHydrationBottle from "@/imports/puma-running-lime-hydration-bottle.png"
+import pumaRunningNavyGoldShoes from "@/imports/puma-running-navy-gold-shoes.png"
+import pumaWomenRunningBlackCoralLeggings from "@/imports/puma-women-running-black-coral-leggings.png"
+import pumaWomenRunningBlackLongSleeveSet from "@/imports/puma-women-running-black-long-sleeve-set.png"
+import pumaWomenRunningBlackStretchHeadband from "@/imports/puma-women-running-black-stretch-headband.png"
+import pumaWomenRunningBlushLaceShoes from "@/imports/puma-women-running-blush-lace-shoes.png"
+import pumaWomenRunningBlushSlipOnShoes from "@/imports/puma-women-running-blush-slip-on-shoes.png"
+import pumaWomenRunningBurgundyCropTank from "@/imports/puma-women-running-burgundy-crop-tank.png"
+import pumaWomenRunningCoralBlackTrainingSet from "@/imports/puma-women-running-coral-black-training-set.png"
+import pumaWomenRunningCreamStorageBelt from "@/imports/puma-women-running-cream-storage-belt.png"
+import pumaWomenRunningLavenderCushionShoes from "@/imports/puma-women-running-lavender-cushion-shoes.png"
+import pumaWomenRunningSmokeWaterBottle from "@/imports/puma-women-running-smoke-water-bottle.png"
+import pumaTennisAquaPerformanceShorts from "@/imports/puma-tennis-aqua-performance-shorts.png"
+import pumaTennisBlackBlueCourtShoes from "@/imports/puma-tennis-black-blue-court-shoes.png"
+import pumaTennisBlackHeadbands from "@/imports/puma-tennis-black-headbands.png"
+import pumaTennisBlueCourtPaddle from "@/imports/puma-tennis-blue-court-paddle.png"
+import pumaTennisGreenTrainingSet from "@/imports/puma-tennis-green-training-set.png"
+import pumaTennisMulticolorAnkleSocks from "@/imports/puma-tennis-multicolor-ankle-socks.png"
+import pumaTennisRedPerformanceTee from "@/imports/puma-tennis-red-performance-tee.png"
+import pumaTennisWhiteBlackCourtShoes from "@/imports/puma-tennis-white-black-court-shoes.png"
+import pumaTennisWhiteBlueCourtShoes from "@/imports/puma-tennis-white-blue-court-shoes.png"
+import pumaTennisWhiteLayeredShorts from "@/imports/puma-tennis-white-layered-shorts.png"
+import reebokWomenRunningBlackArmSleeves from "@/imports/reebok-women-running-black-arm-sleeves.png"
+import reebokWomenRunningBlackCreamLeggings from "@/imports/reebok-women-running-black-cream-leggings.png"
+import reebokWomenRunningBlackOrangeTrainingSet from "@/imports/reebok-women-running-black-orange-training-set.png"
+import reebokWomenRunningGreenCoolingSpray from "@/imports/reebok-women-running-green-cooling-spray.png"
+import reebokWomenRunningMauveCushionShoes from "@/imports/reebok-women-running-mauve-cushion-shoes.png"
+import reebokWomenRunningNavyCushionShoes from "@/imports/reebok-women-running-navy-cushion-shoes.png"
+import reebokWomenRunningRedPerformanceShorts from "@/imports/reebok-women-running-red-performance-shorts.png"
+import reebokWomenRunningRedRacerbackBra from "@/imports/reebok-women-running-red-racerback-bra.png"
+import reebokWomenRunningWhiteLilacShoes from "@/imports/reebok-women-running-white-lilac-shoes.png"
+import underArmourWomenRunningBlackFlarePants from "@/imports/under-armour-women-running-black-flare-pants.png"
+import underArmourWomenRunningBlackThreePieceSet from "@/imports/under-armour-women-running-black-three-piece-set.png"
+import underArmourWomenRunningMauveCushionShoes from "@/imports/under-armour-women-running-mauve-cushion-shoes.png"
+import underArmourWomenRunningPinkSlingBag from "@/imports/under-armour-women-running-pink-sling-bag.png"
+import underArmourWomenRunningPinkStorageBelt from "@/imports/under-armour-women-running-pink-storage-belt.png"
+import underArmourWomenRunningPurpleWaterBottle from "@/imports/under-armour-women-running-purple-water-bottle.png"
+import underArmourWomenRunningWhiteBlackTrainingSet from "@/imports/under-armour-women-running-white-black-training-set.png"
+import underArmourWomenRunningWhiteBlueCushionShoes from "@/imports/under-armour-women-running-white-blue-cushion-shoes.png"
+import underArmourWomenRunningWhiteCushionShoes from "@/imports/under-armour-women-running-white-cushion-shoes.png"
+import underArmourWomenRunningWhiteRacerbackTank from "@/imports/under-armour-women-running-white-racerback-tank.png"
+import underArmourKidsRunningBlackOrangeShoes from "@/imports/under-armour-kids-running-black-orange-shoes.png"
+import underArmourKidsRunningBlackPinkLeggings from "@/imports/under-armour-kids-running-black-pink-leggings.png"
+import underArmourKidsRunningBlackTealShoes from "@/imports/under-armour-kids-running-black-teal-shoes.png"
+import underArmourKidsRunningBlackWaistBag from "@/imports/under-armour-kids-running-black-waist-bag.png"
+import underArmourKidsRunningGrayBlackHeadbands from "@/imports/under-armour-kids-running-gray-black-headbands.png"
+import underArmourKidsRunningGrayBlueShoes from "@/imports/under-armour-kids-running-gray-blue-shoes.png"
+import underArmourKidsRunningGreenShorts from "@/imports/under-armour-kids-running-green-shorts.png"
+import underArmourKidsRunningPinkWristband from "@/imports/under-armour-kids-running-pink-wristband.png"
+import underArmourKidsRunningWhiteBlueTrainingSet from "@/imports/under-armour-kids-running-white-blue-training-set.png"
+import underArmourKidsRunningWhitePinkTrainingSet from "@/imports/under-armour-kids-running-white-pink-training-set.png"
 
 export interface Product {
-  id: number;
-  name: string;
-  brand: string;
-  price: number;
-  originalPrice?: number;
-  category: "Shoes" | "Apparel" | "Accessories" | "Equipment";
-  gender: "men" | "women" | "kids" | "unisex";
-  sport?: string;
-  ageGroup?: "toddler" | "little" | "big";
-  image: string;
-  imageFit?: "cover" | "contain";
-  imagePadding?: number;
-  isNew?: boolean;
-  isSale?: boolean;
-  salePercent?: number;
-  rating: number;
-  reviews: number;
-  colors?: string[];
-  sizes?: string[];
-  description?: string;
-  featured?: boolean;
+  id: number
+  name: string
+  brand: string
+  price: number
+  originalPrice?: number
+  category: "Shoes" | "Apparel" | "Accessories" | "Equipment"
+  gender: "men" | "women" | "kids" | "unisex"
+  sport?: string
+  ageGroup?: "toddler" | "little" | "big"
+  image: string
+  imageFit?: "cover" | "contain"
+  imagePadding?: number
+  isNew?: boolean
+  isSale?: boolean
+  salePercent?: number
+  rating: number
+  reviews: number
+  colors?: string[]
+  sizes?: string[]
+  description?: string
+  featured?: boolean
 }
 
 export interface Brand {
-  id: string;
-  name: string;
-  tagline: string;
-  productCount: number;
-  accentColor: string;
-  bgColor: string;
-  heroImage: string;
+  id: string
+  name: string
+  tagline: string
+  productCount: number
+  accentColor: string
+  bgColor: string
+  heroImage: string
 }
 
 const U = (id: string, w = 500, h = 500) =>
-  `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format`;
+  `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format`
 
 export const brands: Brand[] = [
   {
@@ -454,7 +464,7 @@ export const brands: Brand[] = [
     bgColor: "#1a0002",
     heroImage: U("1597892657493-6847b9640bac", 800, 500),
   },
-];
+]
 
 export const products: Product[] = [
   // ── MEN ──────────────────────────────────────────────────────────────────
@@ -475,7 +485,8 @@ export const products: Product[] = [
     reviews: 118,
     colors: ["#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Clean white tennis shorts with side pockets, a flexible athletic cut, and understated Adidas branding.",
+    description:
+      "Clean white tennis shorts with side pockets, a flexible athletic cut, and understated Adidas branding.",
   },
   {
     id: 70,
@@ -493,7 +504,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Coordinated white tennis tee and shorts set with black three-stripe details and a lightweight court-ready fit.",
+    description:
+      "Coordinated white tennis tee and shorts set with black three-stripe details and a lightweight court-ready fit.",
   },
   {
     id: 104,
@@ -510,7 +522,8 @@ export const products: Product[] = [
     reviews: 76,
     colors: ["#FFFFFF", "#17233A"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Sleeveless white performance top paired with navy tennis shorts for unrestricted movement through every serve.",
+    description:
+      "Sleeveless white performance top paired with navy tennis shorts for unrestricted movement through every serve.",
   },
   {
     id: 105,
@@ -528,7 +541,8 @@ export const products: Product[] = [
     reviews: 143,
     colors: ["#DCEAF0", "#17233A"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Light blue raglan tennis tee with navy sleeves, shoulder stripes, and a relaxed athletic silhouette.",
+    description:
+      "Light blue raglan tennis tee with navy sleeves, shoulder stripes, and a relaxed athletic silhouette.",
   },
   {
     id: 106,
@@ -545,7 +559,8 @@ export const products: Product[] = [
     reviews: 127,
     colors: ["#14264A", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Navy performance polo with white shoulder panels, subtle green accents, and a classic two-button collar.",
+    description:
+      "Navy performance polo with white shoulder panels, subtle green accents, and a classic two-button collar.",
   },
   {
     id: 107,
@@ -562,7 +577,8 @@ export const products: Product[] = [
     reviews: 109,
     colors: ["#FFFFFF", "#A7A9AC", "#17233A"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "White and grey colorblock polo with navy piping, a structured collar, and breathable short sleeves.",
+    description:
+      "White and grey colorblock polo with navy piping, a structured collar, and breathable short sleeves.",
   },
   {
     id: 108,
@@ -579,7 +595,8 @@ export const products: Product[] = [
     reviews: 184,
     colors: ["#152447", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Navy drawcord shorts with crisp white side stripes and an easy athletic fit for warm court sessions.",
+    description:
+      "Navy drawcord shorts with crisp white side stripes and an easy athletic fit for warm court sessions.",
   },
   {
     id: 109,
@@ -596,7 +613,8 @@ export const products: Product[] = [
     reviews: 98,
     colors: ["#E8EBEE", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Light grey mesh shorts with white side stripes, a comfortable elastic waistband, and a subtle Trefoil mark.",
+    description:
+      "Light grey mesh shorts with white side stripes, a comfortable elastic waistband, and a subtle Trefoil mark.",
   },
   {
     id: 110,
@@ -613,7 +631,8 @@ export const products: Product[] = [
     reviews: 152,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black tennis shorts with white side stripes, an elastic waistband, and a clean performance-focused cut.",
+    description:
+      "Black tennis shorts with white side stripes, an elastic waistband, and a clean performance-focused cut.",
   },
   {
     id: 111,
@@ -631,7 +650,8 @@ export const products: Product[] = [
     reviews: 84,
     colors: ["#667180"],
     sizes: ["S/M", "L/XL"],
-    description: "Wide-brim court hat with ventilated side panels and an adjustable chin cord for secure sun coverage.",
+    description:
+      "Wide-brim court hat with ventilated side panels and an adjustable chin cord for secure sun coverage.",
   },
   {
     id: 112,
@@ -648,7 +668,8 @@ export const products: Product[] = [
     reviews: 132,
     colors: ["#000000"],
     sizes: ["One Size"],
-    description: "Lightweight black performance cap with an Aeroready sweatband, curved brim, and reflective Adidas branding.",
+    description:
+      "Lightweight black performance cap with an Aeroready sweatband, curved brim, and reflective Adidas branding.",
   },
   {
     id: 113,
@@ -666,7 +687,8 @@ export const products: Product[] = [
     reviews: 97,
     colors: ["#000000"],
     sizes: ["One Size"],
-    description: "Streamlined black court cap with laser-cut ventilation and a lightweight curved visor for fast-paced play.",
+    description:
+      "Streamlined black court cap with laser-cut ventilation and a lightweight curved visor for fast-paced play.",
   },
   {
     id: 114,
@@ -683,7 +705,8 @@ export const products: Product[] = [
     reviews: 168,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Three stretch headbands in monochrome Adidas graphics, designed to keep hair and sweat under control on court.",
+    description:
+      "Three stretch headbands in monochrome Adidas graphics, designed to keep hair and sweat under control on court.",
   },
   {
     id: 115,
@@ -700,7 +723,8 @@ export const products: Product[] = [
     reviews: 121,
     colors: ["#000000"],
     sizes: ["One Size"],
-    description: "Breathable black mesh cap with an embroidered white Trefoil logo and an adjustable back closure.",
+    description:
+      "Breathable black mesh cap with an embroidered white Trefoil logo and an adjustable back closure.",
   },
   {
     id: 116,
@@ -717,7 +741,8 @@ export const products: Product[] = [
     reviews: 154,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Compact black waist bag with bold three-stripe detailing, a zip compartment, and an adjustable webbing belt.",
+    description:
+      "Compact black waist bag with bold three-stripe detailing, a zip compartment, and an adjustable webbing belt.",
   },
   {
     id: 117,
@@ -735,7 +760,8 @@ export const products: Product[] = [
     reviews: 146,
     colors: ["#000000", "#FFFFFF", "#E31837"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Rugged black court trainers with a weather-resistant Climaproof upper, supportive overlays, and a high-traction outsole.",
+    description:
+      "Rugged black court trainers with a weather-resistant Climaproof upper, supportive overlays, and a high-traction outsole.",
   },
   {
     id: 118,
@@ -753,7 +779,8 @@ export const products: Product[] = [
     reviews: 203,
     colors: ["#FFFFFF", "#7CFC89", "#FF5A36"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Lightweight white performance shoes with responsive cushioning and vivid green-to-red midsole accents.",
+    description:
+      "Lightweight white performance shoes with responsive cushioning and vivid green-to-red midsole accents.",
   },
   {
     id: 119,
@@ -770,7 +797,8 @@ export const products: Product[] = [
     reviews: 238,
     colors: ["#8A8A8A", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Grey knit performance shoes with a supportive midfoot cage and full-length Boost cushioning for all-day court comfort.",
+    description:
+      "Grey knit performance shoes with a supportive midfoot cage and full-length Boost cushioning for all-day court comfort.",
   },
   {
     id: 120,
@@ -787,7 +815,8 @@ export const products: Product[] = [
     reviews: 176,
     colors: ["#111D33", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Navy mesh court shoes with crisp white three-stripe branding and lightweight Cloudfoam cushioning.",
+    description:
+      "Navy mesh court shoes with crisp white three-stripe branding and lightweight Cloudfoam cushioning.",
   },
   {
     id: 121,
@@ -805,7 +834,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#000000"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black long-sleeve compression top with supportive panel construction and a streamlined training fit.",
+    description:
+      "Black long-sleeve compression top with supportive panel construction and a streamlined training fit.",
   },
   {
     id: 122,
@@ -822,7 +852,8 @@ export const products: Product[] = [
     reviews: 184,
     colors: ["#14213D", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Navy jacket and track-pant set with full-length white stripes, zip-front styling, and a relaxed athletic cut.",
+    description:
+      "Navy jacket and track-pant set with full-length white stripes, zip-front styling, and a relaxed athletic cut.",
   },
   {
     id: 123,
@@ -840,7 +871,8 @@ export const products: Product[] = [
     reviews: 156,
     colors: ["#FFFFFF", "#4593C4", "#000000"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White mesh running shoes with blue support panels, black three-stripe branding, and a stable cushioned sole.",
+    description:
+      "White mesh running shoes with blue support panels, black three-stripe branding, and a stable cushioned sole.",
   },
   {
     id: 124,
@@ -857,7 +889,8 @@ export const products: Product[] = [
     reviews: 203,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black everyday running shoes with bold white stripes, a breathable upper, and lightweight white cushioning.",
+    description:
+      "Black everyday running shoes with bold white stripes, a breathable upper, and lightweight white cushioning.",
   },
   {
     id: 125,
@@ -874,7 +907,8 @@ export const products: Product[] = [
     reviews: 172,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Low-profile black mesh runners with reflective white stripes and responsive full-length cushioning.",
+    description:
+      "Low-profile black mesh runners with reflective white stripes and responsive full-length cushioning.",
   },
   {
     id: 126,
@@ -892,7 +926,8 @@ export const products: Product[] = [
     reviews: 138,
     colors: ["#000000", "#FFFFFF", "#6C7178"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black performance running shoes with oversized white stripes and a sculpted, supportive midsole platform.",
+    description:
+      "Black performance running shoes with oversized white stripes and a sculpted, supportive midsole platform.",
   },
   {
     id: 127,
@@ -909,7 +944,8 @@ export const products: Product[] = [
     reviews: 149,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black knit runners with a structured midfoot cage, white side stripes, and a flexible cushioned sole.",
+    description:
+      "Black knit runners with a structured midfoot cage, white side stripes, and a flexible cushioned sole.",
   },
   {
     id: 128,
@@ -926,7 +962,8 @@ export const products: Product[] = [
     reviews: 117,
     colors: ["#1C252C", "#000000"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Dark grey mesh running shoes with tonal overlays and a durable black sole for versatile daily miles.",
+    description:
+      "Dark grey mesh running shoes with tonal overlays and a durable black sole for versatile daily miles.",
   },
   {
     id: 129,
@@ -943,7 +980,8 @@ export const products: Product[] = [
     reviews: 96,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["S/M", "L/XL"],
-    description: "Black compression arm sleeves with reflective stripe detailing and a close, flexible running fit.",
+    description:
+      "Black compression arm sleeves with reflective stripe detailing and a close, flexible running fit.",
   },
   {
     id: 130,
@@ -960,7 +998,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#22272E", "#A9ADB1"],
     sizes: ["One Size"],
-    description: "Slim running belt with a secure zip compartment, adjustable side straps, and external bungee storage.",
+    description:
+      "Slim running belt with a secure zip compartment, adjustable side straps, and external bungee storage.",
   },
   {
     id: 131,
@@ -978,7 +1017,8 @@ export const products: Product[] = [
     reviews: 138,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Black golf training duffel with dual carry straps, mesh side panels, and a spacious zip compartment.",
+    description:
+      "Black golf training duffel with dual carry straps, mesh side panels, and a spacious zip compartment.",
   },
   {
     id: 132,
@@ -995,7 +1035,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#AFC7F6", "#000000"],
     sizes: ["One Size"],
-    description: "Light blue golf cap with perforated side stripes, a curved brim, and contrasting black Adidas branding.",
+    description:
+      "Light blue golf cap with perforated side stripes, a curved brim, and contrasting black Adidas branding.",
   },
   {
     id: 133,
@@ -1013,7 +1054,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#FFFFFF", "#000000"],
     sizes: ["One Size"],
-    description: "White performance golf cap with ventilated side panels, black logo detailing, and a structured curved brim.",
+    description:
+      "White performance golf cap with ventilated side panels, black logo detailing, and a structured curved brim.",
   },
   {
     id: 134,
@@ -1030,7 +1072,8 @@ export const products: Product[] = [
     reviews: 94,
     colors: ["#000000", "#E31837"],
     sizes: ["One Size"],
-    description: "Black open-crown golf visor with bright red trim, a curved bill, and embroidered Adidas detailing.",
+    description:
+      "Black open-crown golf visor with bright red trim, a curved bill, and embroidered Adidas detailing.",
   },
   {
     id: 135,
@@ -1047,7 +1090,8 @@ export const products: Product[] = [
     reviews: 87,
     colors: ["#FFFFFF", "#000000"],
     sizes: ["One Size"],
-    description: "White golf hydration bottle with a secure screw lid, carry loop, and clean black Adidas branding.",
+    description:
+      "White golf hydration bottle with a secure screw lid, carry loop, and clean black Adidas branding.",
   },
   {
     id: 136,
@@ -1064,7 +1108,8 @@ export const products: Product[] = [
     reviews: 103,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Black full-finger golf gloves with textured grip zones and close-fitting stretch cuffs for cooler rounds.",
+    description:
+      "Black full-finger golf gloves with textured grip zones and close-fitting stretch cuffs for cooler rounds.",
   },
   {
     id: 137,
@@ -1081,7 +1126,8 @@ export const products: Product[] = [
     reviews: 72,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Pair of black stretch wristbands with embroidered white Adidas marks for comfortable moisture control.",
+    description:
+      "Pair of black stretch wristbands with embroidered white Adidas marks for comfortable moisture control.",
   },
   {
     id: 138,
@@ -1099,7 +1145,8 @@ export const products: Product[] = [
     reviews: 119,
     colors: ["#000000", "#BFC6CD"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black zip-front golf jacket with a high collar, perforated shoulder panels, and reflective three-stripe details.",
+    description:
+      "Black zip-front golf jacket with a high collar, perforated shoulder panels, and reflective three-stripe details.",
   },
   {
     id: 139,
@@ -1116,7 +1163,8 @@ export const products: Product[] = [
     reviews: 98,
     colors: ["#10131D", "#F50057"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Tapered black training pants with bright pink side stripes and a flexible close-to-body fit.",
+    description:
+      "Tapered black training pants with bright pink side stripes and a flexible close-to-body fit.",
   },
   {
     id: 140,
@@ -1134,7 +1182,8 @@ export const products: Product[] = [
     reviews: 147,
     colors: ["#FFFFFF", "#000000"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White performance shoes with oversized black stripes and a thick Lightstrike cushioning platform.",
+    description:
+      "White performance shoes with oversized black stripes and a thick Lightstrike cushioning platform.",
   },
   {
     id: 141,
@@ -1152,7 +1201,8 @@ export const products: Product[] = [
     reviews: 154,
     colors: ["#FFFFFF", "#000000"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White basketball training shoes with oversized black stripes and a thick Lightstrike cushioning platform.",
+    description:
+      "White basketball training shoes with oversized black stripes and a thick Lightstrike cushioning platform.",
   },
   {
     id: 142,
@@ -1169,7 +1219,8 @@ export const products: Product[] = [
     reviews: 137,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black low-profile court shoes with bold white stripes, a breathable upper, and lightweight responsive cushioning.",
+    description:
+      "Black low-profile court shoes with bold white stripes, a breathable upper, and lightweight responsive cushioning.",
   },
   {
     id: 143,
@@ -1187,7 +1238,8 @@ export const products: Product[] = [
     reviews: 108,
     colors: ["#202020", "#BFC6CD"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black sleeveless basketball training tee with contrast piping and a loose, movement-friendly court fit.",
+    description:
+      "Black sleeveless basketball training tee with contrast piping and a loose, movement-friendly court fit.",
   },
   {
     id: 144,
@@ -1204,7 +1256,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#000000", "#D8DCE0"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black basketball shorts with a grey side panel, curved three-stripe graphics, and a flexible elastic waistband.",
+    description:
+      "Black basketball shorts with a grey side panel, curved three-stripe graphics, and a flexible elastic waistband.",
   },
   {
     id: 145,
@@ -1221,7 +1274,8 @@ export const products: Product[] = [
     reviews: 119,
     colors: ["#243EDB", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Coordinated royal blue basketball jersey and shorts set with contrast trim and a lightweight athletic silhouette.",
+    description:
+      "Coordinated royal blue basketball jersey and shorts set with contrast trim and a lightweight athletic silhouette.",
   },
   {
     id: 146,
@@ -1238,7 +1292,8 @@ export const products: Product[] = [
     reviews: 142,
     colors: ["#FFFFFF", "#27458A"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "White short-sleeve basketball tee with a blue chest graphic and an easy training fit for unrestricted movement.",
+    description:
+      "White short-sleeve basketball tee with a blue chest graphic and an easy training fit for unrestricted movement.",
   },
   {
     id: 147,
@@ -1256,7 +1311,8 @@ export const products: Product[] = [
     reviews: 164,
     colors: ["#000000", "#D12635", "#FFFFFF"],
     sizes: ["Size 7"],
-    description: "Black and red indoor basketball with an all-over geometric print and high-contrast white Adidas branding.",
+    description:
+      "Black and red indoor basketball with an all-over geometric print and high-contrast white Adidas branding.",
   },
   {
     id: 148,
@@ -1273,7 +1329,8 @@ export const products: Product[] = [
     reviews: 151,
     colors: ["#000000", "#C62828", "#BFC6CD"],
     sizes: ["Size 7"],
-    description: "Black indoor basketball with silver channel lines, red branding, and a textured grip surface.",
+    description:
+      "Black indoor basketball with silver channel lines, red branding, and a textured grip surface.",
   },
   {
     id: 149,
@@ -1290,7 +1347,8 @@ export const products: Product[] = [
     reviews: 117,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Black basketball training backpack with multiple zip compartments, mesh side storage, and padded carry straps.",
+    description:
+      "Black basketball training backpack with multiple zip compartments, mesh side storage, and padded carry straps.",
   },
   {
     id: 150,
@@ -1307,7 +1365,8 @@ export const products: Product[] = [
     reviews: 83,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Compact black zip pouch with oversized white Adidas branding for small court and travel essentials.",
+    description:
+      "Compact black zip pouch with oversized white Adidas branding for small court and travel essentials.",
   },
   // Men — Adidas Baseball
   {
@@ -1326,7 +1385,8 @@ export const products: Product[] = [
     reviews: 94,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Black fingerless training gloves with padded palms, breathable panels, and adjustable wrist closures.",
+    description:
+      "Black fingerless training gloves with padded palms, breathable panels, and adjustable wrist closures.",
   },
   {
     id: 152,
@@ -1343,7 +1403,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#000000", "#D4AF37"],
     sizes: ["One Size"],
-    description: "Black drawstring training bag with a front zip pocket, side mesh storage, and metallic gold details.",
+    description:
+      "Black drawstring training bag with a front zip pocket, side mesh storage, and metallic gold details.",
   },
   {
     id: 153,
@@ -1360,7 +1421,8 @@ export const products: Product[] = [
     reviews: 87,
     colors: ["#000000", "#1779C4", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Fingerless black training gloves with blue wrist support, ventilated palms, and adjustable closures.",
+    description:
+      "Fingerless black training gloves with blue wrist support, ventilated palms, and adjustable closures.",
   },
   {
     id: 154,
@@ -1377,7 +1439,8 @@ export const products: Product[] = [
     reviews: 76,
     colors: ["#000000"],
     sizes: ["One Size"],
-    description: "Matte black hydration bottle with a secure screw lid, carry loop, and tonal three-stripe graphics.",
+    description:
+      "Matte black hydration bottle with a secure screw lid, carry loop, and tonal three-stripe graphics.",
   },
   {
     id: 155,
@@ -1394,7 +1457,8 @@ export const products: Product[] = [
     reviews: 103,
     colors: ["#000000", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Full-finger black training gloves with high-coverage silicone grip patterns across the palms and fingers.",
+    description:
+      "Full-finger black training gloves with high-coverage silicone grip patterns across the palms and fingers.",
   },
   {
     id: 156,
@@ -1412,7 +1476,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#08734F"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Green quarter-zip baseball training jacket with a stand collar, kangaroo pocket, and streamlined athletic fit.",
+    description:
+      "Green quarter-zip baseball training jacket with a stand collar, kangaroo pocket, and streamlined athletic fit.",
   },
   {
     id: 157,
@@ -1429,7 +1494,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#111111", "#D8C9A5"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black mesh baseball jersey with a full button front, contrast piping, and a relaxed game-day silhouette.",
+    description:
+      "Black mesh baseball jersey with a full button front, contrast piping, and a relaxed game-day silhouette.",
   },
   {
     id: 158,
@@ -1446,7 +1512,8 @@ export const products: Product[] = [
     reviews: 84,
     colors: ["#62646A"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Gray short-sleeve baseball training tee with a buttoned collar and a lightweight athletic cut.",
+    description:
+      "Gray short-sleeve baseball training tee with a buttoned collar and a lightweight athletic cut.",
   },
   {
     id: 159,
@@ -1463,7 +1530,8 @@ export const products: Product[] = [
     reviews: 109,
     colors: ["#111111", "#D8C9A5", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Coordinated black baseball set pairing a contrast-piped button jersey with matching athletic shorts.",
+    description:
+      "Coordinated black baseball set pairing a contrast-piped button jersey with matching athletic shorts.",
   },
   {
     id: 160,
@@ -1480,7 +1548,8 @@ export const products: Product[] = [
     reviews: 88,
     colors: ["#1F397D"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Royal blue short-sleeve baseball training tee with a buttoned collar and a clean performance fit.",
+    description:
+      "Royal blue short-sleeve baseball training tee with a buttoned collar and a clean performance fit.",
   },
   {
     id: 161,
@@ -1498,7 +1567,8 @@ export const products: Product[] = [
     reviews: 92,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Low-cut black baseball cleats with white three-stripe panels, a cushioned midsole, and molded field traction.",
+    description:
+      "Low-cut black baseball cleats with white three-stripe panels, a cushioned midsole, and molded field traction.",
   },
   {
     id: 162,
@@ -1515,7 +1585,8 @@ export const products: Product[] = [
     reviews: 105,
     colors: ["#111111", "#34363B"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "All-black baseball training shoes with a supportive mid-cut profile and a durable multi-surface outsole.",
+    description:
+      "All-black baseball training shoes with a supportive mid-cut profile and a durable multi-surface outsole.",
   },
   {
     id: 163,
@@ -1532,7 +1603,8 @@ export const products: Product[] = [
     reviews: 83,
     colors: ["#FFFFFF", "#31343A"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White and black baseball turf shoes with a breathable upper, reinforced toe, and low-profile rubber traction.",
+    description:
+      "White and black baseball turf shoes with a breathable upper, reinforced toe, and low-profile rubber traction.",
   },
   {
     id: 164,
@@ -1550,7 +1622,8 @@ export const products: Product[] = [
     reviews: 118,
     colors: ["#111111", "#223CA0", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black and royal blue baseball cleats with a lightweight mesh upper and metal spikes for firm field grip.",
+    description:
+      "Black and royal blue baseball cleats with a lightweight mesh upper and metal spikes for firm field grip.",
   },
   {
     id: 165,
@@ -1567,7 +1640,8 @@ export const products: Product[] = [
     reviews: 111,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Streamlined black baseball cleats with perforated white stripes, a padded collar, and low-profile field traction.",
+    description:
+      "Streamlined black baseball cleats with perforated white stripes, a padded collar, and low-profile field traction.",
   },
   {
     id: 166,
@@ -1584,7 +1658,8 @@ export const products: Product[] = [
     reviews: 97,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black and white baseball trainers with layered support, a cushioned platform, and durable indoor or turf traction.",
+    description:
+      "Black and white baseball trainers with layered support, a cushioned platform, and durable indoor or turf traction.",
   },
   {
     id: 167,
@@ -1601,7 +1676,8 @@ export const products: Product[] = [
     reviews: 89,
     colors: ["#555A60", "#181A1D"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Gray baseball trainers with structured side supports, heel cushioning, and a rugged outsole for off-field sessions.",
+    description:
+      "Gray baseball trainers with structured side supports, heel cushioning, and a rugged outsole for off-field sessions.",
   },
   {
     id: 168,
@@ -1618,7 +1694,8 @@ export const products: Product[] = [
     reviews: 81,
     colors: ["#FFFFFF", "#BFC2C5", "#111111"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White and silver baseball trainers with breathable mesh, layered overlays, and visible heel cushioning.",
+    description:
+      "White and silver baseball trainers with breathable mesh, layered overlays, and visible heel cushioning.",
   },
   {
     id: 169,
@@ -1635,7 +1712,8 @@ export const products: Product[] = [
     reviews: 86,
     colors: ["#F2F2F0"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Clean white baseball game pants with a buttoned waist, belt loops, and a straight athletic cut.",
+    description:
+      "Clean white baseball game pants with a buttoned waist, belt loops, and a straight athletic cut.",
   },
   {
     id: 170,
@@ -1652,7 +1730,8 @@ export const products: Product[] = [
     reviews: 93,
     colors: ["#4D4F52", "#8A8D90"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Gray baseball training hoodie with a drawcord hood, contrast front pocket, and adjustable cuffs.",
+    description:
+      "Gray baseball training hoodie with a drawcord hood, contrast front pocket, and adjustable cuffs.",
   },
   // Men — Adidas Football
   {
@@ -1671,7 +1750,8 @@ export const products: Product[] = [
     reviews: 88,
     colors: ["#00664F", "#D9D9D9", "#FFFFFF"],
     sizes: ["S", "M", "L"],
-    description: "Deep green knee-length football socks with a cushioned footbed, supportive ribbing, and contrast white details.",
+    description:
+      "Deep green knee-length football socks with a cushioned footbed, supportive ribbing, and contrast white details.",
   },
   {
     id: 172,
@@ -1688,7 +1768,8 @@ export const products: Product[] = [
     reviews: 76,
     colors: ["#111111", "#777777", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Pair of black football leg sleeves with flexible protective padding and reinforced contrast stitching.",
+    description:
+      "Pair of black football leg sleeves with flexible protective padding and reinforced contrast stitching.",
   },
   {
     id: 173,
@@ -1705,7 +1786,8 @@ export const products: Product[] = [
     reviews: 104,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Black drawstring football bag with a lightweight wipe-clean shell and bold white Adidas branding.",
+    description:
+      "Black drawstring football bag with a lightweight wipe-clean shell and bold white Adidas branding.",
   },
   {
     id: 174,
@@ -1722,7 +1804,8 @@ export const products: Product[] = [
     reviews: 96,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Coordinated white football match shorts and knee socks with clean black Adidas detailing.",
+    description:
+      "Coordinated white football match shorts and knee socks with clean black Adidas detailing.",
   },
   {
     id: 175,
@@ -1739,7 +1822,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#111111", "#FFFFFF", "#D5AE36"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black football shorts with an elastic waistband, subtle vertical texture, and white-and-gold side graphics.",
+    description:
+      "Black football shorts with an elastic waistband, subtle vertical texture, and white-and-gold side graphics.",
   },
   {
     id: 176,
@@ -1757,7 +1841,8 @@ export const products: Product[] = [
     reviews: 113,
     colors: ["#F1C800", "#222222", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Bright yellow football kit pairing a short-sleeve jersey with matching shorts and black contrast panels.",
+    description:
+      "Bright yellow football kit pairing a short-sleeve jersey with matching shorts and black contrast panels.",
   },
   {
     id: 177,
@@ -1775,7 +1860,8 @@ export const products: Product[] = [
     reviews: 137,
     colors: ["#111111", "#B7FF00", "#555A60"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Low-cut black football boots with angular gray graphics, bright lime accents, and firm-ground studs.",
+    description:
+      "Low-cut black football boots with angular gray graphics, bright lime accents, and firm-ground studs.",
   },
   {
     id: 178,
@@ -1792,7 +1878,8 @@ export const products: Product[] = [
     reviews: 124,
     colors: ["#111111", "#63FF23", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black and vivid green football boots with a textured forefoot, supportive lacing, and firm-ground traction.",
+    description:
+      "Black and vivid green football boots with a textured forefoot, supportive lacing, and firm-ground traction.",
   },
   {
     id: 179,
@@ -1809,7 +1896,8 @@ export const products: Product[] = [
     reviews: 109,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Mid-cut black football boots with perforated white stripes, a padded collar, and molded field studs.",
+    description:
+      "Mid-cut black football boots with perforated white stripes, a padded collar, and molded field studs.",
   },
   {
     id: 180,
@@ -1826,7 +1914,8 @@ export const products: Product[] = [
     reviews: 102,
     colors: ["#111111", "#292B2F"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Streamlined all-black football boots with a low-profile upper, tonal three stripes, and molded ground studs.",
+    description:
+      "Streamlined all-black football boots with a low-profile upper, tonal three stripes, and molded ground studs.",
   },
   // Men — Nike Baseball
   {
@@ -1845,7 +1934,8 @@ export const products: Product[] = [
     reviews: 96,
     colors: ["#111111", "#555555"],
     sizes: ["S/M", "L/XL"],
-    description: "Black baseball sliding mitt with a breathable mesh shell, protective hand coverage, and an adjustable wrist strap.",
+    description:
+      "Black baseball sliding mitt with a breathable mesh shell, protective hand coverage, and an adjustable wrist strap.",
   },
   {
     id: 182,
@@ -1862,7 +1952,8 @@ export const products: Product[] = [
     reviews: 82,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Full-finger black baseball training gloves with textured palms, flexible stretch panels, and close-fitting cuffs.",
+    description:
+      "Full-finger black baseball training gloves with textured palms, flexible stretch panels, and close-fitting cuffs.",
   },
   {
     id: 183,
@@ -1879,7 +1970,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#B7C0C7", "#222222"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Gray baseball game pants with a double-snap waist, belt loops, dark side piping, and reinforced knee panels.",
+    description:
+      "Gray baseball game pants with a double-snap waist, belt loops, dark side piping, and reinforced knee panels.",
   },
   {
     id: 184,
@@ -1896,7 +1988,8 @@ export const products: Product[] = [
     reviews: 104,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "White cropped baseball game pants with a fitted athletic cut, buttoned waist, and below-knee finish.",
+    description:
+      "White cropped baseball game pants with a fitted athletic cut, buttoned waist, and below-knee finish.",
   },
   {
     id: 185,
@@ -1913,7 +2006,8 @@ export const products: Product[] = [
     reviews: 88,
     colors: ["#FFFFFF", "#E85A18", "#111111"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "White button-front baseball jersey with orange-and-black piping, short sleeves, and collegiate-style graphics.",
+    description:
+      "White button-front baseball jersey with orange-and-black piping, short sleeves, and collegiate-style graphics.",
   },
   {
     id: 186,
@@ -1930,7 +2024,8 @@ export const products: Product[] = [
     reviews: 101,
     colors: ["#9E1736", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Cardinal red button-front baseball jersey with white lettering, contrast sleeve piping, and a curved hem.",
+    description:
+      "Cardinal red button-front baseball jersey with white lettering, contrast sleeve piping, and a curved hem.",
   },
   {
     id: 187,
@@ -1948,7 +2043,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#111111", "#FFFFFF", "#D7FF00"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "High-cut black and white baseball cleats with ankle support, bold side branding, and molded field traction.",
+    description:
+      "High-cut black and white baseball cleats with ankle support, bold side branding, and molded field traction.",
   },
   {
     id: 188,
@@ -1965,7 +2061,8 @@ export const products: Product[] = [
     reviews: 134,
     colors: ["#FFFFFF", "#111111", "#D8E1E5"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Low-cut white baseball cleats with a textured upper, cushioned heel structure, and aggressive field studs.",
+    description:
+      "Low-cut white baseball cleats with a textured upper, cushioned heel structure, and aggressive field studs.",
   },
   {
     id: 189,
@@ -1982,7 +2079,8 @@ export const products: Product[] = [
     reviews: 117,
     colors: ["#111111", "#FFFFFF", "#777777"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "High-cut black baseball cleats with a white digital-camo collar, supportive lacing, and molded field studs.",
+    description:
+      "High-cut black baseball cleats with a white digital-camo collar, supportive lacing, and molded field studs.",
   },
   // Men — Nike Basketball
   {
@@ -2001,7 +2099,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#FFFFFF", "#1D428A", "#C8102E"],
     sizes: ["One Size"],
-    description: "Pair of white terry basketball wristbands with embroidered NBA marks for comfortable on-court moisture control.",
+    description:
+      "Pair of white terry basketball wristbands with embroidered NBA marks for comfortable on-court moisture control.",
   },
   {
     id: 191,
@@ -2018,7 +2117,8 @@ export const products: Product[] = [
     reviews: 128,
     colors: ["#111111", "#FFFFFF", "#1D428A", "#C8102E"],
     sizes: ["One Size"],
-    description: "Wide black basketball headband with a soft stretch construction and embroidered Nike and NBA branding.",
+    description:
+      "Wide black basketball headband with a soft stretch construction and embroidered Nike and NBA branding.",
   },
   {
     id: 192,
@@ -2035,7 +2135,8 @@ export const products: Product[] = [
     reviews: 103,
     colors: ["#55595E", "#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Gray and black basketball duffel with dual carry handles, an adjustable shoulder strap, and side mesh storage.",
+    description:
+      "Gray and black basketball duffel with dual carry handles, an adjustable shoulder strap, and side mesh storage.",
   },
   {
     id: 193,
@@ -2052,7 +2153,8 @@ export const products: Product[] = [
     reviews: 94,
     colors: ["#D71920", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Bright red sleeveless basketball jersey with a lightweight performance knit and relaxed on-court fit.",
+    description:
+      "Bright red sleeveless basketball jersey with a lightweight performance knit and relaxed on-court fit.",
   },
   {
     id: 194,
@@ -2070,7 +2172,8 @@ export const products: Product[] = [
     reviews: 121,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Coordinated black basketball set with a contrast-trim sleeveless jersey and matching performance shorts.",
+    description:
+      "Coordinated black basketball set with a contrast-trim sleeveless jersey and matching performance shorts.",
   },
   {
     id: 195,
@@ -2087,7 +2190,8 @@ export const products: Product[] = [
     reviews: 108,
     colors: ["#C5C9CD", "#111111"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Light gray basketball shorts with a black waistband, contrast side graphics, and a flexible above-knee cut.",
+    description:
+      "Light gray basketball shorts with a black waistband, contrast side graphics, and a flexible above-knee cut.",
   },
   {
     id: 196,
@@ -2104,7 +2208,8 @@ export const products: Product[] = [
     reviews: 136,
     colors: ["#111111", "#A77843", "#725A3B"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Low-cut black basketball shoes with bronze accents, a wide stable platform, and grippy gum-toned court traction.",
+    description:
+      "Low-cut black basketball shoes with bronze accents, a wide stable platform, and grippy gum-toned court traction.",
   },
   {
     id: 197,
@@ -2122,7 +2227,8 @@ export const products: Product[] = [
     reviews: 149,
     colors: ["#111111", "#FFFFFF", "#28BFA3"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Mid-cut black and white basketball shoes with supportive lacing, a sculpted midsole, and multi-directional traction.",
+    description:
+      "Mid-cut black and white basketball shoes with supportive lacing, a sculpted midsole, and multi-directional traction.",
   },
   {
     id: 198,
@@ -2139,7 +2245,8 @@ export const products: Product[] = [
     reviews: 119,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Low-cut black basketball shoes with a bold white support frame, breathable mesh, and a responsive court outsole.",
+    description:
+      "Low-cut black basketball shoes with a bold white support frame, breathable mesh, and a responsive court outsole.",
   },
   {
     id: 199,
@@ -2156,7 +2263,8 @@ export const products: Product[] = [
     reviews: 106,
     colors: ["#FFFFFF", "#555A60"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Clean white low-cut basketball shoes with a breathable knit upper, stable heel support, and durable court traction.",
+    description:
+      "Clean white low-cut basketball shoes with a breathable knit upper, stable heel support, and durable court traction.",
   },
   // Men — Nike Golf
   {
@@ -2175,7 +2283,8 @@ export const products: Product[] = [
     reviews: 86,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Compact black golf hydration bottle with a pull-top lid, contoured grip shape, and oversized white Swoosh.",
+    description:
+      "Compact black golf hydration bottle with a pull-top lid, contoured grip shape, and oversized white Swoosh.",
   },
   {
     id: 201,
@@ -2192,7 +2301,8 @@ export const products: Product[] = [
     reviews: 101,
     colors: ["#1265C4", "#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Blue zippered golf shoe bag with a reinforced base, carry handle, ventilation panel, and bold white graphics.",
+    description:
+      "Blue zippered golf shoe bag with a reinforced base, carry handle, ventilation panel, and bold white graphics.",
   },
   {
     id: 202,
@@ -2209,7 +2319,8 @@ export const products: Product[] = [
     reviews: 74,
     colors: ["#C8102E", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Pair of red terry wristbands with embroidered white Swooshes for comfortable moisture control on the course.",
+    description:
+      "Pair of red terry wristbands with embroidered white Swooshes for comfortable moisture control on the course.",
   },
   {
     id: 203,
@@ -2226,7 +2337,8 @@ export const products: Product[] = [
     reviews: 92,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["S", "M", "L", "XL"],
-    description: "White and black golf glove with a perforated palm, flexible fabric panels, and an adjustable wrist closure.",
+    description:
+      "White and black golf glove with a perforated palm, flexible fabric panels, and an adjustable wrist closure.",
   },
   {
     id: 204,
@@ -2243,7 +2355,8 @@ export const products: Product[] = [
     reviews: 107,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black short-sleeve golf polo with a clean three-button collar, lightweight athletic fit, and white chest branding.",
+    description:
+      "Black short-sleeve golf polo with a clean three-button collar, lightweight athletic fit, and white chest branding.",
   },
   {
     id: 205,
@@ -2260,7 +2373,8 @@ export const products: Product[] = [
     reviews: 89,
     colors: ["#FFFFFF", "#222222"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "White golf polo with a narrow black chest stripe, structured collar, and streamlined performance silhouette.",
+    description:
+      "White golf polo with a narrow black chest stripe, structured collar, and streamlined performance silhouette.",
   },
   {
     id: 206,
@@ -2277,7 +2391,8 @@ export const products: Product[] = [
     reviews: 98,
     colors: ["#53606A", "#8D969D"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Two-tone gray golf quarter-zip with a stand collar, long sleeves, and a comfortable layering fit.",
+    description:
+      "Two-tone gray golf quarter-zip with a stand collar, long sleeves, and a comfortable layering fit.",
   },
   {
     id: 207,
@@ -2295,7 +2410,8 @@ export const products: Product[] = [
     reviews: 124,
     colors: ["#FFFFFF", "#1265C4", "#111111"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White golf shoes with blue heel accents, a cushioned platform, and replaceable spikes for stable course traction.",
+    description:
+      "White golf shoes with blue heel accents, a cushioned platform, and replaceable spikes for stable course traction.",
   },
   {
     id: 208,
@@ -2312,7 +2428,8 @@ export const products: Product[] = [
     reviews: 116,
     colors: ["#FFFFFF", "#BFC3C7"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "All-white golf shoes with a dial-adjust closure, perforated upper, and aggressive multi-directional course traction.",
+    description:
+      "All-white golf shoes with a dial-adjust closure, perforated upper, and aggressive multi-directional course traction.",
   },
   // Men — Nike Tennis
   {
@@ -2331,7 +2448,8 @@ export const products: Product[] = [
     reviews: 108,
     colors: ["#111111", "#FFFFFF", "#DCE3E8", "#681D32"],
     sizes: ["One Size"],
-    description: "Four lightweight tennis caps in black, white, pale blue, and burgundy with curved brims and clean Swoosh details.",
+    description:
+      "Four lightweight tennis caps in black, white, pale blue, and burgundy with curved brims and clean Swoosh details.",
   },
   {
     id: 210,
@@ -2348,7 +2466,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#0866C5", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Bright blue tennis tie headband with a soft stretch construction, extended tie ends, and a white Swoosh.",
+    description:
+      "Bright blue tennis tie headband with a soft stretch construction, extended tie ends, and a white Swoosh.",
   },
   {
     id: 211,
@@ -2365,7 +2484,8 @@ export const products: Product[] = [
     reviews: 99,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Black tennis training duffel with dual handles, a removable shoulder strap, and multiple zip compartments.",
+    description:
+      "Black tennis training duffel with dual handles, a removable shoulder strap, and multiple zip compartments.",
   },
   {
     id: 212,
@@ -2382,7 +2502,8 @@ export const products: Product[] = [
     reviews: 103,
     colors: ["#D4D9E5", "#26E768"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Light gray short-sleeve tennis shirt with breathable mesh panels, raglan seams, and bright green branding.",
+    description:
+      "Light gray short-sleeve tennis shirt with breathable mesh panels, raglan seams, and bright green branding.",
   },
   {
     id: 213,
@@ -2399,7 +2520,8 @@ export const products: Product[] = [
     reviews: 88,
     colors: ["#D72B32", "#555555", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Red tennis shorts with an elastic drawcord waist, side pockets, and dark geometric side graphics.",
+    description:
+      "Red tennis shorts with an elastic drawcord waist, side pockets, and dark geometric side graphics.",
   },
   {
     id: 214,
@@ -2417,7 +2539,8 @@ export const products: Product[] = [
     reviews: 117,
     colors: ["#C9DFEA", "#6F90A6"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Coordinated light blue tennis set pairing a short-sleeve polo with matching court shorts and tonal graphics.",
+    description:
+      "Coordinated light blue tennis set pairing a short-sleeve polo with matching court shorts and tonal graphics.",
   },
   {
     id: 215,
@@ -2434,7 +2557,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black tennis court trainers with a breathable mesh upper, supportive overlays, and a cushioned white platform.",
+    description:
+      "Black tennis court trainers with a breathable mesh upper, supportive overlays, and a cushioned white platform.",
   },
   {
     id: 216,
@@ -2451,7 +2575,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#FFFFFF", "#111111", "#D9E2E8"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White tennis court trainers with black detailing, a ventilated upper, and a responsive cushioned midsole.",
+    description:
+      "White tennis court trainers with black detailing, a ventilated upper, and a responsive cushioned midsole.",
   },
   {
     id: 217,
@@ -2468,7 +2593,8 @@ export const products: Product[] = [
     reviews: 109,
     colors: ["#FFFFFF", "#111111", "#32C96B"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Streamlined white tennis trainers with a black Swoosh, subtle green outsole accents, and lightweight court cushioning.",
+    description:
+      "Streamlined white tennis trainers with a black Swoosh, subtle green outsole accents, and lightweight court cushioning.",
   },
   // Men — Nike Running
   {
@@ -2487,7 +2613,8 @@ export const products: Product[] = [
     reviews: 94,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Close-fitting black running ankle support with open heel and toe construction, targeted compression, and a white Swoosh.",
+    description:
+      "Close-fitting black running ankle support with open heel and toe construction, targeted compression, and a white Swoosh.",
   },
   {
     id: 219,
@@ -2504,7 +2631,8 @@ export const products: Product[] = [
     reviews: 108,
     colors: ["#111111", "#333333"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Pair of black compression knee sleeves with flexible impact padding and secure stretch cuffs for protected training.",
+    description:
+      "Pair of black compression knee sleeves with flexible impact padding and secure stretch cuffs for protected training.",
   },
   {
     id: 220,
@@ -2521,7 +2649,8 @@ export const products: Product[] = [
     reviews: 116,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Low-profile running hydration belt with two contoured bottles, an adjustable buckle strap, and bounce-resistant storage.",
+    description:
+      "Low-profile running hydration belt with two contoured bottles, an adjustable buckle strap, and bounce-resistant storage.",
   },
   {
     id: 221,
@@ -2538,7 +2667,8 @@ export const products: Product[] = [
     reviews: 103,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Lightweight black running tank with a ventilated performance knit, dropped back hem, and reflective shoulder details.",
+    description:
+      "Lightweight black running tank with a ventilated performance knit, dropped back hem, and reflective shoulder details.",
   },
   {
     id: 222,
@@ -2556,7 +2686,8 @@ export const products: Product[] = [
     reviews: 131,
     colors: ["#111111", "#555555"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black split-hem running shorts with a breathable texture, elastic drawcord waist, and streamlined reflective branding.",
+    description:
+      "Black split-hem running shorts with a breathable texture, elastic drawcord waist, and streamlined reflective branding.",
   },
   {
     id: 223,
@@ -2573,7 +2704,8 @@ export const products: Product[] = [
     reviews: 97,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Tapered black running pants with white side panels, zippered hems, and lightweight stretch fabric for warm-up miles.",
+    description:
+      "Tapered black running pants with white side panels, zippered hems, and lightweight stretch fabric for warm-up miles.",
   },
   {
     id: 224,
@@ -2590,7 +2722,8 @@ export const products: Product[] = [
     reviews: 89,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Clean black sleeveless running top with soft sweat-wicking fabric, wide arm openings, and a relaxed training fit.",
+    description:
+      "Clean black sleeveless running top with soft sweat-wicking fabric, wide arm openings, and a relaxed training fit.",
   },
   {
     id: 225,
@@ -2607,7 +2740,8 @@ export const products: Product[] = [
     reviews: 142,
     colors: ["#BFC3C6", "#111111", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Light gray road running shoes with a breathable mesh upper, black Swoosh, and a softly cushioned white platform.",
+    description:
+      "Light gray road running shoes with a breathable mesh upper, black Swoosh, and a softly cushioned white platform.",
   },
   {
     id: 226,
@@ -2624,7 +2758,8 @@ export const products: Product[] = [
     reviews: 167,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black mesh road running shoes with outlined white branding and responsive cushioning for smooth everyday mileage.",
+    description:
+      "Black mesh road running shoes with outlined white branding and responsive cushioning for smooth everyday mileage.",
   },
   {
     id: 227,
@@ -2641,7 +2776,8 @@ export const products: Product[] = [
     reviews: 181,
     colors: ["#FFFFFF", "#111111", "#DCE5E7"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White road running shoes with a ventilated upper, black Swoosh, and responsive Zoom cushioning for daily training.",
+    description:
+      "White road running shoes with a ventilated upper, black Swoosh, and responsive Zoom cushioning for daily training.",
   },
   // Men — Nike Football
   {
@@ -2660,7 +2796,8 @@ export const products: Product[] = [
     reviews: 104,
     colors: ["#111111", "#FFFFFF", "#555555"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Black football shin guard sleeves with breathable mesh, flexible guard pockets, and contrast white Swooshes.",
+    description:
+      "Black football shin guard sleeves with breathable mesh, flexible guard pockets, and contrast white Swooshes.",
   },
   {
     id: 229,
@@ -2677,7 +2814,8 @@ export const products: Product[] = [
     reviews: 137,
     colors: ["#FFFFFF", "#F05A73", "#111111"],
     sizes: ["Size 5"],
-    description: "White football match ball with vivid pink and black graphics, textured panels, and high-contrast tracking details.",
+    description:
+      "White football match ball with vivid pink and black graphics, textured panels, and high-contrast tracking details.",
   },
   {
     id: 230,
@@ -2694,7 +2832,8 @@ export const products: Product[] = [
     reviews: 92,
     colors: ["#111111", "#178BD1"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Black knee-length football socks with blue cushioning zones, supportive ribbing, and sweat-wicking performance yarn.",
+    description:
+      "Black knee-length football socks with blue cushioning zones, supportive ribbing, and sweat-wicking performance yarn.",
   },
   {
     id: 231,
@@ -2711,7 +2850,8 @@ export const products: Product[] = [
     reviews: 97,
     colors: ["#111827", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Navy short-sleeve football training shirt with ventilated shoulder panels and a streamlined athletic fit.",
+    description:
+      "Navy short-sleeve football training shirt with ventilated shoulder panels and a streamlined athletic fit.",
   },
   {
     id: 232,
@@ -2729,7 +2869,8 @@ export const products: Product[] = [
     reviews: 146,
     colors: ["#132A54", "#A51D35", "#1B4DB1"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Navy FC Barcelona football shorts with red and blue side panels, an elastic waist, and gold-tone branding.",
+    description:
+      "Navy FC Barcelona football shorts with red and blue side panels, an elastic waist, and gold-tone branding.",
   },
   {
     id: 233,
@@ -2746,7 +2887,8 @@ export const products: Product[] = [
     reviews: 88,
     colors: ["#111111", "#35383D", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black football training shorts with tonal geometric graphics, white side piping, and a flexible elastic waist.",
+    description:
+      "Black football training shorts with tonal geometric graphics, white side piping, and a flexible elastic waist.",
   },
   {
     id: 234,
@@ -2763,7 +2905,8 @@ export const products: Product[] = [
     reviews: 81,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Lightweight black football shorts with a clean above-knee cut, elastic waistband, and unrestricted training fit.",
+    description:
+      "Lightweight black football shorts with a clean above-knee cut, elastic waistband, and unrestricted training fit.",
   },
   {
     id: 235,
@@ -2781,7 +2924,8 @@ export const products: Product[] = [
     reviews: 158,
     colors: ["#FFFFFF", "#E34234", "#111111"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White low-cut football boots with red speed accents, a textured upper, and lightweight molded studs for firm ground.",
+    description:
+      "White low-cut football boots with red speed accents, a textured upper, and lightweight molded studs for firm ground.",
   },
   {
     id: 236,
@@ -2798,7 +2942,8 @@ export const products: Product[] = [
     reviews: 171,
     colors: ["#111111", "#B8FF19", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black high-collar football boots with electric volt graphics, supportive lacing, and aggressive firm-ground traction.",
+    description:
+      "Black high-collar football boots with electric volt graphics, supportive lacing, and aggressive firm-ground traction.",
   },
   {
     id: 237,
@@ -2815,7 +2960,8 @@ export const products: Product[] = [
     reviews: 149,
     colors: ["#FFFFFF", "#C8FF18", "#111111"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White low-cut football boots with black Swooshes, bright volt soles, and a dimpled upper for controlled touch.",
+    description:
+      "White low-cut football boots with black Swooshes, bright volt soles, and a dimpled upper for controlled touch.",
   },
   // Men — Puma Running
   {
@@ -2834,7 +2980,8 @@ export const products: Product[] = [
     reviews: 83,
     colors: ["#D9FFB8", "#111111"],
     sizes: ["One Size"],
-    description: "Lime running bottle with a sculpted easy-grip body, textured black panels, and a quick-flow sport cap.",
+    description:
+      "Lime running bottle with a sculpted easy-grip body, textured black panels, and a quick-flow sport cap.",
   },
   {
     id: 239,
@@ -2851,7 +2998,8 @@ export const products: Product[] = [
     reviews: 96,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S/M", "L/XL"],
-    description: "Stretch black running arm sleeves with flat seams, reflective Puma branding, and moisture-wicking coverage.",
+    description:
+      "Stretch black running arm sleeves with flat seams, reflective Puma branding, and moisture-wicking coverage.",
   },
   {
     id: 240,
@@ -2868,7 +3016,8 @@ export const products: Product[] = [
     reviews: 78,
     colors: ["#111111", "#C9C9C9"],
     sizes: ["One Size"],
-    description: "Lightweight black running gym sack with oversized reflective branding and durable dual drawcord straps.",
+    description:
+      "Lightweight black running gym sack with oversized reflective branding and durable dual drawcord straps.",
   },
   {
     id: 241,
@@ -2885,7 +3034,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#111111", "#5A5A5A"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black long-sleeve running top with a ventilating quarter zip, thumbhole cuffs, and streamlined athletic cut.",
+    description:
+      "Black long-sleeve running top with a ventilating quarter zip, thumbhole cuffs, and streamlined athletic cut.",
   },
   {
     id: 242,
@@ -2902,7 +3052,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#111111", "#555555"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Supportive black running compression shorts with smooth flatlock seams and reflective lower-leg detailing.",
+    description:
+      "Supportive black running compression shorts with smooth flatlock seams and reflective lower-leg detailing.",
   },
   {
     id: 243,
@@ -2920,7 +3071,8 @@ export const products: Product[] = [
     reviews: 104,
     colors: ["#222222", "#6A6A6A", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Lightweight black running tank with an all-over tonal texture, open armholes, and a breathable relaxed fit.",
+    description:
+      "Lightweight black running tank with an all-over tonal texture, open armholes, and a breathable relaxed fit.",
   },
   {
     id: 244,
@@ -2937,7 +3089,8 @@ export const products: Product[] = [
     reviews: 118,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Tapered black running pants with lightweight woven upper panels, stretch lower legs, and reflective ankle zips.",
+    description:
+      "Tapered black running pants with lightweight woven upper panels, stretch lower legs, and reflective ankle zips.",
   },
   {
     id: 245,
@@ -2954,7 +3107,8 @@ export const products: Product[] = [
     reviews: 156,
     colors: ["#111111", "#FFFFFF", "#606060"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black engineered-mesh road running shoes with a secure midfoot cage and a deep responsive white-cushion platform.",
+    description:
+      "Black engineered-mesh road running shoes with a secure midfoot cage and a deep responsive white-cushion platform.",
   },
   {
     id: 246,
@@ -2972,7 +3126,8 @@ export const products: Product[] = [
     reviews: 164,
     colors: ["#111B45", "#C6A45B", "#111111"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Navy performance running shoes with metallic gold Formstrip accents, structured side support, and heel cushioning.",
+    description:
+      "Navy performance running shoes with metallic gold Formstrip accents, structured side support, and heel cushioning.",
   },
   {
     id: 247,
@@ -2989,7 +3144,8 @@ export const products: Product[] = [
     reviews: 147,
     colors: ["#111111", "#00A999", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black AMG Petronas performance shoes with perforated panels, teal motorsport graphics, and a flexible white outsole.",
+    description:
+      "Black AMG Petronas performance shoes with perforated panels, teal motorsport graphics, and a flexible white outsole.",
   },
   // Men — Puma Basketball
   {
@@ -3008,7 +3164,8 @@ export const products: Product[] = [
     reviews: 82,
     colors: ["#111111", "#4A4A4A"],
     sizes: ["One Size"],
-    description: "Black court-side hydration bottle with a contoured grip, quick-flow sport cap, and tonal Puma branding.",
+    description:
+      "Black court-side hydration bottle with a contoured grip, quick-flow sport cap, and tonal Puma branding.",
   },
   {
     id: 249,
@@ -3025,7 +3182,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#C75C2E", "#111111"],
     sizes: ["Size 7"],
-    description: "Full-size orange basketball with a pebbled grip surface, deep channels, and bold black Puma court branding.",
+    description:
+      "Full-size orange basketball with a pebbled grip surface, deep channels, and bold black Puma court branding.",
   },
   {
     id: 250,
@@ -3042,7 +3200,8 @@ export const products: Product[] = [
     reviews: 94,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Black basketball team duffel with a roomy main compartment, front zip pocket, mesh side storage, and shoulder straps.",
+    description:
+      "Black basketball team duffel with a roomy main compartment, front zip pocket, mesh side storage, and shoulder straps.",
   },
   {
     id: 251,
@@ -3059,7 +3218,8 @@ export const products: Product[] = [
     reviews: 88,
     colors: ["#D7F75A", "#111111"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Bright lime mesh basketball training vest with an airy open-knit construction and relaxed sleeveless fit.",
+    description:
+      "Bright lime mesh basketball training vest with an airy open-knit construction and relaxed sleeveless fit.",
   },
   {
     id: 252,
@@ -3076,7 +3236,8 @@ export const products: Product[] = [
     reviews: 119,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black mesh basketball shorts with white contrast piping, graphic court details, side pockets, and a drawcord waist.",
+    description:
+      "Black mesh basketball shorts with white contrast piping, graphic court details, side pockets, and a drawcord waist.",
   },
   {
     id: 253,
@@ -3094,7 +3255,8 @@ export const products: Product[] = [
     reviews: 102,
     colors: ["#111111", "#E95B84", "#62CFE5"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black short-sleeve basketball tee with a vivid multicolor court graphic and a relaxed warm-up silhouette.",
+    description:
+      "Black short-sleeve basketball tee with a vivid multicolor court graphic and a relaxed warm-up silhouette.",
   },
   {
     id: 254,
@@ -3111,7 +3273,8 @@ export const products: Product[] = [
     reviews: 108,
     colors: ["#174FA8", "#FFFFFF", "#111111"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Royal blue sleeveless basketball jersey with white-and-black trim and lightweight performance fabric.",
+    description:
+      "Royal blue sleeveless basketball jersey with white-and-black trim and lightweight performance fabric.",
   },
   {
     id: 255,
@@ -3128,7 +3291,8 @@ export const products: Product[] = [
     reviews: 148,
     colors: ["#1C55A6", "#111111", "#666666"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Blue and black low-top basketball shoes with a reinforced midfoot frame, cushioned heel, and multidirectional outsole.",
+    description:
+      "Blue and black low-top basketball shoes with a reinforced midfoot frame, cushioned heel, and multidirectional outsole.",
   },
   {
     id: 256,
@@ -3146,7 +3310,8 @@ export const products: Product[] = [
     reviews: 163,
     colors: ["#111111", "#087AC1", "#4A4A4A"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black mid-top basketball shoes with electric blue accents, layered ankle support, and a grippy wraparound sole.",
+    description:
+      "Black mid-top basketball shoes with electric blue accents, layered ankle support, and a grippy wraparound sole.",
   },
   {
     id: 257,
@@ -3163,7 +3328,8 @@ export const products: Product[] = [
     reviews: 139,
     colors: ["#111111", "#C9253A", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black and red low-top basketball shoes with a bold white Formstrip, supportive heel structure, and cushioned court sole.",
+    description:
+      "Black and red low-top basketball shoes with a bold white Formstrip, supportive heel structure, and cushioned court sole.",
   },
   // Men — Puma Golf
   {
@@ -3182,7 +3348,8 @@ export const products: Product[] = [
     reviews: 84,
     colors: ["#FFFFFF", "#7A7A7A"],
     sizes: ["S", "M", "L", "XL"],
-    description: "White and gray golf glove with perforated finger panels, a flexible stretch insert, and a secure wrist tab.",
+    description:
+      "White and gray golf glove with perforated finger panels, a flexible stretch insert, and a secure wrist tab.",
   },
   {
     id: 259,
@@ -3199,7 +3366,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#111111", "#666666"],
     sizes: ["One Size"],
-    description: "Black woven golf belt with an adjustable cut-to-fit strap and a brushed metal Puma plaque buckle.",
+    description:
+      "Black woven golf belt with an adjustable cut-to-fit strap and a brushed metal Puma plaque buckle.",
   },
   {
     id: 260,
@@ -3216,7 +3384,8 @@ export const products: Product[] = [
     reviews: 106,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["One Size"],
-    description: "Structured white and black golf cap with a curved brim, breathable panels, and oversized Puma branding.",
+    description:
+      "Structured white and black golf cap with a curved brim, breathable panels, and oversized Puma branding.",
   },
   {
     id: 261,
@@ -3233,7 +3402,8 @@ export const products: Product[] = [
     reviews: 113,
     colors: ["#8C183B", "#A82E51"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Burgundy golf polo with a tonal camouflage pattern, classic button placket, and lightweight performance fabric.",
+    description:
+      "Burgundy golf polo with a tonal camouflage pattern, classic button placket, and lightweight performance fabric.",
   },
   {
     id: 262,
@@ -3251,7 +3421,8 @@ export const products: Product[] = [
     reviews: 127,
     colors: ["#00834F", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Green short-sleeve golf polo with subtle tonal paneling, contrast collar piping, and a flexible athletic fit.",
+    description:
+      "Green short-sleeve golf polo with subtle tonal paneling, contrast collar piping, and a flexible athletic fit.",
   },
   {
     id: 263,
@@ -3268,7 +3439,8 @@ export const products: Product[] = [
     reviews: 118,
     colors: ["#111111", "#333333"],
     sizes: ["30", "32", "34", "36", "38", "40"],
-    description: "Black tapered golf pants with a clean five-pocket profile, stretch construction, and a course-ready tailored fit.",
+    description:
+      "Black tapered golf pants with a clean five-pocket profile, stretch construction, and a course-ready tailored fit.",
   },
   {
     id: 264,
@@ -3285,7 +3457,8 @@ export const products: Product[] = [
     reviews: 97,
     colors: ["#111820", "#3A4148"],
     sizes: ["30", "32", "34", "36", "38", "40"],
-    description: "Black stretch golf pants with a streamlined silhouette, subtle Puma branding, and unrestricted movement through the swing.",
+    description:
+      "Black stretch golf pants with a streamlined silhouette, subtle Puma branding, and unrestricted movement through the swing.",
   },
   {
     id: 265,
@@ -3302,7 +3475,8 @@ export const products: Product[] = [
     reviews: 151,
     colors: ["#FFFFFF", "#111111", "#586068"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White and black spikeless golf shoes with a breathable mesh upper, supportive midfoot cage, and cushioned traction sole.",
+    description:
+      "White and black spikeless golf shoes with a breathable mesh upper, supportive midfoot cage, and cushioned traction sole.",
   },
   {
     id: 266,
@@ -3320,7 +3494,8 @@ export const products: Product[] = [
     reviews: 139,
     colors: ["#111111", "#B4FF35", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black golf shoes with bright green replaceable spikes, a water-resistant upper, and stable full-round traction.",
+    description:
+      "Black golf shoes with bright green replaceable spikes, a water-resistant upper, and stable full-round traction.",
   },
   {
     id: 267,
@@ -3337,7 +3512,8 @@ export const products: Product[] = [
     reviews: 132,
     colors: ["#111111", "#FFFFFF", "#F04A30"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black, white, and red golf shoes with a technical mesh upper, structured heel support, and a low-profile traction outsole.",
+    description:
+      "Black, white, and red golf shoes with a technical mesh upper, structured heel support, and a low-profile traction outsole.",
   },
   // Men — Puma Tennis
   {
@@ -3356,7 +3532,8 @@ export const products: Product[] = [
     reviews: 92,
     colors: ["#111111", "#FFFFFF", "#F2EF78", "#C9DDF8", "#F6C9CF"],
     sizes: ["S", "M", "L"],
-    description: "Low-cut tennis sock set with cushioned soles, supportive arch bands, and a mix of black and pastel colorways.",
+    description:
+      "Low-cut tennis sock set with cushioned soles, supportive arch bands, and a mix of black and pastel colorways.",
   },
   {
     id: 269,
@@ -3373,7 +3550,8 @@ export const products: Product[] = [
     reviews: 78,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Pair of slim black tennis headbands with soft stretch construction and contrast white Puma logos.",
+    description:
+      "Pair of slim black tennis headbands with soft stretch construction and contrast white Puma logos.",
   },
   {
     id: 270,
@@ -3390,7 +3568,8 @@ export const products: Product[] = [
     reviews: 104,
     colors: ["#3358C9", "#79DEE1", "#111111", "#F28B24"],
     sizes: ["One Size"],
-    description: "Blue and aqua perforated court paddle with a textured face, compact grip, and attached safety wrist strap.",
+    description:
+      "Blue and aqua perforated court paddle with a textured face, compact grip, and attached safety wrist strap.",
   },
   {
     id: 271,
@@ -3408,7 +3587,8 @@ export const products: Product[] = [
     reviews: 111,
     colors: ["#175E50", "#111111"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Coordinated deep green tennis tee and shorts set with lightweight performance fabric and a relaxed court-ready fit.",
+    description:
+      "Coordinated deep green tennis tee and shorts set with lightweight performance fabric and a relaxed court-ready fit.",
   },
   {
     id: 272,
@@ -3425,7 +3605,8 @@ export const products: Product[] = [
     reviews: 123,
     colors: ["#E33D38", "#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Red performance tennis tee with black-and-white sleeve bands, raglan seams, and a clean athletic silhouette.",
+    description:
+      "Red performance tennis tee with black-and-white sleeve bands, raglan seams, and a clean athletic silhouette.",
   },
   {
     id: 273,
@@ -3442,7 +3623,8 @@ export const products: Product[] = [
     reviews: 116,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "White two-layer tennis shorts with fitted inner coverage, a black drawcord waistband, and side storage.",
+    description:
+      "White two-layer tennis shorts with fitted inner coverage, a black drawcord waistband, and side storage.",
   },
   {
     id: 274,
@@ -3459,7 +3641,8 @@ export const products: Product[] = [
     reviews: 98,
     colors: ["#9CCFD6", "#111111"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Aqua tennis shorts with breathable woven fabric, a contrast black waistband, and side vents for quick court movement.",
+    description:
+      "Aqua tennis shorts with breathable woven fabric, a contrast black waistband, and side vents for quick court movement.",
   },
   {
     id: 275,
@@ -3476,7 +3659,8 @@ export const products: Product[] = [
     reviews: 147,
     colors: ["#FFFFFF", "#32BDE5", "#111111"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White tennis shoes with blue side accents, a breathable mesh upper, and deep cushioning for comfortable baseline movement.",
+    description:
+      "White tennis shoes with blue side accents, a breathable mesh upper, and deep cushioning for comfortable baseline movement.",
   },
   {
     id: 276,
@@ -3494,7 +3678,8 @@ export const products: Product[] = [
     reviews: 159,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White and black tennis shoes with perforated side support, reinforced toe coverage, and a stable hard-court outsole.",
+    description:
+      "White and black tennis shoes with perforated side support, reinforced toe coverage, and a stable hard-court outsole.",
   },
   {
     id: 277,
@@ -3511,7 +3696,8 @@ export const products: Product[] = [
     reviews: 136,
     colors: ["#111111", "#4297D1", "#FFFFFF"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black mesh tennis shoes with blue Formstrip accents, a padded heel collar, and a lightweight white court sole.",
+    description:
+      "Black mesh tennis shoes with blue Formstrip accents, a padded heel collar, and a lightweight white court sole.",
   },
   // Men — Puma Baseball
   {
@@ -3530,7 +3716,8 @@ export const products: Product[] = [
     reviews: 83,
     colors: ["#111111", "#626A73"],
     sizes: ["S", "M", "L"],
-    description: "Pair of black protective field guards with lightweight molded shells, soft backing, and adjustable elastic straps.",
+    description:
+      "Pair of black protective field guards with lightweight molded shells, soft backing, and adjustable elastic straps.",
   },
   {
     id: 279,
@@ -3547,7 +3734,8 @@ export const products: Product[] = [
     reviews: 76,
     colors: ["#101A39", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Compact navy equipment shoulder bag with a zippered main compartment, top carry loop, and adjustable strap.",
+    description:
+      "Compact navy equipment shoulder bag with a zippered main compartment, top carry loop, and adjustable strap.",
   },
   {
     id: 280,
@@ -3564,7 +3752,8 @@ export const products: Product[] = [
     reviews: 101,
     colors: ["#F04436", "#111111", "#F0E7DA"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Bright red padded field gloves with a grippy palm surface, reinforced fingers, and secure wraparound cuffs.",
+    description:
+      "Bright red padded field gloves with a grippy palm surface, reinforced fingers, and secure wraparound cuffs.",
   },
   {
     id: 281,
@@ -3582,7 +3771,8 @@ export const products: Product[] = [
     reviews: 114,
     colors: ["#11172C", "#D6D8DA"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Navy warm-up tracksuit with light gray side panels, a full-zip training jacket, and tapered matching pants.",
+    description:
+      "Navy warm-up tracksuit with light gray side panels, a full-zip training jacket, and tapered matching pants.",
   },
   {
     id: 282,
@@ -3599,7 +3789,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#111111", "#E67E27"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black short-sleeve baseball jersey with orange pinstripes, contrast piping, and a relaxed button-front silhouette.",
+    description:
+      "Black short-sleeve baseball jersey with orange pinstripes, contrast piping, and a relaxed button-front silhouette.",
   },
   {
     id: 283,
@@ -3616,7 +3807,8 @@ export const products: Product[] = [
     reviews: 98,
     colors: ["#141731", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Navy baseball training pants with clean white side panels, a flexible drawcord waist, and tapered cuffs.",
+    description:
+      "Navy baseball training pants with clean white side panels, a flexible drawcord waist, and tapered cuffs.",
   },
   {
     id: 284,
@@ -3633,7 +3825,8 @@ export const products: Product[] = [
     reviews: 93,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Black tapered baseball training pants with bold white lower-leg stripes and stretch fabric for unrestricted movement.",
+    description:
+      "Black tapered baseball training pants with bold white lower-leg stripes and stretch fabric for unrestricted movement.",
   },
   {
     id: 285,
@@ -3650,7 +3843,8 @@ export const products: Product[] = [
     reviews: 143,
     colors: ["#FFFFFF", "#111111", "#C6A45B"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White field shoes with black detailing, a reinforced upper, and replaceable metal spikes for firm-surface traction.",
+    description:
+      "White field shoes with black detailing, a reinforced upper, and replaceable metal spikes for firm-surface traction.",
   },
   {
     id: 286,
@@ -3668,7 +3862,8 @@ export const products: Product[] = [
     reviews: 131,
     colors: ["#111111", "#175DA8", "#C92E3E"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "Black leather training shoes with blue and red accents, perforated ventilation, and a supportive low-profile sole.",
+    description:
+      "Black leather training shoes with blue and red accents, perforated ventilation, and a supportive low-profile sole.",
   },
   {
     id: 287,
@@ -3685,7 +3880,8 @@ export const products: Product[] = [
     reviews: 137,
     colors: ["#FFFFFF", "#F0A21C", "#111111"],
     sizes: ["7", "8", "9", "10", "11", "12"],
-    description: "White and orange field shoes with black Formstrip panels, a cushioned heel, and metal spikes for secure traction.",
+    description:
+      "White and orange field shoes with black Formstrip panels, a cushioned heel, and metal spikes for secure traction.",
   },
   // ── WOMEN ────────────────────────────────────────────────────────────────
   // Women — Nike Running
@@ -3705,7 +3901,8 @@ export const products: Product[] = [
     reviews: 87,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["One Size"],
-    description: "White running squeeze bottle with a contoured easy-grip body, black sport cap, and bold Swoosh branding.",
+    description:
+      "White running squeeze bottle with a contoured easy-grip body, black sport cap, and bold Swoosh branding.",
   },
   {
     id: 289,
@@ -3722,7 +3919,8 @@ export const products: Product[] = [
     reviews: 108,
     colors: ["#111111", "#777777"],
     sizes: ["One Size"],
-    description: "Black running hydration belt with a shaped water flask, secure zip pocket, and adjustable low-bounce strap.",
+    description:
+      "Black running hydration belt with a shaped water flask, secure zip pocket, and adjustable low-bounce strap.",
   },
   {
     id: 290,
@@ -3739,7 +3937,8 @@ export const products: Product[] = [
     reviews: 96,
     colors: ["#111111", "#C9C9C9"],
     sizes: ["One Size"],
-    description: "Wide black running storage belt with dual drawcord access, reflective Swoosh detail, and a flexible close-to-body fit.",
+    description:
+      "Wide black running storage belt with dual drawcord access, reflective Swoosh detail, and a flexible close-to-body fit.",
   },
   {
     id: 291,
@@ -3757,7 +3956,8 @@ export const products: Product[] = [
     reviews: 119,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Black long-sleeve performance bodysuit with a fitted silhouette, soft stretch fabric, and oversized white Nike graphic.",
+    description:
+      "Black long-sleeve performance bodysuit with a fitted silhouette, soft stretch fabric, and oversized white Nike graphic.",
   },
   {
     id: 292,
@@ -3774,7 +3974,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#5D6064", "#E4E5E6", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Gray-to-white gradient running tank with a racerback cut, curved hem, and lightweight sweat-wicking fabric.",
+    description:
+      "Gray-to-white gradient running tank with a racerback cut, curved hem, and lightweight sweat-wicking fabric.",
   },
   {
     id: 293,
@@ -3791,7 +3992,8 @@ export const products: Product[] = [
     reviews: 134,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Black layered running shorts with fitted inner coverage, a wide elastic waistband, and lightweight split outer panels.",
+    description:
+      "Black layered running shorts with fitted inner coverage, a wide elastic waistband, and lightweight split outer panels.",
   },
   {
     id: 294,
@@ -3808,7 +4010,8 @@ export const products: Product[] = [
     reviews: 142,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Black full-length running leggings with a supportive high-rise waistband, close stretch fit, and bold lower-leg logo.",
+    description:
+      "Black full-length running leggings with a supportive high-rise waistband, close stretch fit, and bold lower-leg logo.",
   },
   {
     id: 295,
@@ -3825,7 +4028,8 @@ export const products: Product[] = [
     reviews: 168,
     colors: ["#111111", "#FFFFFF", "#4A3E3A"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Black mesh road running shoes with a white Swoosh, sculpted impact cushioning, and a durable traction outsole.",
+    description:
+      "Black mesh road running shoes with a white Swoosh, sculpted impact cushioning, and a durable traction outsole.",
   },
   {
     id: 296,
@@ -3843,7 +4047,8 @@ export const products: Product[] = [
     reviews: 181,
     colors: ["#111111", "#FFFFFF", "#606060"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Black knit running shoes with a streamlined profile, responsive white cushioning, and a stable flared heel.",
+    description:
+      "Black knit running shoes with a streamlined profile, responsive white cushioning, and a stable flared heel.",
   },
   {
     id: 297,
@@ -3860,7 +4065,8 @@ export const products: Product[] = [
     reviews: 156,
     colors: ["#FFFFFF", "#E13945", "#D7C7F1"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "White daily road running shoes with red outlined Swooshes, soft heel cushioning, and a breathable engineered upper.",
+    description:
+      "White daily road running shoes with red outlined Swooshes, soft heel cushioning, and a breathable engineered upper.",
   },
   // Women — Nike Basketball
   {
@@ -3879,7 +4085,8 @@ export const products: Product[] = [
     reviews: 82,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Black basketball visor with a curved brim, open crown, adjustable back strap, and contrast white Jumpman logo.",
+    description:
+      "Black basketball visor with a curved brim, open crown, adjustable back strap, and contrast white Jumpman logo.",
   },
   {
     id: 299,
@@ -3896,7 +4103,8 @@ export const products: Product[] = [
     reviews: 97,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Wide black knit basketball headband with soft stretch construction and a centered white Jumpman mark.",
+    description:
+      "Wide black knit basketball headband with soft stretch construction and a centered white Jumpman mark.",
   },
   {
     id: 300,
@@ -3913,7 +4121,8 @@ export const products: Product[] = [
     reviews: 114,
     colors: ["#FFFFFF", "#E33A35"],
     sizes: ["S", "M", "L"],
-    description: "White crew basketball socks with red cushioning zones, supportive ribbing, and breathable knit panels.",
+    description:
+      "White crew basketball socks with red cushioning zones, supportive ribbing, and breathable knit panels.",
   },
   {
     id: 301,
@@ -3931,7 +4140,8 @@ export const products: Product[] = [
     reviews: 109,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Black and white basketball training set with an asymmetric long-sleeve top, layered shorts, and coordinated compression coverage.",
+    description:
+      "Black and white basketball training set with an asymmetric long-sleeve top, layered shorts, and coordinated compression coverage.",
   },
   {
     id: 302,
@@ -3948,7 +4158,8 @@ export const products: Product[] = [
     reviews: 121,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "White mesh basketball shorts with bold black court striping, a flexible elastic waist, and an above-knee game fit.",
+    description:
+      "White mesh basketball shorts with bold black court striping, a flexible elastic waist, and an above-knee game fit.",
   },
   {
     id: 303,
@@ -3965,7 +4176,8 @@ export const products: Product[] = [
     reviews: 136,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "White basketball sports bra with black contrast straps and underband, light padding, and supportive stretch fabric.",
+    description:
+      "White basketball sports bra with black contrast straps and underband, light padding, and supportive stretch fabric.",
   },
   {
     id: 304,
@@ -3982,7 +4194,8 @@ export const products: Product[] = [
     reviews: 118,
     colors: ["#FFFFFF", "#F1722C"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "White mesh basketball shorts with orange Jumpman graphics, contrast court lines, and a drawcord elastic waistband.",
+    description:
+      "White mesh basketball shorts with orange Jumpman graphics, contrast court lines, and a drawcord elastic waistband.",
   },
   {
     id: 305,
@@ -3999,7 +4212,8 @@ export const products: Product[] = [
     reviews: 153,
     colors: ["#E9D9D8", "#7A2330", "#F0442E"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Pink and deep red low-top basketball shoes with a lightweight perforated upper, responsive heel cushioning, and grippy court traction.",
+    description:
+      "Pink and deep red low-top basketball shoes with a lightweight perforated upper, responsive heel cushioning, and grippy court traction.",
   },
   {
     id: 306,
@@ -4017,7 +4231,8 @@ export const products: Product[] = [
     reviews: 167,
     colors: ["#FFFFFF", "#263B9C", "#F47732"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "White basketball shoes with a textured blue Swoosh, visible orange heel cushioning, and a streamlined low-profile court sole.",
+    description:
+      "White basketball shoes with a textured blue Swoosh, visible orange heel cushioning, and a streamlined low-profile court sole.",
   },
   {
     id: 307,
@@ -4034,7 +4249,8 @@ export const products: Product[] = [
     reviews: 149,
     colors: ["#D91943", "#111111", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Red and black low-top basketball shoes with a sculpted white midsole, reinforced toe coverage, and multidirectional traction.",
+    description:
+      "Red and black low-top basketball shoes with a sculpted white midsole, reinforced toe coverage, and multidirectional traction.",
   },
   // Women — Nike Golf
   {
@@ -4053,7 +4269,8 @@ export const products: Product[] = [
     reviews: 84,
     colors: ["#B7D9F5", "#FFFFFF"],
     sizes: ["S", "M", "L"],
-    description: "Light blue golf glove with perforated fingers, a soft flexible palm, and an adjustable Swoosh wrist tab.",
+    description:
+      "Light blue golf glove with perforated fingers, a soft flexible palm, and an adjustable Swoosh wrist tab.",
   },
   {
     id: 309,
@@ -4070,7 +4287,8 @@ export const products: Product[] = [
     reviews: 96,
     colors: ["#A8CDB4", "#D7E9D9", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Mint plaid golf stand bag with dual padded straps, multiple zip compartments, and lightweight fold-out legs.",
+    description:
+      "Mint plaid golf stand bag with dual padded straps, multiple zip compartments, and lightweight fold-out legs.",
   },
   {
     id: 310,
@@ -4087,7 +4305,8 @@ export const products: Product[] = [
     reviews: 118,
     colors: ["#087A3C", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Green short-sleeve golf polo with a shaped feminine fit, subtle contrast seams, and lightweight stretch fabric.",
+    description:
+      "Green short-sleeve golf polo with a shaped feminine fit, subtle contrast seams, and lightweight stretch fabric.",
   },
   {
     id: 311,
@@ -4105,7 +4324,8 @@ export const products: Product[] = [
     reviews: 107,
     colors: ["#56C8B4", "#173D3B"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Aqua cropped golf top with curved performance seams, a wide contrast hem, and breathable stretch construction.",
+    description:
+      "Aqua cropped golf top with curved performance seams, a wide contrast hem, and breathable stretch construction.",
   },
   {
     id: 312,
@@ -4122,7 +4342,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#C7FF31", "#197B78"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Coordinated neon sleeveless golf top and teal layered skirt set with a flexible athletic fit and course-ready ventilation.",
+    description:
+      "Coordinated neon sleeveless golf top and teal layered skirt set with a flexible athletic fit and course-ready ventilation.",
   },
   {
     id: 313,
@@ -4139,7 +4360,8 @@ export const products: Product[] = [
     reviews: 124,
     colors: ["#FFFFFF", "#D7332D", "#111111"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "White pleated golf skirt with red mesh inset panels, a wide stretch waistband, and a clean black Swoosh detail.",
+    description:
+      "White pleated golf skirt with red mesh inset panels, a wide stretch waistband, and a clean black Swoosh detail.",
   },
   {
     id: 314,
@@ -4156,7 +4378,8 @@ export const products: Product[] = [
     reviews: 143,
     colors: ["#111111", "#B98B63", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Black golf shoes with a bronze Swoosh, cushioned white midsole, and low-profile spikes for stable course traction.",
+    description:
+      "Black golf shoes with a bronze Swoosh, cushioned white midsole, and low-profile spikes for stable course traction.",
   },
   {
     id: 315,
@@ -4174,7 +4397,8 @@ export const products: Product[] = [
     reviews: 136,
     colors: ["#FFFFFF", "#4ECF3E", "#111111"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "White spikeless golf shoes with bright green laces and trim, a streamlined upper, and flexible all-course traction.",
+    description:
+      "White spikeless golf shoes with bright green laces and trim, a streamlined upper, and flexible all-course traction.",
   },
   {
     id: 316,
@@ -4191,7 +4415,8 @@ export const products: Product[] = [
     reviews: 151,
     colors: ["#FFFFFF", "#BFC2C5", "#111111"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Clean white spikeless golf shoes with a metallic silver Swoosh, smooth upper, and durable low-profile traction sole.",
+    description:
+      "Clean white spikeless golf shoes with a metallic silver Swoosh, smooth upper, and durable low-profile traction sole.",
   },
   // Women — Nike Tennis
   {
@@ -4210,7 +4435,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#111A3B", "#1768C5"],
     sizes: ["One Size"],
-    description: "Navy tennis duffel with reinforced carry handles, a spacious zip compartment, and a ventilated side pocket for court essentials.",
+    description:
+      "Navy tennis duffel with reinforced carry handles, a spacious zip compartment, and a ventilated side pocket for court essentials.",
   },
   {
     id: 318,
@@ -4227,7 +4453,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#D91387", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Vivid pink tie headband with lightweight stretch fabric and an adjustable back for secure, comfortable coverage on court.",
+    description:
+      "Vivid pink tie headband with lightweight stretch fabric and an adjustable back for secure, comfortable coverage on court.",
   },
   {
     id: 319,
@@ -4244,7 +4471,8 @@ export const products: Product[] = [
     reviews: 148,
     colors: ["#D91D62", "#181824"],
     sizes: ["One Size"],
-    description: "Slim pink stretch headband with a soft lined interior and secure elastic fit to help keep hair in place during play.",
+    description:
+      "Slim pink stretch headband with a soft lined interior and secure elastic fit to help keep hair in place during play.",
   },
   {
     id: 320,
@@ -4261,7 +4489,8 @@ export const products: Product[] = [
     reviews: 114,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "White high-rise fitted tennis shorts with smooth stretch fabric and a supportive wide waistband for unrestricted court movement.",
+    description:
+      "White high-rise fitted tennis shorts with smooth stretch fabric and a supportive wide waistband for unrestricted court movement.",
   },
   {
     id: 321,
@@ -4279,7 +4508,8 @@ export const products: Product[] = [
     reviews: 103,
     colors: ["#111111", "#B8B8B8"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Sleeveless black tennis dress with angled grey patterned panels, breathable mesh detailing, and a fluid court-ready skirt.",
+    description:
+      "Sleeveless black tennis dress with angled grey patterned panels, breathable mesh detailing, and a fluid court-ready skirt.",
   },
   {
     id: 322,
@@ -4296,7 +4526,8 @@ export const products: Product[] = [
     reviews: 97,
     colors: ["#9A77D3", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Lilac two-layer tennis shorts with a wide stretch waistband, lightweight outer layer, and fitted inner coverage.",
+    description:
+      "Lilac two-layer tennis shorts with a wide stretch waistband, lightweight outer layer, and fitted inner coverage.",
   },
   {
     id: 323,
@@ -4313,7 +4544,8 @@ export const products: Product[] = [
     reviews: 132,
     colors: ["#58A9E8", "#111111"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Blue racerback sports bra with a supportive branded elastic band and streamlined shape for comfortable court movement.",
+    description:
+      "Blue racerback sports bra with a supportive branded elastic band and streamlined shape for comfortable court movement.",
   },
   {
     id: 324,
@@ -4330,7 +4562,8 @@ export const products: Product[] = [
     reviews: 156,
     colors: ["#555A62", "#E7C5D8", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Gray mesh court shoes with pale pink accents, a cushioned white midsole, and a supportive low-profile upper.",
+    description:
+      "Gray mesh court shoes with pale pink accents, a cushioned white midsole, and a supportive low-profile upper.",
   },
   {
     id: 325,
@@ -4348,7 +4581,8 @@ export const products: Product[] = [
     reviews: 141,
     colors: ["#FFFFFF", "#B87A69"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "White mesh court shoes with warm rose accents, responsive cushioning, and a flexible outsole built for quick movement.",
+    description:
+      "White mesh court shoes with warm rose accents, responsive cushioning, and a flexible outsole built for quick movement.",
   },
   {
     id: 326,
@@ -4365,7 +4599,8 @@ export const products: Product[] = [
     reviews: 167,
     colors: ["#111111", "#BE287A", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Black lightweight court shoes with magenta heel and outsole accents, breathable uppers, and soft white cushioning.",
+    description:
+      "Black lightweight court shoes with magenta heel and outsole accents, breathable uppers, and soft white cushioning.",
   },
   // Women — Nike Baseball
   {
@@ -4384,7 +4619,8 @@ export const products: Product[] = [
     reviews: 87,
     colors: ["#C9F4C9", "#111111"],
     sizes: ["11.5 in", "12 in"],
-    description: "Mint green fielding glove with black lacing, a deep pocket, and a padded wrist opening for dependable infield play.",
+    description:
+      "Mint green fielding glove with black lacing, a deep pocket, and a padded wrist opening for dependable infield play.",
   },
   {
     id: 328,
@@ -4401,7 +4637,8 @@ export const products: Product[] = [
     reviews: 119,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L"],
-    description: "Black adjustable baseball belt with a low-profile metal buckle, reinforced strap construction, and a clean white Swoosh.",
+    description:
+      "Black adjustable baseball belt with a low-profile metal buckle, reinforced strap construction, and a clean white Swoosh.",
   },
   {
     id: 329,
@@ -4418,7 +4655,8 @@ export const products: Product[] = [
     reviews: 104,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Black baseball backpack with dual bat sleeves, a roomy front compartment, side bottle storage, and padded shoulder straps.",
+    description:
+      "Black baseball backpack with dual bat sleeves, a roomy front compartment, side bottle storage, and padded shoulder straps.",
   },
   {
     id: 330,
@@ -4435,7 +4673,8 @@ export const products: Product[] = [
     reviews: 96,
     colors: ["#F2EEE2", "#17223C", "#D8B660"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Cream button-front Brewers baseball jersey with navy and gold trim, short sleeves, and a relaxed game-day fit.",
+    description:
+      "Cream button-front Brewers baseball jersey with navy and gold trim, short sleeves, and a relaxed game-day fit.",
   },
   {
     id: 331,
@@ -4453,7 +4692,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "White cropped baseball pants with a structured waistband, belt loops, reinforced knees, and a streamlined athletic fit.",
+    description:
+      "White cropped baseball pants with a structured waistband, belt loops, reinforced knees, and a streamlined athletic fit.",
   },
   {
     id: 332,
@@ -4470,7 +4710,8 @@ export const products: Product[] = [
     reviews: 128,
     colors: ["#153C94", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Royal blue button-front Dodgers baseball jersey with white script detailing, contrast sleeve piping, and a shaped fit.",
+    description:
+      "Royal blue button-front Dodgers baseball jersey with white script detailing, contrast sleeve piping, and a shaped fit.",
   },
   {
     id: 333,
@@ -4487,7 +4728,8 @@ export const products: Product[] = [
     reviews: 82,
     colors: ["#FFFFFF", "#B84D18"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Coordinated white and orange baseball jersey and pants set with contrast side stripes and a fitted game-ready silhouette.",
+    description:
+      "Coordinated white and orange baseball jersey and pants set with contrast side stripes and a fitted game-ready silhouette.",
   },
   {
     id: 334,
@@ -4505,7 +4747,8 @@ export const products: Product[] = [
     reviews: 137,
     colors: ["#BDEBD7", "#1E9B67", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Mint green low-cut baseball cleats with a breathable upper, supportive heel structure, and molded traction for quick field movement.",
+    description:
+      "Mint green low-cut baseball cleats with a breathable upper, supportive heel structure, and molded traction for quick field movement.",
   },
   {
     id: 335,
@@ -4522,7 +4765,8 @@ export const products: Product[] = [
     reviews: 143,
     colors: ["#111111", "#B69A58", "#E9E0C6"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Black low-cut baseball cleats with iridescent gold detailing, a cushioned neutral midsole, and metal spikes for firm field grip.",
+    description:
+      "Black low-cut baseball cleats with iridescent gold detailing, a cushioned neutral midsole, and metal spikes for firm field grip.",
   },
   {
     id: 336,
@@ -4539,7 +4783,8 @@ export const products: Product[] = [
     reviews: 159,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Black and white molded baseball cleats with textured toe reinforcement, a padded low collar, and aggressive multidirectional traction.",
+    description:
+      "Black and white molded baseball cleats with textured toe reinforcement, a padded low collar, and aggressive multidirectional traction.",
   },
   // Women — Nike Football
   {
@@ -4558,7 +4803,8 @@ export const products: Product[] = [
     reviews: 93,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Black football equipment bag with reinforced carry handles, a structured base, and multiple zip compartments for match-day gear.",
+    description:
+      "Black football equipment bag with reinforced carry handles, a structured base, and multiple zip compartments for match-day gear.",
   },
   {
     id: 338,
@@ -4575,7 +4821,8 @@ export const products: Product[] = [
     reviews: 146,
     colors: ["#FFFFFF", "#111111", "#C7CDD2"],
     sizes: ["S", "M", "L"],
-    description: "White knee-high football socks with ribbed stretch support, cushioned footbeds, and reinforced grey heel and toe zones.",
+    description:
+      "White knee-high football socks with ribbed stretch support, cushioned footbeds, and reinforced grey heel and toe zones.",
   },
   {
     id: 339,
@@ -4592,7 +4839,8 @@ export const products: Product[] = [
     reviews: 121,
     colors: ["#202425", "#A5F6A9", "#A7ADB0"],
     sizes: ["Size 5"],
-    description: "Black football with mint green graphic panels, a textured surface, and a durable stitched construction for training and match play.",
+    description:
+      "Black football with mint green graphic panels, a textured surface, and a durable stitched construction for training and match play.",
   },
   {
     id: 340,
@@ -4609,7 +4857,8 @@ export const products: Product[] = [
     reviews: 108,
     colors: ["#FFFFFF", "#253A70"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "White short-sleeve football jersey paired with navy match shorts for a lightweight coordinated kit built for full-pitch movement.",
+    description:
+      "White short-sleeve football jersey paired with navy match shorts for a lightweight coordinated kit built for full-pitch movement.",
   },
   {
     id: 341,
@@ -4627,7 +4876,8 @@ export const products: Product[] = [
     reviews: 114,
     colors: ["#B71624", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Red football training shirt with fine white striped raglan sleeves, a close crew neckline, and a streamlined athletic cut.",
+    description:
+      "Red football training shirt with fine white striped raglan sleeves, a close crew neckline, and a streamlined athletic cut.",
   },
   {
     id: 342,
@@ -4644,7 +4894,8 @@ export const products: Product[] = [
     reviews: 129,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Black football game shorts with broad white side panels, a comfortable elastic waistband, and a flexible performance fit.",
+    description:
+      "Black football game shorts with broad white side panels, a comfortable elastic waistband, and a flexible performance fit.",
   },
   {
     id: 343,
@@ -4661,7 +4912,8 @@ export const products: Product[] = [
     reviews: 101,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Coordinated black football training shirt and shorts with white trim, lightweight fabric, and a relaxed movement-focused fit.",
+    description:
+      "Coordinated black football training shirt and shorts with white trim, lightweight fabric, and a relaxed movement-focused fit.",
   },
   {
     id: 344,
@@ -4678,7 +4930,8 @@ export const products: Product[] = [
     reviews: 158,
     colors: ["#111111", "#1668D8", "#818891"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Black high-cut football boots with electric blue accents, a flexible ankle collar, and molded studs for stable multidirectional traction.",
+    description:
+      "Black high-cut football boots with electric blue accents, a flexible ankle collar, and molded studs for stable multidirectional traction.",
   },
   {
     id: 345,
@@ -4696,7 +4949,8 @@ export const products: Product[] = [
     reviews: 142,
     colors: ["#E4F4F4", "#1588BC"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Pale blue-white high-cut football boots with a supportive knit collar, streamlined lacing, and blue molded studs for firm-ground play.",
+    description:
+      "Pale blue-white high-cut football boots with a supportive knit collar, streamlined lacing, and blue molded studs for firm-ground play.",
   },
   {
     id: 346,
@@ -4713,7 +4967,8 @@ export const products: Product[] = [
     reviews: 167,
     colors: ["#F49DC1", "#E93D68", "#111111"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Pink high-cut football boots with black contrast graphics, a sock-like ankle collar, and translucent molded studs for responsive traction.",
+    description:
+      "Pink high-cut football boots with black contrast graphics, a sock-like ankle collar, and translucent molded studs for responsive traction.",
   },
   // Women — Adidas Football
   {
@@ -4732,7 +4987,8 @@ export const products: Product[] = [
     reviews: 151,
     colors: ["#F8D3E1", "#F54B79", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Pale pink low-cut football boots with tonal three-stripe graphics, streamlined lacing, and translucent molded studs for firm-ground traction.",
+    description:
+      "Pale pink low-cut football boots with tonal three-stripe graphics, streamlined lacing, and translucent molded studs for firm-ground traction.",
   },
   {
     id: 348,
@@ -4749,7 +5005,8 @@ export const products: Product[] = [
     reviews: 139,
     colors: ["#B9B4E5", "#D9F47A", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Lilac high-cut football boots with a flexible ankle collar, bright three-stripe accents, and low-profile molded studs for controlled movement.",
+    description:
+      "Lilac high-cut football boots with a flexible ankle collar, bright three-stripe accents, and low-profile molded studs for controlled movement.",
   },
   {
     id: 349,
@@ -4766,7 +5023,8 @@ export const products: Product[] = [
     reviews: 163,
     colors: ["#FFFFFF", "#F28E91", "#263D91"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "White high-cut football boots with coral and navy graphics, a supportive knit collar, and molded studs for dependable firm-ground grip.",
+    description:
+      "White high-cut football boots with coral and navy graphics, a supportive knit collar, and molded studs for dependable firm-ground grip.",
   },
   {
     id: 350,
@@ -4783,7 +5041,8 @@ export const products: Product[] = [
     reviews: 118,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["One Size"],
-    description: "White football water bottle with black three-stripe detailing, an easy-pull spout, and a contoured shape for quick sideline hydration.",
+    description:
+      "White football water bottle with black three-stripe detailing, an easy-pull spout, and a contoured shape for quick sideline hydration.",
   },
   {
     id: 351,
@@ -4800,7 +5059,8 @@ export const products: Product[] = [
     reviews: 102,
     colors: ["#D7192D", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Red football team duffel with reinforced handles, an adjustable shoulder strap, and a ventilated front compartment for training gear.",
+    description:
+      "Red football team duffel with reinforced handles, an adjustable shoulder strap, and a ventilated front compartment for training gear.",
   },
   {
     id: 352,
@@ -4818,7 +5078,8 @@ export const products: Product[] = [
     reviews: 127,
     colors: ["#FFFFFF", "#3D246D", "#F57D3B", "#70D3B1"],
     sizes: ["Size 5"],
-    description: "White football match ball with vivid purple, orange, and mint graphics, a textured outer surface, and durable panel construction.",
+    description:
+      "White football match ball with vivid purple, orange, and mint graphics, a textured outer surface, and durable panel construction.",
   },
   {
     id: 353,
@@ -4835,7 +5096,8 @@ export const products: Product[] = [
     reviews: 136,
     colors: ["#EF70B4", "#53398F"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Pink Germany football jersey with shoulder stripes, a purple geometric gradient, and a shaped short-sleeve performance fit.",
+    description:
+      "Pink Germany football jersey with shoulder stripes, a purple geometric gradient, and a shaped short-sleeve performance fit.",
   },
   {
     id: 354,
@@ -4852,7 +5114,8 @@ export const products: Product[] = [
     reviews: 114,
     colors: ["#1765C5", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Blue Italy football jersey paired with white match shorts and socks for a coordinated lightweight on-pitch kit.",
+    description:
+      "Blue Italy football jersey paired with white match shorts and socks for a coordinated lightweight on-pitch kit.",
   },
   {
     id: 355,
@@ -4869,7 +5132,8 @@ export const products: Product[] = [
     reviews: 121,
     colors: ["#FFFFFF", "#111111", "#D7A42A", "#B72235"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "White Germany football jersey paired with black match shorts and white socks, finished with graphic national-color details.",
+    description:
+      "White Germany football jersey paired with black match shorts and white socks, finished with graphic national-color details.",
   },
   {
     id: 356,
@@ -4886,7 +5150,8 @@ export const products: Product[] = [
     reviews: 148,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Black football game shorts with an elastic waistband, lightweight performance fabric, and a clean white Adidas mark.",
+    description:
+      "Black football game shorts with an elastic waistband, lightweight performance fabric, and a clean white Adidas mark.",
   },
   // Women — Puma Running
   {
@@ -4905,7 +5170,8 @@ export const products: Product[] = [
     reviews: 96,
     colors: ["#E8E1D4", "#111111"],
     sizes: ["One Size"],
-    description: "Slim cream running belt with black trim, dual zip storage, and an adjustable strap for carrying small essentials securely.",
+    description:
+      "Slim cream running belt with black trim, dual zip storage, and an adjustable strap for carrying small essentials securely.",
   },
   {
     id: 358,
@@ -4922,7 +5188,8 @@ export const products: Product[] = [
     reviews: 124,
     colors: ["#807B74", "#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Smoke grey running bottle with a clear protective cap, integrated carry loop, and wide screw-top opening for easy hydration.",
+    description:
+      "Smoke grey running bottle with a clear protective cap, integrated carry loop, and wide screw-top opening for easy hydration.",
   },
   {
     id: 359,
@@ -4939,7 +5206,8 @@ export const products: Product[] = [
     reviews: 89,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Wide black stretch headband with soft performance fabric and contrast branding for comfortable coverage during training runs.",
+    description:
+      "Wide black stretch headband with soft performance fabric and contrast branding for comfortable coverage during training runs.",
   },
   {
     id: 360,
@@ -4956,7 +5224,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#F36F72", "#111111"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Coral short-sleeve running top paired with black performance shorts for a lightweight coordinated warm-weather training set.",
+    description:
+      "Coral short-sleeve running top paired with black performance shorts for a lightweight coordinated warm-weather training set.",
   },
   {
     id: 361,
@@ -4973,7 +5242,8 @@ export const products: Product[] = [
     reviews: 105,
     colors: ["#421B32", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Burgundy cropped running tank with a close athletic fit, wide arm openings, and smooth stretch fabric for unrestricted movement.",
+    description:
+      "Burgundy cropped running tank with a close athletic fit, wide arm openings, and smooth stretch fabric for unrestricted movement.",
   },
   {
     id: 362,
@@ -4991,7 +5261,8 @@ export const products: Product[] = [
     reviews: 131,
     colors: ["#111111", "#F24A55"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Black full-length running leggings with coral side panels, a supportive high waistband, and articulated details through the lower legs.",
+    description:
+      "Black full-length running leggings with coral side panels, a supportive high waistband, and articulated details through the lower legs.",
   },
   {
     id: 363,
@@ -5008,7 +5279,8 @@ export const products: Product[] = [
     reviews: 117,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Coordinated black long-sleeve running top and fitted leggings with streamlined seams and lightweight stretch construction.",
+    description:
+      "Coordinated black long-sleeve running top and fitted leggings with streamlined seams and lightweight stretch construction.",
   },
   {
     id: 364,
@@ -5025,7 +5297,8 @@ export const products: Product[] = [
     reviews: 153,
     colors: ["#E8CAC5", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Blush pink lace-up running shoes with a breathable knit upper, pull tabs, and a thick white cushioned sole for everyday mileage.",
+    description:
+      "Blush pink lace-up running shoes with a breathable knit upper, pull tabs, and a thick white cushioned sole for everyday mileage.",
   },
   {
     id: 365,
@@ -5043,7 +5316,8 @@ export const products: Product[] = [
     reviews: 146,
     colors: ["#E5E0EE", "#503449", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Lavender running shoes with a breathable engineered upper, plum heel support, and a sculpted white midsole for soft cushioning.",
+    description:
+      "Lavender running shoes with a breathable engineered upper, plum heel support, and a sculpted white midsole for soft cushioning.",
   },
   {
     id: 366,
@@ -5060,7 +5334,8 @@ export const products: Product[] = [
     reviews: 138,
     colors: ["#F0D2D2", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Blush pink slip-on running shoes with crossing elastic straps, a perforated knit forefoot, and lightweight white cushioning.",
+    description:
+      "Blush pink slip-on running shoes with crossing elastic straps, a perforated knit forefoot, and lightweight white cushioning.",
   },
   // Women — Under Armour Running
   {
@@ -5079,7 +5354,8 @@ export const products: Product[] = [
     reviews: 98,
     colors: ["#F22BA6", "#312644", "#C9CED1"],
     sizes: ["One Size"],
-    description: "Bright pink running belt with a reflective zip pocket, adjustable stretch strap, and low-profile design for carrying small essentials.",
+    description:
+      "Bright pink running belt with a reflective zip pocket, adjustable stretch strap, and low-profile design for carrying small essentials.",
   },
   {
     id: 368,
@@ -5096,7 +5372,8 @@ export const products: Product[] = [
     reviews: 121,
     colors: ["#6840B7", "#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Purple running bottle with a clear protective cap, locking spout, carry loop, and textured side grips for secure hydration.",
+    description:
+      "Purple running bottle with a clear protective cap, locking spout, carry loop, and textured side grips for secure hydration.",
   },
   {
     id: 369,
@@ -5113,7 +5390,8 @@ export const products: Product[] = [
     reviews: 87,
     colors: ["#D8B5CC", "#6E4A66"],
     sizes: ["One Size"],
-    description: "Dusty pink drawcord sling bag with an adjustable branded shoulder strap, subtle grid texture, and practical side storage pockets.",
+    description:
+      "Dusty pink drawcord sling bag with an adjustable branded shoulder strap, subtle grid texture, and practical side storage pockets.",
   },
   {
     id: 370,
@@ -5130,7 +5408,8 @@ export const products: Product[] = [
     reviews: 109,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Coordinated black running crop top, lightweight shorts, and thumbhole arm sleeves designed for flexible layered training.",
+    description:
+      "Coordinated black running crop top, lightweight shorts, and thumbhole arm sleeves designed for flexible layered training.",
   },
   {
     id: 371,
@@ -5147,7 +5426,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "White racerback running tank with contrast edge binding, a relaxed athletic shape, and lightweight fabric for breathable comfort.",
+    description:
+      "White racerback running tank with contrast edge binding, a relaxed athletic shape, and lightweight fabric for breathable comfort.",
   },
   {
     id: 372,
@@ -5165,7 +5445,8 @@ export const products: Product[] = [
     reviews: 118,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "White short-sleeve running top paired with black performance shorts for a lightweight coordinated training set.",
+    description:
+      "White short-sleeve running top paired with black performance shorts for a lightweight coordinated training set.",
   },
   {
     id: 373,
@@ -5182,7 +5463,8 @@ export const products: Product[] = [
     reviews: 134,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Black high-rise running pants with streamlined side pockets, smooth stretch fabric, and subtly flared lower legs.",
+    description:
+      "Black high-rise running pants with streamlined side pockets, smooth stretch fabric, and subtly flared lower legs.",
   },
   {
     id: 374,
@@ -5199,7 +5481,8 @@ export const products: Product[] = [
     reviews: 159,
     colors: ["#A8657E", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Mauve running shoes with a breathable mesh upper, structured heel cushioning, and a segmented white outsole for flexible daily miles.",
+    description:
+      "Mauve running shoes with a breathable mesh upper, structured heel cushioning, and a segmented white outsole for flexible daily miles.",
   },
   {
     id: 375,
@@ -5216,7 +5499,8 @@ export const products: Product[] = [
     reviews: 147,
     colors: ["#FFFFFF", "#E5E7E8"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Triple white running shoes with breathable textile uppers, sculpted cushioning, and durable grooved outsoles for everyday training.",
+    description:
+      "Triple white running shoes with breathable textile uppers, sculpted cushioning, and durable grooved outsoles for everyday training.",
   },
   {
     id: 376,
@@ -5234,7 +5518,8 @@ export const products: Product[] = [
     reviews: 143,
     colors: ["#FFFFFF", "#56B8E5"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "White running shoes with a light blue gradient mesh upper, supportive heel tab, and a broad cushioned midsole for smooth transitions.",
+    description:
+      "White running shoes with a light blue gradient mesh upper, supportive heel tab, and a broad cushioned midsole for smooth transitions.",
   },
   // Women — Reebok Running
   {
@@ -5253,7 +5538,8 @@ export const products: Product[] = [
     reviews: 84,
     colors: ["#B9DA83", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Green cooling body spray in a compact Reebok bottle, designed as a refreshing post-run addition to a training kit.",
+    description:
+      "Green cooling body spray in a compact Reebok bottle, designed as a refreshing post-run addition to a training kit.",
   },
   {
     id: 378,
@@ -5270,7 +5556,8 @@ export const products: Product[] = [
     reviews: 113,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S/M", "L/XL"],
-    description: "Pair of black running arm sleeves with a smooth close fit and stretch coverage for cool-weather training.",
+    description:
+      "Pair of black running arm sleeves with a smooth close fit and stretch coverage for cool-weather training.",
   },
   {
     id: 379,
@@ -5287,7 +5574,8 @@ export const products: Product[] = [
     reviews: 107,
     colors: ["#111111", "#F04D2F", "#6C233A"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Black running sports bra paired with bright orange and burgundy panel leggings for a coordinated stretch training set.",
+    description:
+      "Black running sports bra paired with bright orange and burgundy panel leggings for a coordinated stretch training set.",
   },
   {
     id: 380,
@@ -5304,7 +5592,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#D91F38", "#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Red racerback running bra with a breathable mesh back panel and wide black branded underband for supportive movement.",
+    description:
+      "Red racerback running bra with a breathable mesh back panel and wide black branded underband for supportive movement.",
   },
   {
     id: 381,
@@ -5322,7 +5611,8 @@ export const products: Product[] = [
     reviews: 119,
     colors: ["#E6494E", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Red performance running shorts with a comfortable elastic waistband, curved side vents, and lightweight quick-moving fabric.",
+    description:
+      "Red performance running shorts with a comfortable elastic waistband, curved side vents, and lightweight quick-moving fabric.",
   },
   {
     id: 382,
@@ -5339,7 +5629,8 @@ export const products: Product[] = [
     reviews: 138,
     colors: ["#111111", "#E8DDD5", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L", "XL"],
-    description: "Black full-length running leggings with cream lower-leg panels, contrast piping, and bold white Reebok branding.",
+    description:
+      "Black full-length running leggings with cream lower-leg panels, contrast piping, and bold white Reebok branding.",
   },
   {
     id: 383,
@@ -5356,7 +5647,8 @@ export const products: Product[] = [
     reviews: 151,
     colors: ["#B47792", "#DDE8E9", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Mauve running shoes with breathable mesh uppers, pale contrast accents, and a broad white cushioned sole for daily training.",
+    description:
+      "Mauve running shoes with breathable mesh uppers, pale contrast accents, and a broad white cushioned sole for daily training.",
   },
   {
     id: 384,
@@ -5374,7 +5666,8 @@ export const products: Product[] = [
     reviews: 144,
     colors: ["#253C72", "#B9B9D2", "#FFFFFF"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "Navy running shoes with breathable mesh uppers, supportive overlays, and a deeply sculpted lavender-white cushioning platform.",
+    description:
+      "Navy running shoes with breathable mesh uppers, supportive overlays, and a deeply sculpted lavender-white cushioning platform.",
   },
   {
     id: 385,
@@ -5391,7 +5684,8 @@ export const products: Product[] = [
     reviews: 132,
     colors: ["#FFFFFF", "#777DB2"],
     sizes: ["5", "6", "7", "8", "9", "10"],
-    description: "White lightweight running shoes with lilac vector details, breathable textile uppers, and a streamlined cushioned sole.",
+    description:
+      "White lightweight running shoes with lilac vector details, breathable textile uppers, and a streamlined cushioned sole.",
   },
   // Kids — Nike Running
   {
@@ -5411,7 +5705,8 @@ export const products: Product[] = [
     reviews: 96,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["S", "M", "L"],
-    description: "White kids crew socks with ribbed cuffs, soft stretch construction, and black Swoosh details for everyday running comfort.",
+    description:
+      "White kids crew socks with ribbed cuffs, soft stretch construction, and black Swoosh details for everyday running comfort.",
   },
   {
     id: 387,
@@ -5429,7 +5724,8 @@ export const products: Product[] = [
     reviews: 83,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S/M", "L/XL"],
-    description: "Pair of black kids calf sleeves with lightweight stretch coverage and clean white Swoosh details for cooler training days.",
+    description:
+      "Pair of black kids calf sleeves with lightweight stretch coverage and clean white Swoosh details for cooler training days.",
   },
   {
     id: 388,
@@ -5447,7 +5743,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#F04439", "#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Compact red kids water bottle with a textured grip, secure flip-top lid, and integrated carry handle for training and school sports.",
+    description:
+      "Compact red kids water bottle with a textured grip, secure flip-top lid, and integrated carry handle for training and school sports.",
   },
   {
     id: 389,
@@ -5465,7 +5762,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#FFFFFF", "#E8A7C0"],
     sizes: ["4", "5", "6", "7"],
-    description: "White sleeveless running top paired with soft pink shorts for a lightweight Little Kids training set with easy movement.",
+    description:
+      "White sleeveless running top paired with soft pink shorts for a lightweight Little Kids training set with easy movement.",
   },
   {
     id: 390,
@@ -5483,7 +5781,8 @@ export const products: Product[] = [
     reviews: 104,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["8", "10", "12", "14"],
-    description: "Black short-sleeve running top and shorts set for Big Kids, finished with subtle white Swoosh details and a relaxed athletic fit.",
+    description:
+      "Black short-sleeve running top and shorts set for Big Kids, finished with subtle white Swoosh details and a relaxed athletic fit.",
   },
   {
     id: 391,
@@ -5501,7 +5800,8 @@ export const products: Product[] = [
     reviews: 118,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["8", "10", "12", "14"],
-    description: "Black full-length running leggings for Big Kids with a wide stretch waistband and a clean white Swoosh at the lower leg.",
+    description:
+      "Black full-length running leggings for Big Kids with a wide stretch waistband and a clean white Swoosh at the lower leg.",
   },
   {
     id: 392,
@@ -5520,7 +5820,8 @@ export const products: Product[] = [
     reviews: 87,
     colors: ["#8D1947", "#111111", "#FFFFFF"],
     sizes: ["8", "10", "12", "14"],
-    description: "Burgundy fitted running shorts for Big Kids with a supportive black branded waistband and smooth stretch construction.",
+    description:
+      "Burgundy fitted running shorts for Big Kids with a supportive black branded waistband and smooth stretch construction.",
   },
   {
     id: 393,
@@ -5538,7 +5839,8 @@ export const products: Product[] = [
     reviews: 139,
     colors: ["#F29B83", "#111111", "#FFFFFF"],
     sizes: ["10C", "11C", "12C", "13C"],
-    description: "Coral Little Kids running shoes with breathable mesh uppers, secure hook-and-loop straps, and flexible white cushioning.",
+    description:
+      "Coral Little Kids running shoes with breathable mesh uppers, secure hook-and-loop straps, and flexible white cushioning.",
   },
   {
     id: 394,
@@ -5556,7 +5858,8 @@ export const products: Product[] = [
     reviews: 146,
     colors: ["#FFFFFF", "#2856B6"],
     sizes: ["10C", "11C", "12C", "13C"],
-    description: "White and blue Little Kids running shoes with layered support panels, hook-and-loop straps, and a durable cushioned sole.",
+    description:
+      "White and blue Little Kids running shoes with layered support panels, hook-and-loop straps, and a durable cushioned sole.",
   },
   {
     id: 395,
@@ -5574,7 +5877,8 @@ export const products: Product[] = [
     reviews: 128,
     colors: ["#E7359F", "#F08CCA"],
     sizes: ["1", "2", "3", "4", "5", "6"],
-    description: "Bright pink Big Kids slip-on running shoes with a stretchy collar, pull tab, and lightweight sculpted cushioning.",
+    description:
+      "Bright pink Big Kids slip-on running shoes with a stretchy collar, pull tab, and lightweight sculpted cushioning.",
   },
   // Kids — Nike Baseball
   {
@@ -5593,7 +5897,8 @@ export const products: Product[] = [
     reviews: 94,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Black kids baseball backpack with dual bat sleeves, side bottle storage, a roomy front compartment, and padded shoulder straps.",
+    description:
+      "Black kids baseball backpack with dual bat sleeves, side bottle storage, a roomy front compartment, and padded shoulder straps.",
   },
   {
     id: 397,
@@ -5610,7 +5915,8 @@ export const products: Product[] = [
     reviews: 86,
     colors: ["#D783C3", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Pair of slim pink stretch headbands with soft fabric construction and white Swoosh details for secure game-day wear.",
+    description:
+      "Pair of slim pink stretch headbands with soft fabric construction and white Swoosh details for secure game-day wear.",
   },
   {
     id: 398,
@@ -5627,7 +5933,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#111111", "#B8BDC3"],
     sizes: ["One Size"],
-    description: "Black elastic kids headband with repeating contrast Nike branding and a low-profile stretch fit for active play.",
+    description:
+      "Black elastic kids headband with repeating contrast Nike branding and a low-profile stretch fit for active play.",
   },
   {
     id: 399,
@@ -5644,7 +5951,8 @@ export const products: Product[] = [
     reviews: 102,
     colors: ["#4A566B", "#899DD3"],
     sizes: ["XS", "S", "M", "L"],
-    description: "Slate kids game shorts with a comfortable elastic waistband, curved contrast trim, and lightweight performance fabric.",
+    description:
+      "Slate kids game shorts with a comfortable elastic waistband, curved contrast trim, and lightweight performance fabric.",
   },
   {
     id: 400,
@@ -5661,7 +5969,8 @@ export const products: Product[] = [
     reviews: 108,
     colors: ["#0663C7", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L"],
-    description: "Royal blue kids baseball training shorts with an elastic drawcord waist, side pockets, and a relaxed athletic cut.",
+    description:
+      "Royal blue kids baseball training shorts with an elastic drawcord waist, side pockets, and a relaxed athletic cut.",
   },
   {
     id: 401,
@@ -5680,7 +5989,8 @@ export const products: Product[] = [
     reviews: 97,
     colors: ["#2463AE", "#FFFFFF", "#E84036"],
     sizes: ["4", "5", "6", "7"],
-    description: "Blue Little Kids short-sleeve tee with bold white and red Swoosh graphics, a soft crew neckline, and an easy everyday fit.",
+    description:
+      "Blue Little Kids short-sleeve tee with bold white and red Swoosh graphics, a soft crew neckline, and an easy everyday fit.",
   },
   {
     id: 402,
@@ -5697,7 +6007,8 @@ export const products: Product[] = [
     reviews: 131,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["11C", "12C", "13C", "1", "2", "3", "4"],
-    description: "White and black kids baseball cleats with a lace-up upper, perforated forefoot, and rugged molded traction for field play.",
+    description:
+      "White and black kids baseball cleats with a lace-up upper, perforated forefoot, and rugged molded traction for field play.",
   },
   {
     id: 403,
@@ -5714,7 +6025,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["11C", "12C", "13C", "1", "2", "3", "4"],
-    description: "White and black low-cut kids baseball cleats with supportive overlays, responsive cushioning, and low-profile field traction.",
+    description:
+      "White and black low-cut kids baseball cleats with supportive overlays, responsive cushioning, and low-profile field traction.",
   },
   {
     id: 404,
@@ -5732,7 +6044,8 @@ export const products: Product[] = [
     reviews: 119,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["10C", "11C", "12C", "13C"],
-    description: "Black Little Kids baseball cleats with an easy hook-and-loop strap, white Swoosh detail, and molded studs for secure field grip.",
+    description:
+      "Black Little Kids baseball cleats with an easy hook-and-loop strap, white Swoosh detail, and molded studs for secure field grip.",
   },
   // Kids — Nike Basketball
   {
@@ -5751,7 +6064,8 @@ export const products: Product[] = [
     reviews: 88,
     colors: ["#111111", "#D71920"],
     sizes: ["S", "M", "L"],
-    description: "Pair of black kids basketball crew socks with red cushioned zones and supportive ribbed cuffs for comfortable court play.",
+    description:
+      "Pair of black kids basketball crew socks with red cushioned zones and supportive ribbed cuffs for comfortable court play.",
   },
   {
     id: 406,
@@ -5769,7 +6083,8 @@ export const products: Product[] = [
     reviews: 93,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Black basketball squeeze bottle with a contoured grip, pull-top spout, and protective carry loop for sideline hydration.",
+    description:
+      "Black basketball squeeze bottle with a contoured grip, pull-top spout, and protective carry loop for sideline hydration.",
   },
   {
     id: 407,
@@ -5787,7 +6102,8 @@ export const products: Product[] = [
     reviews: 97,
     colors: ["#FFFFFF", "#D7DADF", "#111111"],
     sizes: ["S", "M", "L"],
-    description: "Pair of white kids basketball elbow sleeves with flexible gray padding and stretch coverage for active court sessions.",
+    description:
+      "Pair of white kids basketball elbow sleeves with flexible gray padding and stretch coverage for active court sessions.",
   },
   {
     id: 408,
@@ -5805,7 +6121,8 @@ export const products: Product[] = [
     reviews: 105,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["XS", "S", "M", "L"],
-    description: "White kids basketball game shorts with black contrast trim, side striping, and a comfortable elastic waistband.",
+    description:
+      "White kids basketball game shorts with black contrast trim, side striping, and a comfortable elastic waistband.",
   },
   {
     id: 409,
@@ -5824,7 +6141,8 @@ export const products: Product[] = [
     reviews: 111,
     colors: ["#111111", "#D7193F", "#FFFFFF"],
     sizes: ["4", "5", "6", "7"],
-    description: "Little Kids basketball set with a black mesh practice jersey and red contrast-trim shorts for lightweight court comfort.",
+    description:
+      "Little Kids basketball set with a black mesh practice jersey and red contrast-trim shorts for lightweight court comfort.",
   },
   {
     id: 410,
@@ -5843,7 +6161,8 @@ export const products: Product[] = [
     reviews: 108,
     colors: ["#FFFFFF", "#3D1D50", "#37B5C6"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Big Kids basketball training set with a layered white graphic top and dark patterned shorts for versatile court-ready wear.",
+    description:
+      "Big Kids basketball training set with a layered white graphic top and dark patterned shorts for versatile court-ready wear.",
   },
   {
     id: 411,
@@ -5861,7 +6180,8 @@ export const products: Product[] = [
     reviews: 102,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L"],
-    description: "Black kids basketball shorts with a wide white waistband, striped side panels, and contrast hem trim for game-day movement.",
+    description:
+      "Black kids basketball shorts with a wide white waistband, striped side panels, and contrast hem trim for game-day movement.",
   },
   {
     id: 412,
@@ -5879,7 +6199,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#FFFFFF", "#DCE4E8"],
     sizes: ["11C", "12C", "13C", "1", "2", "3", "4", "5", "6"],
-    description: "White low-cut kids basketball shoes with a breathable upper, supportive side structure, and a wide cushioned court sole.",
+    description:
+      "White low-cut kids basketball shoes with a breathable upper, supportive side structure, and a wide cushioned court sole.",
   },
   {
     id: 413,
@@ -5897,7 +6218,8 @@ export const products: Product[] = [
     reviews: 132,
     colors: ["#62DDD8", "#B7824B"],
     sizes: ["11C", "12C", "13C", "1", "2", "3", "4", "5", "6"],
-    description: "Aqua low-cut kids basketball shoes with metallic gold accents, a padded collar, and a textured sole for indoor court traction.",
+    description:
+      "Aqua low-cut kids basketball shoes with metallic gold accents, a padded collar, and a textured sole for indoor court traction.",
   },
   {
     id: 414,
@@ -5915,7 +6237,8 @@ export const products: Product[] = [
     reviews: 124,
     colors: ["#F25AA7", "#FF6D00", "#F3B4D1"],
     sizes: ["11C", "12C", "13C", "1", "2", "3", "4", "5", "6"],
-    description: "Pink kids basketball shoes with vivid orange laces, a low-cut profile, and a translucent textured outsole for court grip.",
+    description:
+      "Pink kids basketball shoes with vivid orange laces, a low-cut profile, and a translucent textured outsole for court grip.",
   },
   // Kids — Nike Golf
   {
@@ -5935,7 +6258,8 @@ export const products: Product[] = [
     reviews: 82,
     colors: ["#FFFFFF", "#111111", "#8E8E8E"],
     sizes: ["One Size"],
-    description: "White kids golf web belt with a contrasting black reverse, woven strap, and streamlined silver-tone clasp.",
+    description:
+      "White kids golf web belt with a contrasting black reverse, woven strap, and streamlined silver-tone clasp.",
   },
   {
     id: 416,
@@ -5954,7 +6278,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#4A4D57", "#C4BEEF", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Gray, white, and lavender kids golf cart bag with multiple zip pockets, a structured club opening, and a stable base.",
+    description:
+      "Gray, white, and lavender kids golf cart bag with multiple zip pockets, a structured club opening, and a stable base.",
   },
   {
     id: 417,
@@ -5973,7 +6298,8 @@ export const products: Product[] = [
     reviews: 87,
     colors: ["#A9CDEF", "#FFFFFF"],
     sizes: ["S", "M", "L"],
-    description: "Light blue kids golf glove with perforated ventilation, flexible finger panels, and an adjustable wrist closure.",
+    description:
+      "Light blue kids golf glove with perforated ventilation, flexible finger panels, and an adjustable wrist closure.",
   },
   {
     id: 418,
@@ -5992,7 +6318,8 @@ export const products: Product[] = [
     reviews: 96,
     colors: ["#D71920", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L"],
-    description: "Red kids golf polo with a two-button collar, short sleeves, and a clean athletic silhouette for course-ready comfort.",
+    description:
+      "Red kids golf polo with a two-button collar, short sleeves, and a clean athletic silhouette for course-ready comfort.",
   },
   {
     id: 419,
@@ -6011,7 +6338,8 @@ export const products: Product[] = [
     reviews: 101,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["XS", "S", "M", "L"],
-    description: "Black kids golf skort with breathable mesh, a wide waistband, and crisp white contrast trim around the flared outer layer.",
+    description:
+      "Black kids golf skort with breathable mesh, a wide waistband, and crisp white contrast trim around the flared outer layer.",
   },
   {
     id: 420,
@@ -6030,7 +6358,8 @@ export const products: Product[] = [
     reviews: 119,
     colors: ["#FFFFFF", "#111111", "#B7F000"],
     sizes: ["11C", "12C", "13C", "1", "2", "3", "4", "5", "6"],
-    description: "White kids golf shoes with black support panels, bright volt accents, cushioned heels, and a textured course outsole.",
+    description:
+      "White kids golf shoes with black support panels, bright volt accents, cushioned heels, and a textured course outsole.",
   },
   {
     id: 421,
@@ -6049,7 +6378,8 @@ export const products: Product[] = [
     reviews: 114,
     colors: ["#F4F2E8", "#129B62", "#B88B55"],
     sizes: ["11C", "12C", "13C", "1", "2", "3", "4", "5", "6"],
-    description: "Warm white kids golf shoes with green branding, a breathable textured upper, and small rubber lugs for course traction.",
+    description:
+      "Warm white kids golf shoes with green branding, a breathable textured upper, and small rubber lugs for course traction.",
   },
   {
     id: 422,
@@ -6068,7 +6398,8 @@ export const products: Product[] = [
     reviews: 117,
     colors: ["#85888E", "#7E87C5", "#C9F173"],
     sizes: ["11C", "12C", "13C", "1", "2", "3", "4", "5", "6"],
-    description: "Gray kids golf shoes with a lavender sculpted midsole, lime accents, and low-profile traction along the course outsole.",
+    description:
+      "Gray kids golf shoes with a lavender sculpted midsole, lime accents, and low-profile traction along the course outsole.",
   },
   {
     id: 423,
@@ -6087,7 +6418,8 @@ export const products: Product[] = [
     reviews: 93,
     colors: ["#F2F4F5", "#111111"],
     sizes: ["S", "M", "L", "XL"],
-    description: "White Big Kids golf pants with a cropped athletic cut, structured waistband, and clean black Swoosh detail.",
+    description:
+      "White Big Kids golf pants with a cropped athletic cut, structured waistband, and clean black Swoosh detail.",
   },
   {
     id: 424,
@@ -6106,7 +6438,8 @@ export const products: Product[] = [
     reviews: 89,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["S", "M", "L", "XL"],
-    description: "White Big Kids golf tank with slim adjustable straps, a crossed back, and a lightweight fitted silhouette.",
+    description:
+      "White Big Kids golf tank with slim adjustable straps, a crossed back, and a lightweight fitted silhouette.",
   },
   // Kids — Nike Tennis
   {
@@ -6126,7 +6459,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#9CEB38", "#344E38"],
     sizes: ["One Size"],
-    description: "Lime Big Kids tennis headband with a dotted grip pattern, soft stretch construction, and dark contrast branding.",
+    description:
+      "Lime Big Kids tennis headband with a dotted grip pattern, soft stretch construction, and dark contrast branding.",
   },
   {
     id: 426,
@@ -6145,7 +6479,8 @@ export const products: Product[] = [
     reviews: 94,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["M", "L"],
-    description: "Pair of white Big Kids tennis crew socks with ribbed cuffs and black Swoosh details for comfortable court sessions.",
+    description:
+      "Pair of white Big Kids tennis crew socks with ribbed cuffs and black Swoosh details for comfortable court sessions.",
   },
   {
     id: 427,
@@ -6164,7 +6499,8 @@ export const products: Product[] = [
     reviews: 103,
     colors: ["#111111", "#E85D69", "#E6E8E9"],
     sizes: ["One Size"],
-    description: "Black and light gray Big Kids tennis backpack with coral branding, padded shoulder straps, and multiple zip compartments.",
+    description:
+      "Black and light gray Big Kids tennis backpack with coral branding, padded shoulder straps, and multiple zip compartments.",
   },
   {
     id: 428,
@@ -6183,7 +6519,8 @@ export const products: Product[] = [
     reviews: 108,
     colors: ["#246EB1", "#F4EBD2"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Blue Big Kids sleeveless tennis dress with cream shoulder panels, a V neckline, and a lightly flared court-ready shape.",
+    description:
+      "Blue Big Kids sleeveless tennis dress with cream shoulder panels, a V neckline, and a lightly flared court-ready shape.",
   },
   {
     id: 429,
@@ -6202,7 +6539,8 @@ export const products: Product[] = [
     reviews: 116,
     colors: ["#A5A9E8", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Lilac Big Kids tennis set with a sleeveless athletic top and matching skirt for lightweight movement on court.",
+    description:
+      "Lilac Big Kids tennis set with a sleeveless athletic top and matching skirt for lightweight movement on court.",
   },
   {
     id: 430,
@@ -6221,7 +6559,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#F07913", "#FFFFFF", "#111111"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Big Kids tennis set pairing a bright orange short-sleeve performance shirt with white athletic court shorts.",
+    description:
+      "Big Kids tennis set pairing a bright orange short-sleeve performance shirt with white athletic court shorts.",
   },
   {
     id: 431,
@@ -6240,7 +6579,8 @@ export const products: Product[] = [
     reviews: 99,
     colors: ["#FFFFFF", "#111111"],
     sizes: ["S", "M", "L", "XL"],
-    description: "White Big Kids tennis tee with a relaxed crew-neck cut and small black court-inspired chest graphics.",
+    description:
+      "White Big Kids tennis tee with a relaxed crew-neck cut and small black court-inspired chest graphics.",
   },
   {
     id: 432,
@@ -6259,7 +6599,8 @@ export const products: Product[] = [
     reviews: 124,
     colors: ["#FFFFFF", "#F2B4D0"],
     sizes: ["10C", "11C", "12C", "13C", "1", "2", "3"],
-    description: "White and pink Little Kids tennis shoes with a low-cut lace-up profile, padded collar, and flat textured court outsole.",
+    description:
+      "White and pink Little Kids tennis shoes with a low-cut lace-up profile, padded collar, and flat textured court outsole.",
   },
   {
     id: 433,
@@ -6278,7 +6619,8 @@ export const products: Product[] = [
     reviews: 121,
     colors: ["#EAB9D6", "#C6F0EF", "#E2D3AE"],
     sizes: ["10C", "11C", "12C", "13C", "1", "2", "3"],
-    description: "Pastel Little Kids tennis shoes with a stretchy slip-on upper, dual pull tabs, and lightweight cushioned court support.",
+    description:
+      "Pastel Little Kids tennis shoes with a stretchy slip-on upper, dual pull tabs, and lightweight cushioned court support.",
   },
   {
     id: 434,
@@ -6297,7 +6639,8 @@ export const products: Product[] = [
     reviews: 118,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["2C", "3C", "4C", "5C"],
-    description: "Black toddler tennis shoes with easy hook-and-loop straps, breathable mesh panels, and white cushioned soles.",
+    description:
+      "Black toddler tennis shoes with easy hook-and-loop straps, breathable mesh panels, and white cushioned soles.",
   },
   // Kids — Nike Football
   {
@@ -6317,7 +6660,8 @@ export const products: Product[] = [
     reviews: 92,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["One Size"],
-    description: "Black Big Kids football mouthguard with a vented shield shape and attached tether for secure practice and match wear.",
+    description:
+      "Black Big Kids football mouthguard with a vented shield shape and attached tether for secure practice and match wear.",
   },
   {
     id: 436,
@@ -6336,7 +6680,8 @@ export const products: Product[] = [
     reviews: 104,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L"],
-    description: "Pair of black Big Kids football shin guards with glossy protective shells, white Swooshes, and integrated ankle sleeves.",
+    description:
+      "Pair of black Big Kids football shin guards with glossy protective shells, white Swooshes, and integrated ankle sleeves.",
   },
   {
     id: 437,
@@ -6355,7 +6700,8 @@ export const products: Product[] = [
     reviews: 109,
     colors: ["#FFFFFF", "#111111", "#465A70"],
     sizes: ["4", "5"],
-    description: "White Big Kids football with subtle geometric panel graphics and bold black contrast branding for training or match play.",
+    description:
+      "White Big Kids football with subtle geometric panel graphics and bold black contrast branding for training or match play.",
   },
   {
     id: 438,
@@ -6374,7 +6720,8 @@ export const products: Product[] = [
     reviews: 117,
     colors: ["#E1F2EE", "#B9873D", "#23314D"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Mint Big Kids France football jersey with a V neckline, gold-toned details, and tricolor trim at the short sleeves.",
+    description:
+      "Mint Big Kids France football jersey with a V neckline, gold-toned details, and tricolor trim at the short sleeves.",
   },
   {
     id: 439,
@@ -6393,7 +6740,8 @@ export const products: Product[] = [
     reviews: 113,
     colors: ["#55C9C3", "#8C2633"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Aqua Big Kids Barcelona football shorts with a flexible waistband, burgundy piping, and lightweight match-day shape.",
+    description:
+      "Aqua Big Kids Barcelona football shorts with a flexible waistband, burgundy piping, and lightweight match-day shape.",
   },
   {
     id: 440,
@@ -6412,7 +6760,8 @@ export const products: Product[] = [
     reviews: 102,
     colors: ["#741D24", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Burgundy Big Kids football training shorts with a simple athletic cut, flexible waistband, and white Swoosh detail.",
+    description:
+      "Burgundy Big Kids football training shorts with a simple athletic cut, flexible waistband, and white Swoosh detail.",
   },
   {
     id: 441,
@@ -6431,7 +6780,8 @@ export const products: Product[] = [
     reviews: 121,
     colors: ["#087D39", "#45B34B", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Green Big Kids Brazil football jersey with layered tonal graphics, a crew neckline, and bright national crest details.",
+    description:
+      "Green Big Kids Brazil football jersey with layered tonal graphics, a crew neckline, and bright national crest details.",
   },
   {
     id: 442,
@@ -6450,7 +6800,8 @@ export const products: Product[] = [
     reviews: 128,
     colors: ["#F5DE69", "#F05A75", "#182744"],
     sizes: ["10C", "11C", "12C", "13C", "1", "2", "3"],
-    description: "Yellow Little Kids mid-cut football cleats with pink heel graphics, dark contrast branding, and molded field studs.",
+    description:
+      "Yellow Little Kids mid-cut football cleats with pink heel graphics, dark contrast branding, and molded field studs.",
   },
   {
     id: 443,
@@ -6469,7 +6820,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#F04B4F", "#59D9C7", "#F47DA4"],
     sizes: ["10C", "11C", "12C", "13C", "1", "2", "3"],
-    description: "Red Little Kids slip-on football cleats with aqua branding, stretch ankle collars, heel pull tabs, and molded field traction.",
+    description:
+      "Red Little Kids slip-on football cleats with aqua branding, stretch ankle collars, heel pull tabs, and molded field traction.",
   },
   {
     id: 444,
@@ -6488,7 +6840,8 @@ export const products: Product[] = [
     reviews: 132,
     colors: ["#DDEDE8", "#F28A66", "#243052"],
     sizes: ["1", "2", "3", "4", "5", "6"],
-    description: "Mint Big Kids high-collar football cleats with orange heel graphics, secure lacing, and molded studs for field traction.",
+    description:
+      "Mint Big Kids high-collar football cleats with orange heel graphics, secure lacing, and molded studs for field traction.",
   },
   // Kids — Adidas Running
   {
@@ -6508,7 +6861,8 @@ export const products: Product[] = [
     reviews: 103,
     colors: ["#111111", "#FFFFFF", "#E8501B"],
     sizes: ["One Size"],
-    description: "Black Big Kids running backpack with a front zip pocket, side mesh storage, carry handle, and room for a hydration bottle.",
+    description:
+      "Black Big Kids running backpack with a front zip pocket, side mesh storage, carry handle, and room for a hydration bottle.",
   },
   {
     id: 446,
@@ -6527,7 +6881,8 @@ export const products: Product[] = [
     reviews: 89,
     colors: ["#22252A", "#D6D8D8"],
     sizes: ["One Size"],
-    description: "Black Big Kids running headband with a wide stretch shape and reflective-style contrast lettering for active sessions.",
+    description:
+      "Black Big Kids running headband with a wide stretch shape and reflective-style contrast lettering for active sessions.",
   },
   {
     id: 447,
@@ -6546,7 +6901,8 @@ export const products: Product[] = [
     reviews: 94,
     colors: ["#25272B", "#90DF28"],
     sizes: ["One Size"],
-    description: "Black Big Kids running bottle with bright lime details, a screw-top lid, and an attached carry loop for easy hydration.",
+    description:
+      "Black Big Kids running bottle with bright lime details, a screw-top lid, and an attached carry loop for easy hydration.",
   },
   {
     id: 448,
@@ -6565,7 +6921,8 @@ export const products: Product[] = [
     reviews: 111,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Black Big Kids running leggings with a close athletic fit, flexible waistband, and small white performance logo.",
+    description:
+      "Black Big Kids running leggings with a close athletic fit, flexible waistband, and small white performance logo.",
   },
   {
     id: 449,
@@ -6584,7 +6941,8 @@ export const products: Product[] = [
     reviews: 97,
     colors: ["#17171A", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Black Big Kids running crop tank with white contrast binding, a sleeveless athletic cut, and bold front branding.",
+    description:
+      "Black Big Kids running crop tank with white contrast binding, a sleeveless athletic cut, and bold front branding.",
   },
   {
     id: 450,
@@ -6603,7 +6961,8 @@ export const products: Product[] = [
     reviews: 101,
     colors: ["#C1DDF4", "#FFFFFF", "#E3B32D"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Light blue Big Kids running tee with a V neckline, short sleeves, white branding, and gold shoulder stripes.",
+    description:
+      "Light blue Big Kids running tee with a V neckline, short sleeves, white branding, and gold shoulder stripes.",
   },
   {
     id: 451,
@@ -6622,7 +6981,8 @@ export const products: Product[] = [
     reviews: 98,
     colors: ["#1B1D21", "#FFFFFF"],
     sizes: ["4", "5", "6", "7"],
-    description: "Black Little Kids running shorts with a comfortable elastic waistband, easy athletic cut, and white performance logo.",
+    description:
+      "Black Little Kids running shorts with a comfortable elastic waistband, easy athletic cut, and white performance logo.",
   },
   {
     id: 452,
@@ -6641,7 +7001,8 @@ export const products: Product[] = [
     reviews: 126,
     colors: ["#111111", "#C685D5", "#FFFFFF"],
     sizes: ["1", "2", "3", "4", "5", "6"],
-    description: "Black Big Kids running shoes with purple side stripes, breathable mesh, a lace-up fit, and lightweight white cushioning.",
+    description:
+      "Black Big Kids running shoes with purple side stripes, breathable mesh, a lace-up fit, and lightweight white cushioning.",
   },
   {
     id: 453,
@@ -6660,7 +7021,8 @@ export const products: Product[] = [
     reviews: 121,
     colors: ["#111111", "#E33C3C", "#777B80"],
     sizes: ["10C", "11C", "12C", "13C", "1", "2", "3"],
-    description: "Black Little Kids running shoes with red accents, an easy hook-and-loop strap, mesh panels, and a cushioned white sole.",
+    description:
+      "Black Little Kids running shoes with red accents, an easy hook-and-loop strap, mesh panels, and a cushioned white sole.",
   },
   {
     id: 454,
@@ -6679,7 +7041,8 @@ export const products: Product[] = [
     reviews: 124,
     colors: ["#B8EEE6", "#F3B7B0", "#AEB9BA"],
     sizes: ["10C", "11C", "12C", "13C", "1", "2", "3"],
-    description: "Mint Little Kids running shoes with soft pink details, hook-and-loop straps, breathable uppers, and lightweight white cushioning.",
+    description:
+      "Mint Little Kids running shoes with soft pink details, hook-and-loop straps, breathable uppers, and lightweight white cushioning.",
   },
   // Kids — Puma Running
   {
@@ -6699,7 +7062,8 @@ export const products: Product[] = [
     reviews: 91,
     colors: ["#111111", "#D9D9D9"],
     sizes: ["S", "M", "L"],
-    description: "Pair of black Big Kids running calf sleeves with a close stretch fit and reflective-style silver cat logos.",
+    description:
+      "Pair of black Big Kids running calf sleeves with a close stretch fit and reflective-style silver cat logos.",
   },
   {
     id: 456,
@@ -6718,7 +7082,8 @@ export const products: Product[] = [
     reviews: 95,
     colors: ["#8A8178", "#111111"],
     sizes: ["One Size"],
-    description: "Smoke-tinted Big Kids running water bottle with a protective flip cap, carry loop, and bold black vertical branding.",
+    description:
+      "Smoke-tinted Big Kids running water bottle with a protective flip cap, carry loop, and bold black vertical branding.",
   },
   {
     id: 457,
@@ -6737,7 +7102,8 @@ export const products: Product[] = [
     reviews: 97,
     colors: ["#C8B7D9", "#E5DDEC"],
     sizes: ["One Size"],
-    description: "Lilac Big Kids running cap with a curved brim, ventilated crown panels, and subtle tonal cat logo.",
+    description:
+      "Lilac Big Kids running cap with a curved brim, ventilated crown panels, and subtle tonal cat logo.",
   },
   {
     id: 458,
@@ -6756,7 +7122,8 @@ export const products: Product[] = [
     reviews: 106,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Black Big Kids running shorts with a relaxed athletic cut, flexible waistband, and small white cat logo.",
+    description:
+      "Black Big Kids running shorts with a relaxed athletic cut, flexible waistband, and small white cat logo.",
   },
   {
     id: 459,
@@ -6775,7 +7142,8 @@ export const products: Product[] = [
     reviews: 112,
     colors: ["#6869A1", "#FFFFFF"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Purple Big Kids running leggings with a smooth fitted silhouette, comfortable waistband, and small white cat logo.",
+    description:
+      "Purple Big Kids running leggings with a smooth fitted silhouette, comfortable waistband, and small white cat logo.",
   },
   {
     id: 460,
@@ -6794,7 +7162,8 @@ export const products: Product[] = [
     reviews: 101,
     colors: ["#C6F43B", "#55585A"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Lime Big Kids sleeveless running top with dark mesh side panels, a crew neckline, and lightweight athletic shape.",
+    description:
+      "Lime Big Kids sleeveless running top with dark mesh side panels, a crew neckline, and lightweight athletic shape.",
   },
   {
     id: 461,
@@ -6813,7 +7182,8 @@ export const products: Product[] = [
     reviews: 121,
     colors: ["#111111", "#FFFFFF"],
     sizes: ["10C", "11C", "12C", "13C", "1", "2", "3"],
-    description: "Black Little Kids running shoes with easy hook-and-loop straps, mesh uppers, silver side stripes, and white cushioning.",
+    description:
+      "Black Little Kids running shoes with easy hook-and-loop straps, mesh uppers, silver side stripes, and white cushioning.",
   },
   {
     id: 462,
@@ -6832,7 +7202,8 @@ export const products: Product[] = [
     reviews: 119,
     colors: ["#28435F", "#AFC0D2", "#FFFFFF"],
     sizes: ["10C", "11C", "12C", "13C", "1", "2", "3"],
-    description: "Blue Little Kids running shoes with a stretchy slip-on collar, elastic lacing, supportive overlays, and lightweight cushioning.",
+    description:
+      "Blue Little Kids running shoes with a stretchy slip-on collar, elastic lacing, supportive overlays, and lightweight cushioning.",
   },
   {
     id: 463,
@@ -6851,7 +7222,8 @@ export const products: Product[] = [
     reviews: 116,
     colors: ["#16233E", "#FFFFFF"],
     sizes: ["2C", "3C", "4C", "5C"],
-    description: "Navy toddler running shoes with two easy hook-and-loop straps, white side stripes, and a cushioned layered sole.",
+    description:
+      "Navy toddler running shoes with two easy hook-and-loop straps, white side stripes, and a cushioned layered sole.",
   },
   {
     id: 464,
@@ -6870,48 +7242,255 @@ export const products: Product[] = [
     reviews: 104,
     colors: ["#E067B4", "#6299E9", "#111111"],
     sizes: ["S", "M", "L", "XL"],
-    description: "Multicolor Big Kids running sports bra with a striped pink-and-blue pattern, racerback straps, and a wide black support band.",
+    description:
+      "Multicolor Big Kids running sports bra with a striped pink-and-blue pattern, racerback straps, and a wide black support band.",
   },
-];
+  // Kids — Under Armour Running
+  {
+    id: 465,
+    name: "Pink Big Kids Running Wristband",
+    brand: "Under Armour",
+    price: 14.99,
+    category: "Accessories",
+    gender: "kids",
+    sport: "Running",
+    ageGroup: "big",
+    image: underArmourKidsRunningPinkWristband,
+    imageFit: "contain",
+    imagePadding: 10,
+    isNew: true,
+    rating: 4.7,
+    reviews: 88,
+    colors: ["#D41483", "#252525"],
+    sizes: ["One Size"],
+    description:
+      "Bright pink Big Kids running wristband with soft absorbent fabric, a wide stretch fit, and a black performance logo.",
+  },
+  {
+    id: 466,
+    name: "Black Big Kids Running Waist Bag",
+    brand: "Under Armour",
+    price: 34.99,
+    category: "Accessories",
+    gender: "kids",
+    sport: "Running",
+    ageGroup: "big",
+    image: underArmourKidsRunningBlackWaistBag,
+    imageFit: "contain",
+    imagePadding: 8,
+    isNew: true,
+    rating: 4.7,
+    reviews: 96,
+    colors: ["#111111", "#454545"],
+    sizes: ["One Size"],
+    description:
+      "Black Big Kids running waist bag with a zippered main compartment, adjustable strap, and low-profile shape for active storage.",
+  },
+  {
+    id: 467,
+    name: "Gray Black Big Kids Running Headbands",
+    brand: "Under Armour",
+    price: 19.99,
+    category: "Accessories",
+    gender: "kids",
+    sport: "Running",
+    ageGroup: "big",
+    image: underArmourKidsRunningGrayBlackHeadbands,
+    imageFit: "contain",
+    imagePadding: 8,
+    isNew: true,
+    rating: 4.7,
+    reviews: 92,
+    colors: ["#6E747A", "#111111"],
+    sizes: ["One Size"],
+    description:
+      "Set of gray and black Big Kids running headbands with slim stretch construction, soft trailing ties, and tonal performance logos.",
+  },
+  {
+    id: 468,
+    name: "Green Big Kids Running Shorts",
+    brand: "Under Armour",
+    price: 29.99,
+    category: "Apparel",
+    gender: "kids",
+    sport: "Running",
+    ageGroup: "big",
+    image: underArmourKidsRunningGreenShorts,
+    imageFit: "contain",
+    imagePadding: 7,
+    isNew: true,
+    rating: 4.8,
+    reviews: 104,
+    colors: ["#176052", "#B7D72A"],
+    sizes: ["S", "M", "L", "XL"],
+    description:
+      "Deep green Big Kids running shorts with bright lime piping, an elastic waistband, and a lightweight athletic cut.",
+  },
+  {
+    id: 469,
+    name: "White Pink Little Kids Running Set",
+    brand: "Under Armour",
+    price: 54.99,
+    category: "Apparel",
+    gender: "kids",
+    sport: "Running",
+    ageGroup: "little",
+    image: underArmourKidsRunningWhitePinkTrainingSet,
+    imageFit: "contain",
+    imagePadding: 4,
+    isNew: true,
+    rating: 4.8,
+    reviews: 109,
+    colors: ["#FFFFFF", "#E3318C", "#111111"],
+    sizes: ["4", "5", "6", "7"],
+    description:
+      "White Little Kids running tee paired with black shorts featuring bright pink trim for an easy coordinated training set.",
+  },
+  {
+    id: 470,
+    name: "White Blue Big Kids Running Set",
+    brand: "Under Armour",
+    price: 59.99,
+    category: "Apparel",
+    gender: "kids",
+    sport: "Running",
+    ageGroup: "big",
+    image: underArmourKidsRunningWhiteBlueTrainingSet,
+    imageFit: "contain",
+    imagePadding: 2,
+    isNew: true,
+    rating: 4.8,
+    reviews: 113,
+    colors: ["#FFFFFF", "#66B7E4", "#353535"],
+    sizes: ["S", "M", "L", "XL"],
+    description:
+      "White Big Kids running tee and shorts set with light blue side panels, contrast shoulder details, and a relaxed athletic fit.",
+  },
+  {
+    id: 471,
+    name: "Black Pink Big Kids Running Leggings",
+    brand: "Under Armour",
+    price: 44.99,
+    category: "Apparel",
+    gender: "kids",
+    sport: "Running",
+    ageGroup: "big",
+    image: underArmourKidsRunningBlackPinkLeggings,
+    imageFit: "contain",
+    imagePadding: 4,
+    isNew: true,
+    rating: 4.8,
+    reviews: 118,
+    colors: ["#111111", "#F02B8E", "#FFFFFF"],
+    sizes: ["S", "M", "L", "XL"],
+    description:
+      "Black Big Kids running leggings with bold pink color blocking, vertical white branding, and a close stretch performance fit.",
+  },
+  {
+    id: 472,
+    name: "Black Orange Big Kids Running Shoes",
+    brand: "Under Armour",
+    price: 74.99,
+    category: "Shoes",
+    gender: "kids",
+    sport: "Running",
+    ageGroup: "big",
+    image: underArmourKidsRunningBlackOrangeShoes,
+    imageFit: "contain",
+    imagePadding: 8,
+    isNew: true,
+    rating: 4.8,
+    reviews: 132,
+    colors: ["#303236", "#F17230"],
+    sizes: ["1", "2", "3", "4", "5", "6"],
+    description:
+      "Black Big Kids running shoes with bright orange details, breathable mesh uppers, and full-length dark cushioning for daily miles.",
+  },
+  {
+    id: 473,
+    name: "Black Teal Big Kids Running Shoes",
+    brand: "Under Armour",
+    price: 79.99,
+    category: "Shoes",
+    gender: "kids",
+    sport: "Running",
+    ageGroup: "big",
+    image: underArmourKidsRunningBlackTealShoes,
+    imageFit: "contain",
+    imagePadding: 8,
+    isNew: true,
+    rating: 4.8,
+    reviews: 127,
+    colors: ["#161A1E", "#20A8B3", "#D3E42A"],
+    sizes: ["1", "2", "3", "4", "5", "6"],
+    description:
+      "Black Big Kids running shoes with teal gradient panels, lime collar accents, supportive overlays, and a cushioned white sole.",
+  },
+  {
+    id: 474,
+    name: "Gray Blue Little Kids Running Shoes",
+    brand: "Under Armour",
+    price: 64.99,
+    category: "Shoes",
+    gender: "kids",
+    sport: "Running",
+    ageGroup: "little",
+    image: underArmourKidsRunningGrayBlueShoes,
+    imageFit: "contain",
+    imagePadding: 8,
+    isNew: true,
+    rating: 4.8,
+    reviews: 123,
+    colors: ["#7D858B", "#334D85", "#E24E35"],
+    sizes: ["10C", "11C", "12C", "13C", "1", "2", "3"],
+    description:
+      "Gray Little Kids running shoes with blue laces, coral side accents, breathable mesh uppers, and flexible white cushioning.",
+  },
+]
 
-export const saleProducts = products.filter((p) => p.isSale);
-export const featuredProducts = products.filter((p) => p.featured);
-export const newProducts = products.filter((p) => p.isNew);
+export const saleProducts = products.filter((p) => p.isSale)
+export const featuredProducts = products.filter((p) => p.featured)
+export const newProducts = products.filter((p) => p.isNew)
 
 export const sportCategories = [
   {
     id: "running",
     name: "Running",
     icon: "🏃",
-    image: "https://images.unsplash.com/photo-1597892657493-6847b9640bac?w=400&h=300&fit=crop&auto=format",
+    image:
+      "https://images.unsplash.com/photo-1597892657493-6847b9640bac?w=400&h=300&fit=crop&auto=format",
     count: 89,
   },
   {
     id: "basketball",
     name: "Basketball",
     icon: "🏀",
-    image: "https://images.unsplash.com/photo-1546519638-68455410542d?w=400&h=300&fit=crop&auto=format",
+    image:
+      "https://images.unsplash.com/photo-1546519638-68455410542d?w=400&h=300&fit=crop&auto=format",
     count: 56,
   },
   {
     id: "golf",
     name: "Golf",
     icon: "⛳",
-    image: "https://images.unsplash.com/photo-1535131388-e28bc4d9b78d?w=400&h=300&fit=crop&auto=format",
+    image:
+      "https://images.unsplash.com/photo-1535131388-e28bc4d9b78d?w=400&h=300&fit=crop&auto=format",
     count: 38,
   },
   {
     id: "tennis",
     name: "Tennis",
     icon: "🎾",
-    image: "https://images.unsplash.com/photo-1593095948604-54d534571702?w=400&h=300&fit=crop&auto=format",
+    image:
+      "https://images.unsplash.com/photo-1593095948604-54d534571702?w=400&h=300&fit=crop&auto=format",
     count: 44,
   },
   {
     id: "baseball",
     name: "Baseball",
     icon: "⚾",
-    image: "https://images.unsplash.com/photo-1551698618-1dffdf2e5f7c?w=400&h=300&fit=crop&auto=format",
+    image:
+      "https://images.unsplash.com/photo-1551698618-1dffdf2e5f7c?w=400&h=300&fit=crop&auto=format",
     count: 31,
   },
-];
+]
