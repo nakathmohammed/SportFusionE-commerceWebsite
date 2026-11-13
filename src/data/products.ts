@@ -381,6 +381,15 @@ import newBalanceMenRunningNavyLogoTank from "@/imports/new-balance-men-running-
 import newBalanceMenRunningOrangeArmSleeves from "@/imports/new-balance-men-running-orange-arm-sleeves.png"
 import newBalanceMenRunningWhiteBlackCushionShoe from "@/imports/new-balance-men-running-white-black-cushion-shoe.png"
 import newBalanceMenRunningWhiteBlackRockerShoe from "@/imports/new-balance-men-running-white-black-rocker-shoe.png"
+import reebokMenRunningBlackDuffelBag from "@/imports/reebok-men-running-black-duffel-bag.png"
+import reebokMenRunningBlackGraphicTee from "@/imports/reebok-men-running-black-graphic-tee.png"
+import reebokMenRunningBlackTank from "@/imports/reebok-men-running-black-tank.png"
+import reebokMenRunningBlackWaterBottle from "@/imports/reebok-men-running-black-water-bottle.png"
+import reebokMenRunningBlueBlackShoes from "@/imports/reebok-men-running-blue-black-shoes.png"
+import reebokMenRunningBlueShorts from "@/imports/reebok-men-running-blue-shorts.png"
+import reebokMenRunningMulticolorResistanceBands from "@/imports/reebok-men-running-multicolor-resistance-bands.png"
+import reebokMenRunningNavyAquaShoes from "@/imports/reebok-men-running-navy-aqua-shoes.png"
+import reebokMenRunningWhiteRedShoes from "@/imports/reebok-men-running-white-red-shoes.png"
 import reebokKidsRunningBlackPurpleSlipOnShoe from "@/imports/reebok-kids-running-black-purple-slip-on-shoe.png"
 import reebokKidsRunningBlueAnkleSocks from "@/imports/reebok-kids-running-blue-ankle-socks.png"
 import reebokKidsRunningBlueHeadWristbandSet from "@/imports/reebok-kids-running-blue-head-wristband-set.png"
@@ -8261,6 +8270,178 @@ export const products: Product[] = [
     sizes: ["7", "8", "9", "10", "11", "12", "13"],
     description:
       "Black running shoes with white side branding, breathable mesh panels, reflective-style trim, and sculpted white cushioning.",
+  },
+  // Men — Reebok Running
+  {
+    id: 515,
+    name: "Black Running Water Bottle",
+    brand: "Reebok",
+    price: 24.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Running",
+    image: reebokMenRunningBlackWaterBottle,
+    imageFit: "contain",
+    imagePadding: 3,
+    isNew: true,
+    rating: 4.7,
+    reviews: 98,
+    colors: ["#111111", "#FFFFFF"],
+    sizes: ["One Size"],
+    description:
+      "Black running water bottle with a wide cylindrical body, screw-top drinking lid, and an integrated carry loop.",
+  },
+  {
+    id: 516,
+    name: "Multicolor Running Resistance Band Set",
+    brand: "Reebok",
+    price: 19.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Running",
+    image: reebokMenRunningMulticolorResistanceBands,
+    imageFit: "contain",
+    imagePadding: 8,
+    isNew: true,
+    rating: 4.7,
+    reviews: 92,
+    colors: ["#DDF24B", "#DD352A", "#202338"],
+    sizes: ["One Size"],
+    description:
+      "Set of three loop resistance bands in lime, red, and navy for warmups, mobility work, and supporting running sessions.",
+  },
+  {
+    id: 517,
+    name: "Black Running Duffel Bag",
+    brand: "Reebok",
+    price: 49.99,
+    category: "Accessories",
+    gender: "men",
+    sport: "Running",
+    image: reebokMenRunningBlackDuffelBag,
+    imageFit: "contain",
+    imagePadding: 4,
+    isNew: true,
+    rating: 4.8,
+    reviews: 106,
+    colors: ["#111111", "#6D747C"],
+    sizes: ["One Size"],
+    description:
+      "Black running duffel bag with dual carry handles, zippered storage, a front pocket, and gray contrast branding.",
+  },
+  {
+    id: 518,
+    name: "Black Sleeveless Running Tank",
+    brand: "Reebok",
+    price: 29.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Running",
+    image: reebokMenRunningBlackTank,
+    imageFit: "contain",
+    imagePadding: 2,
+    isNew: true,
+    rating: 4.7,
+    reviews: 111,
+    colors: ["#111111", "#FFFFFF"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description:
+      "Black sleeveless running tank with a crew neckline, relaxed athletic shape, and small white chest branding.",
+  },
+  {
+    id: 519,
+    name: "Royal Blue Running Shorts",
+    brand: "Reebok",
+    price: 34.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Running",
+    image: reebokMenRunningBlueShorts,
+    imageFit: "contain",
+    imagePadding: 2,
+    isNew: true,
+    rating: 4.8,
+    reviews: 119,
+    colors: ["#252CB4", "#111111"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description:
+      "Royal blue running shorts with an elastic waistband, side-slit hems, a relaxed athletic cut, and dark contrast branding.",
+  },
+  {
+    id: 520,
+    name: "Black Graphic Running Tee",
+    brand: "Reebok",
+    price: 29.99,
+    category: "Apparel",
+    gender: "men",
+    sport: "Running",
+    image: reebokMenRunningBlackGraphicTee,
+    imageFit: "contain",
+    imagePadding: 2,
+    isNew: true,
+    rating: 4.8,
+    reviews: 124,
+    colors: ["#111111", "#FFFFFF"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description:
+      "Black short-sleeve running tee with a classic crew neckline, straight athletic fit, and bold white front graphic.",
+  },
+  {
+    id: 521,
+    name: "Navy Aqua Cushioned Running Shoes",
+    brand: "Reebok",
+    price: 74.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Running",
+    image: reebokMenRunningNavyAquaShoes,
+    imageFit: "contain",
+    imagePadding: 0,
+    isNew: true,
+    rating: 4.8,
+    reviews: 143,
+    colors: ["#252940", "#A4E2E9", "#FFFFFF"],
+    sizes: ["7", "8", "9", "10", "11", "12", "13"],
+    description:
+      "Navy running shoes with aqua lining and side accents, breathable mesh uppers, lace-up closures, and flexible white cushioning.",
+  },
+  {
+    id: 522,
+    name: "White Red Cushioned Running Shoes",
+    brand: "Reebok",
+    price: 89.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Running",
+    image: reebokMenRunningWhiteRedShoes,
+    imageFit: "contain",
+    imagePadding: 8,
+    isNew: true,
+    rating: 4.8,
+    reviews: 151,
+    colors: ["#F1F2F2", "#E61F2D", "#111111"],
+    sizes: ["7", "8", "9", "10", "11", "12", "13"],
+    description:
+      "White running shoes with red laces and collar lining, black side accents, breathable uppers, and broad white cushioning.",
+  },
+  {
+    id: 523,
+    name: "Blue Black Cushioned Running Shoes",
+    brand: "Reebok",
+    price: 99.99,
+    category: "Shoes",
+    gender: "men",
+    sport: "Running",
+    image: reebokMenRunningBlueBlackShoes,
+    imageFit: "contain",
+    imagePadding: 8,
+    isNew: true,
+    rating: 4.8,
+    reviews: 147,
+    colors: ["#7ED4EE", "#111111", "#FFFFFF"],
+    sizes: ["7", "8", "9", "10", "11", "12", "13"],
+    description:
+      "Light blue running shoes with black graphic accents, breathable mesh uppers, secure lacing, and a layered white cushioned sole.",
   },
 ]
 
