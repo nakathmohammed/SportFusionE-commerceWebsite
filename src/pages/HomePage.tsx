@@ -380,7 +380,9 @@ export default function HomePage({
 
           {/* Search bar */}
           <form
-            className="hero-search"
+            className={`hero-search${
+              searchSuggestions.length > 0 ? " has-suggestions" : ""
+            }`}
             onSubmit={(e) => {
               e.preventDefault()
               if (searchQuery.trim()) onSearchSubmit(searchQuery.trim())

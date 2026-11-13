@@ -42,6 +42,9 @@ export default function SearchSuggestions({
             <strong>{suggestion.label}</strong>
             <small>{suggestion.detail}</small>
           </span>
+          <span className="search-suggestion-arrow" aria-hidden="true">
+            →
+          </span>
         </button>
       ))}
     </div>
