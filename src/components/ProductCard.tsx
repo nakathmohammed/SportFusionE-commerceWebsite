@@ -13,8 +13,14 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
   const [quickAdded, setQuickAdded] = useState(false)
   const { isWishlisted, toggleWishlist } = useWishlist()
   const wishlisted = isWishlisted(product.id)
-  const containedImage = product.imageFit === "contain"
   const saleLabel = getPromotionLabel(product)
+  const imagePadding =
+    product.imagePadding ??
+    (product.category === "Shoes"
+      ? 22
+      : product.category === "Accessories"
+        ? 24
+        : 16)
 
   const discount = product.originalPrice
     ? Math.round(
@@ -62,12 +68,11 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
           style={{
             width: "100%",
             height: "100%",
-            objectFit: containedImage ? "contain" : "cover",
-            padding: containedImage ? (product.imagePadding ?? 24) : 0,
+            objectFit: "contain",
+            objectPosition: "center",
+            padding: imagePadding,
             transition: "transform 0.4s ease",
-            transform: hovered
-              ? `scale(${containedImage ? 1.04 : 1.07})`
-              : "scale(1)",
+            transform: hovered ? "scale(1.04)" : "scale(1)",
           }}
         />
 

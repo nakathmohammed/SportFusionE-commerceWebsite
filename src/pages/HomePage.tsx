@@ -9,6 +9,11 @@ import {
 } from "../data/products"
 import type { Product } from "../data/products"
 import ProductCard from "../components/ProductCard"
+import SearchSuggestions from "../components/SearchSuggestions"
+import {
+  getSearchSuggestions,
+  type SearchSuggestion,
+} from "../utils/productSearch"
 import heroBG from "@/imports/hero_BG.png"
 import nikeShoe from "@/imports/Nike_Hero_shoe.png"
 import adidasShoe from "@/imports/Addidas_Hero_Shoe.png"
@@ -204,6 +209,7 @@ export default function HomePage({
   const [activeBrandFilter, setActiveBrandFilter] = useState("All")
   const [searchQuery, setSearchQuery] = useState("")
   const [heroBannerIdx, setHeroBannerIdx] = useState(0)
+  const searchSuggestions = getSearchSuggestions(searchQuery, products)
   const heroTabs = [
     { label: "Shoes", category: "Shoes" },
     { label: "Clothing", category: "Apparel" },
@@ -265,6 +271,14 @@ export default function HomePage({
     activeBrandFilter === "All"
       ? featuredProducts
       : featuredProducts.filter((p) => p.brand === activeBrandFilter)
+  const selectSearchSuggestion = (suggestion: SearchSuggestion) => {
+    if (suggestion.promotion) {
+      navigate("sale", { promotion: suggestion.promotion })
+    } else {
+      onSearchSubmit(suggestion.query)
+    }
+    setSearchQuery("")
+  }
   const dealTiles = [
     {
       promotion: "summer-sale" as const,
@@ -381,26 +395,34 @@ export default function HomePage({
               transition: "opacity 0.7s ease 0.22s, transform 0.7s ease 0.22s",
             }}
           >
-            <div className="hero-search-field">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ flexShrink: 0 }}
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.35-4.35" />
-              </svg>
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Search for your favourite sportswear..."
+            <div className="search-field-shell">
+              <div className="hero-search-field">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  style={{ flexShrink: 0 }}
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  placeholder="Search for your favourite sportswear..."
+                  aria-label="Search the SportFusion store"
+                  aria-autocomplete="list"
+                />
+              </div>
+              <SearchSuggestions
+                suggestions={searchSuggestions}
+                onSelect={selectSearchSuggestion}
               />
             </div>
             <button className="hero-search-submit" type="submit">

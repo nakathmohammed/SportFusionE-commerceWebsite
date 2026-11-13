@@ -1,6 +1,11 @@
 import { useState, useEffect, useRef } from "react"
-import { brands } from "../data/products"
+import { brands, products } from "../data/products"
+import SearchSuggestions from "./SearchSuggestions"
 import SportFusionLogo from "./SportFusionLogo"
+import {
+  getSearchSuggestions,
+  type SearchSuggestion,
+} from "../utils/productSearch"
 
 type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder"
 
@@ -53,6 +58,7 @@ export default function Header({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [cartBadgeKey, setCartBadgeKey] = useState(0)
   const prevCartCount = useRef(cartCount)
+  const searchSuggestions = getSearchSuggestions(searchQuery, products)
 
   useEffect(() => {
     if (cartCount !== prevCartCount.current) {
@@ -95,25 +101,34 @@ export default function Header({
     }
   }
 
+  const selectSuggestion = (suggestion: SearchSuggestion) => {
+    if (suggestion.promotion) {
+      navigate("sale", { promotion: suggestion.promotion })
+    } else {
+      onSearchSubmit(suggestion.query)
+    }
+    setSearchOpen(false)
+    setSearchQuery("")
+  }
+
   const navLink = (label: string, page: Page) => {
-    const active = currentPage === page || (page === "sports" && Boolean(activeSport))
+    const active =
+      currentPage === page || (page === "sports" && Boolean(activeSport))
     return (
-    <button
-      onClick={() => handleNav(page)}
-      className={`font-kantumruy font-medium text-sm px-1 py-1 transition-colors relative group ${
-        active
-          ? "text-[#7CFC89]"
-          : "text-white hover:text-[#7CFC89]"
-      }`}
-      aria-current={active ? "page" : undefined}
-    >
-      {label}
-      <span
-        className={`absolute bottom-0 left-0 h-0.5 bg-[#35943D] transition-all duration-200 ${
-          active ? "w-full" : "w-0 group-hover:w-full"
+      <button
+        onClick={() => handleNav(page)}
+        className={`font-kantumruy font-medium text-sm px-1 py-1 transition-colors relative group ${
+          active ? "text-[#7CFC89]" : "text-white hover:text-[#7CFC89]"
         }`}
-      />
-    </button>
+        aria-current={active ? "page" : undefined}
+      >
+        {label}
+        <span
+          className={`absolute bottom-0 left-0 h-0.5 bg-[#35943D] transition-all duration-200 ${
+            active ? "w-full" : "w-0 group-hover:w-full"
+          }`}
+        />
+      </button>
     )
   }
 
@@ -123,10 +138,20 @@ export default function Header({
       <div className="announcement-ticker" aria-label="Store announcements">
         <div className="announcement-track">
           {[false, true].map((duplicate) => (
-            <div className="announcement-group" aria-hidden={duplicate || undefined} key={String(duplicate)}>
-              <span><strong>🚀 MEMBERS:</strong> FREE SHIPPING ON ORDERS $50+</span>
-              <span>SHOP <strong>NEW ARRIVALS</strong></span>
-              <span>UP TO <strong>40% OFF</strong> SALE ITEMS</span>
+            <div
+              className="announcement-group"
+              aria-hidden={duplicate || undefined}
+              key={String(duplicate)}
+            >
+              <span>
+                <strong>🚀 MEMBERS:</strong> FREE SHIPPING ON ORDERS $50+
+              </span>
+              <span>
+                SHOP <strong>NEW ARRIVALS</strong>
+              </span>
+              <span>
+                UP TO <strong>40% OFF</strong> SALE ITEMS
+              </span>
             </div>
           ))}
         </div>
@@ -512,9 +537,16 @@ export default function Header({
                   style={{
                     padding: "4px 14px",
                     borderRadius: 20,
-                    border: activeSport === s ? "1px solid #35943D" : "1px solid rgba(255,255,255,0.12)",
-                    background: activeSport === s ? "rgba(53,148,61,0.16)" : "transparent",
-                    color: activeSport === s ? "#7CFC89" : "rgba(255,255,255,0.7)",
+                    border:
+                      activeSport === s
+                        ? "1px solid #35943D"
+                        : "1px solid rgba(255,255,255,0.12)",
+                    background:
+                      activeSport === s
+                        ? "rgba(53,148,61,0.16)"
+                        : "transparent",
+                    color:
+                      activeSport === s ? "#7CFC89" : "rgba(255,255,255,0.7)",
                     fontSize: "0.78rem",
                     fontFamily: "'Kantumruy Pro', sans-serif",
                     cursor: "pointer",
@@ -596,31 +628,49 @@ export default function Header({
             id="header-search-panel"
             className="dropdown-panel header-search-panel"
           >
-            <form
-              onSubmit={handleSearch}
-              className="header-search-form"
-            >
-              <div className="header-search-input">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-                </svg>
-                <input
-                  autoFocus
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search products, brands, sports and categories..."
-                  aria-label="Search the SportFusion store"
+            <form onSubmit={handleSearch} className="header-search-form">
+              <div className="search-field-shell">
+                <div className="header-search-input">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.35-4.35" />
+                  </svg>
+                  <input
+                    autoFocus
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search products, brands, sports and categories..."
+                    aria-label="Search the SportFusion store"
+                    aria-autocomplete="list"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      aria-label="Clear search"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                <SearchSuggestions
+                  suggestions={searchSuggestions}
+                  onSelect={selectSuggestion}
                 />
-                {searchQuery && (
-                  <button type="button" onClick={() => setSearchQuery("")} aria-label="Clear search">
-                    Clear
-                  </button>
-                )}
               </div>
-              <button className="header-search-submit" type="submit">Search</button>
-              <button className="header-search-close" type="button" onClick={() => setSearchOpen(false)} aria-label="Close search">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+              <button className="header-search-submit" type="submit">
+                Search
+              </button>
+              <button
+                className="header-search-close"
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                aria-label="Close search"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
               </button>
             </form>
           </div>
@@ -657,7 +707,11 @@ export default function Header({
                   fontFamily: "'Kantumruy Pro', sans-serif",
                   fontSize: "1rem",
                   fontWeight: 500,
-                  color: currentPage === page || (page === "sports" && Boolean(activeSport)) ? "#7CFC89" : "#fff",
+                  color:
+                    currentPage === page ||
+                    (page === "sports" && Boolean(activeSport))
+                      ? "#7CFC89"
+                      : "#fff",
                   background: "none",
                   cursor: "pointer",
                 }}
