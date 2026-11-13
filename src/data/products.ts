@@ -1,3 +1,9 @@
+import sportBaseball from "@/imports/sport-baseball.jpg"
+import sportBasketball from "@/imports/sport-basketball.png"
+import sportFootball from "@/imports/sport-football.png"
+import sportGolf from "@/imports/sport-golf.png"
+import sportRunning from "@/imports/sport-running.png"
+import sportTennis from "@/imports/sport-tennis.png"
 import adidasAdicolorNavyTennisShorts from "@/imports/adidas-adicolor-navy-tennis-shorts.png"
 import adidasAdicolorRunningTracksuit from "@/imports/adidas-adicolor-running-tracksuit.png"
 import adidasAdizeroCourtPro from "@/imports/adidas-adizero-court-pro.png"
@@ -431,6 +437,8 @@ import underArmourKidsRunningPinkWristband from "@/imports/under-armour-kids-run
 import underArmourKidsRunningWhiteBlueTrainingSet from "@/imports/under-armour-kids-running-white-blue-training-set.png"
 import underArmourKidsRunningWhitePinkTrainingSet from "@/imports/under-armour-kids-running-white-pink-training-set.png"
 
+export type PromotionId = "summer-sale" | "clearance" | "bogo"
+
 export interface Product {
   id: number
   name: string
@@ -447,6 +455,7 @@ export interface Product {
   isNew?: boolean
   isSale?: boolean
   salePercent?: number
+  promotions?: PromotionId[]
   rating: number
   reviews: number
   colors?: string[]
@@ -525,7 +534,7 @@ export const brands: Brand[] = [
   },
 ]
 
-export const products: Product[] = [
+const baseProducts: Product[] = [
   // ── MEN ──────────────────────────────────────────────────────────────────
   // Men — Adidas Tennis
   {
@@ -8646,7 +8655,96 @@ export const products: Product[] = [
   },
 ]
 
-export const saleProducts = products.filter((p) => p.isSale)
+interface PromotionAssignment {
+  promotions: PromotionId[]
+  discountPercent?: number
+}
+
+const promotionAssignments: Record<number, PromotionAssignment> = {
+  // Summer Sale — all six brands, all product types, and Men/Women/Kids.
+  314: { promotions: ["summer-sale"], discountPercent: 25 },
+  512: { promotions: ["summer-sale"], discountPercent: 20 },
+  361: { promotions: ["summer-sale"], discountPercent: 25 },
+  354: { promotions: ["summer-sale"], discountPercent: 30 },
+  367: { promotions: ["summer-sale"], discountPercent: 20 },
+  475: { promotions: ["summer-sale"], discountPercent: 15 },
+
+  // Clearance Event — a separate cross-brand selection.
+  344: { promotions: ["clearance"], discountPercent: 40 },
+  452: { promotions: ["clearance"], discountPercent: 35 },
+  460: { promotions: ["clearance"], discountPercent: 45 },
+  520: { promotions: ["clearance"], discountPercent: 40 },
+  526: { promotions: ["clearance"], discountPercent: 35 },
+  505: { promotions: ["clearance"], discountPercent: 30 },
+
+  // Buy 1 Get 1 Free — price stays unchanged; eligibility is explicit.
+  383: { promotions: ["bogo"] },
+  494: { promotions: ["bogo"] },
+  301: { promotions: ["bogo"] },
+  527: { promotions: ["bogo"] },
+  352: { promotions: ["bogo"] },
+  457: { promotions: ["bogo"] },
+}
+
+export const products: Product[] = baseProducts.map((product) => {
+  const assignment = promotionAssignments[product.id]
+  if (!assignment) return product
+  if (!assignment.discountPercent) {
+    return { ...product, isSale: true, promotions: assignment.promotions }
+  }
+
+  return {
+    ...product,
+    isSale: true,
+    promotions: assignment.promotions,
+    originalPrice: product.price,
+    price: Number(
+      (product.price * (1 - assignment.discountPercent / 100)).toFixed(2),
+    ),
+    salePercent: assignment.discountPercent,
+  }
+})
+
+export const promotionDefinitions: Record<PromotionId, {
+  label: string
+  shortLabel: string
+  description: string
+}> = {
+  "summer-sale": {
+    label: "Summer Sale",
+    shortLabel: "SUMMER SALE",
+    description:
+      "Season-ready savings across selected shoes, apparel, and accessories.",
+  },
+  clearance: {
+    label: "Clearance Event",
+    shortLabel: "CLEARANCE",
+    description:
+      "Final markdowns on a selected cross-brand collection while availability lasts.",
+  },
+  bogo: {
+    label: "Buy 1 Get 1 Free",
+    shortLabel: "BUY 1 GET 1 FREE",
+    description:
+      "Choose from this eligible collection to receive a second eligible item free.",
+  },
+}
+
+export const isSaleProduct = (product: Product) =>
+  Boolean(product.isSale || product.promotions?.length)
+
+export const getPromotionLabel = (product: Product) => {
+  const promotion = product.promotions?.[0]
+  return promotion
+    ? promotionDefinitions[promotion].shortLabel
+    : product.isSale
+      ? "SALE"
+      : null
+}
+
+export const saleProducts = products.filter(isSaleProduct)
+export const promotionProducts = (promotion: PromotionId) =>
+  products.filter((product) => product.promotions?.includes(promotion))
 export const featuredProducts = products.filter((p) => p.featured)
 export const newProducts = products.filter((p) => p.isNew)
 
@@ -8655,40 +8753,42 @@ export const sportCategories = [
     id: "running",
     name: "Running",
     icon: "🏃",
-    image:
-      "https://images.unsplash.com/photo-1597892657493-6847b9640bac?w=400&h=300&fit=crop&auto=format",
-    count: 89,
+    image: sportRunning,
+    count: products.filter((product) => product.sport === "Running").length,
   },
   {
     id: "basketball",
     name: "Basketball",
     icon: "🏀",
-    image:
-      "https://images.unsplash.com/photo-1546519638-68455410542d?w=400&h=300&fit=crop&auto=format",
-    count: 56,
+    image: sportBasketball,
+    count: products.filter((product) => product.sport === "Basketball").length,
   },
   {
     id: "golf",
     name: "Golf",
     icon: "⛳",
-    image:
-      "https://images.unsplash.com/photo-1535131388-e28bc4d9b78d?w=400&h=300&fit=crop&auto=format",
-    count: 38,
+    image: sportGolf,
+    count: products.filter((product) => product.sport === "Golf").length,
   },
   {
     id: "tennis",
     name: "Tennis",
     icon: "🎾",
-    image:
-      "https://images.unsplash.com/photo-1593095948604-54d534571702?w=400&h=300&fit=crop&auto=format",
-    count: 44,
+    image: sportTennis,
+    count: products.filter((product) => product.sport === "Tennis").length,
   },
   {
     id: "baseball",
     name: "Baseball",
     icon: "⚾",
-    image:
-      "https://images.unsplash.com/photo-1551698618-1dffdf2e5f7c?w=400&h=300&fit=crop&auto=format",
-    count: 31,
+    image: sportBaseball,
+    count: products.filter((product) => product.sport === "Baseball").length,
+  },
+  {
+    id: "football",
+    name: "Football",
+    icon: "⚽",
+    image: sportFootball,
+    count: products.filter((product) => product.sport === "Football").length,
   },
 ]

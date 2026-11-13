@@ -1,237 +1,441 @@
-import { useState, useMemo } from "react";
-import { products } from "../data/products";
-import { Product } from "../data/products";
-import ProductCard from "../components/ProductCard";
+import { useMemo, useState } from "react"
+import {
+  promotionDefinitions,
+  saleProducts,
+  type Product,
+  type PromotionId,
+} from "../data/products"
+import ProductCard from "../components/ProductCard"
 
-type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder";
+type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder"
+
+type PromotionSelection = "all" | PromotionId
+type CategorySelection = "all" | "Shoes" | "Apparel" | "Accessories"
 
 interface Props {
-  navigate: (page: Page, opts?: Record<string, unknown>) => void;
-  onProductClick: (product: Product) => void;
-  onAddToCart: (product: Product, size: string) => void;
+  navigate: (page: Page, opts?: Record<string, unknown>) => void
+  onProductClick: (product: Product) => void
+  onAddToCart: (product: Product, size: string) => void
+  initialPromotion?: PromotionId
 }
 
-const TABS = ["All Sale", "Footwear", "Apparel", "Accessories"] as const;
-type Tab = (typeof TABS)[number];
-const PAGE_SIZE = 8;
+const promotionTabs: Array<{
+  id: PromotionSelection
+  label: string
+  eyebrow: string
+}> = [
+  { id: "all", label: "All Sale Products", eyebrow: "Every active offer" },
+  { id: "summer-sale", label: "Summer Sale", eyebrow: "Season-ready savings" },
+  { id: "clearance", label: "Clearance Event", eyebrow: "Final markdowns" },
+  { id: "bogo", label: "Buy 1 Get 1 Free", eyebrow: "Eligible products only" },
+]
 
-export default function SalePage({ navigate: _navigate, onProductClick, onAddToCart }: Props) {
-  const [activeTab, setActiveTab] = useState<Tab>("All Sale");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+const categoryTabs: Array<{ id: CategorySelection label: string }> = [
+  { id: "all", label: "Shop All Sale Products" },
+  { id: "Shoes", label: "Shoes" },
+  { id: "Apparel", label: "Apparel" },
+  { id: "Accessories", label: "Accessories" },
+]
 
-  const allSale = useMemo(() => products.filter((p) => p.isSale), []);
+const sectionOrder: Array<Exclude<CategorySelection, "all">> = [
+  "Shoes",
+  "Apparel",
+  "Accessories",
+]
 
-  const filtered = useMemo(() => {
-    if (activeTab === "All Sale") return allSale;
-    if (activeTab === "Footwear") return allSale.filter((p) => p.category === "Shoes");
-    if (activeTab === "Apparel") return allSale.filter((p) => p.category === "Apparel");
-    return allSale.filter((p) => p.category === "Accessories");
-  }, [activeTab, allSale]);
+const categoryDescriptions: Record<Exclude<CategorySelection, "all">, string> =
+  {
+    Shoes: "Discounted footwear selected across sports, brands, and audiences.",
+    Apparel:
+      "Performance clothing from active Summer, Clearance, and BOGO offers.",
+    Accessories: "Eligible bags, hydration, training, and game-day essentials.",
+  }
 
-  const visible = filtered.slice(0, visibleCount);
-  const hasMore = visibleCount < filtered.length;
+export default function SalePage({
+  navigate,
+  onProductClick,
+  onAddToCart,
+  initialPromotion,
+}: Props) {
+  const [activePromotion, setActivePromotion] = useState<PromotionSelection>(
+    initialPromotion ?? "all",
+  )
+  const [activeCategory, setActiveCategory] = useState<CategorySelection>("all")
 
-  const handleTabChange = (tab: Tab) => {
-    setActiveTab(tab);
-    setVisibleCount(PAGE_SIZE);
-  };
+  const promotionSaleProducts = useMemo(
+    () =>
+      activePromotion === "all"
+        ? saleProducts
+        : saleProducts.filter((product) =>
+            product.promotions?.includes(activePromotion),
+          ),
+    [activePromotion],
+  )
 
-  const categoryCounts: Record<Tab, number> = {
-    "All Sale": allSale.length,
-    Footwear: allSale.filter((p) => p.category === "Shoes").length,
-    Apparel: allSale.filter((p) => p.category === "Apparel").length,
-    Accessories: allSale.filter((p) => p.category === "Accessories").length,
-  };
+  const visibleSections =
+    activeCategory === "all" ? sectionOrder : [activeCategory]
+
+  const activeDefinition =
+    activePromotion === "all"
+      ? {
+          label: "All Sale Products",
+          shortLabel: "SALE",
+          description:
+            "Explore every active SportFusion discount and promotional offer in one place.",
+        }
+      : promotionDefinitions[activePromotion]
+
+  const selectPromotion = (promotion: PromotionSelection) => {
+    setActivePromotion(promotion)
+    setActiveCategory("all")
+    navigate("sale", promotion === "all" ? undefined : { promotion })
+  }
+
+  const categoryCount = (category: CategorySelection) =>
+    category === "all"
+      ? promotionSaleProducts.length
+      : promotionSaleProducts.filter((product) => product.category === category)
+          .length
 
   return (
-    <div className="animate-page-in" style={{ background: "#000" }}>
-      {/* Hero */}
-      <div
+    <div
+      className="animate-page-in"
+      style={{ background: "#000", minHeight: "100vh" }}
+    >
+      <section
         style={{
           position: "relative",
-          padding: "72px 24px 60px",
-          background: "linear-gradient(135deg, #1a0003 0%, #000 40%, #0d1a0d 100%)",
-          borderBottom: "1px solid rgba(53,148,61,0.15)",
-          textAlign: "center",
           overflow: "hidden",
+          padding: "72px 24px 64px",
+          textAlign: "center",
+          background:
+            activePromotion === "bogo"
+              ? "radial-gradient(circle at 50% 0%, rgba(0,240,255,0.16), transparent 42%), linear-gradient(135deg, #06191d, #000 54%, #091516)"
+              : "radial-gradient(circle at 50% 0%, rgba(227,24,55,0.18), transparent 42%), linear-gradient(135deg, #190307, #000 54%, #071517)",
+          borderBottom: "1px solid rgba(0,240,255,0.18)",
         }}
       >
         <div
+          aria-hidden="true"
           style={{
             position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            fontFamily: "'Anton', sans-serif",
-            fontSize: "clamp(8rem, 20vw, 18rem)",
-            color: "rgba(227,24,55,0.05)",
-            letterSpacing: "0.02em",
-            userSelect: "none",
-            lineHeight: 1,
-            whiteSpace: "nowrap",
+            inset: 0,
+            backgroundImage:
+              "linear-gradient(rgba(0,240,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,0.035) 1px, transparent 1px)",
+            backgroundSize: "42px 42px",
+            maskImage:
+              "linear-gradient(to bottom, rgba(0,0,0,0.9), transparent)",
+          }}
+        />
+        <div
+          style={{
+            position: "relative",
+            zIndex: 1,
+            maxWidth: 900,
+            margin: "0 auto",
           }}
         >
-          SALE
-        </div>
-        <div style={{ position: "relative", zIndex: 1 }}>
           <span
             style={{
               display: "inline-block",
-              background: "linear-gradient(135deg, #E31837, #FF4757)",
-              borderRadius: 4,
-              padding: "4px 16px",
+              padding: "5px 15px",
+              marginBottom: 18,
+              borderRadius: 999,
+              border: "1px solid rgba(0,240,255,0.35)",
+              background: "rgba(0,240,255,0.09)",
+              color: "#00F0FF",
               fontFamily: "'Kantumruy Pro', sans-serif",
-              fontSize: "0.72rem",
-              letterSpacing: "0.2em",
-              color: "#fff",
+              fontSize: "0.7rem",
+              fontWeight: 700,
+              letterSpacing: "0.18em",
               textTransform: "uppercase",
-              marginBottom: 16,
             }}
           >
-            Limited Time Offers
+            {activeDefinition.shortLabel}
           </span>
           <h1
             style={{
+              margin: 0,
+              color: "#fff",
               fontFamily: "'Anton', sans-serif",
               fontSize: "clamp(3rem, 8vw, 6rem)",
-              color: "#fff",
+              lineHeight: 0.95,
               letterSpacing: "0.02em",
-              marginBottom: 8,
-              lineHeight: 1,
+              textTransform: "uppercase",
             }}
           >
-            SEASON{" "}
-            <span style={{ color: "#E31837", textShadow: "0 0 30px rgba(227,24,55,0.4)" }}>SALE</span>
+            {activeDefinition.label}
           </h1>
           <p
             style={{
+              maxWidth: 660,
+              margin: "18px auto 0",
+              color: "rgba(255,255,255,0.66)",
               fontFamily: "'Crimson Text', serif",
+              fontSize: "clamp(1.05rem, 2.5vw, 1.35rem)",
               fontStyle: "italic",
-              fontSize: "1.3rem",
-              color: "rgba(255,255,255,0.65)",
-              marginBottom: 24,
+              lineHeight: 1.5,
             }}
           >
-            Up to 50% off across all top brands.
+            {activeDefinition.description}
           </p>
-          <div style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-            {[
-              { label: "Up to 50% OFF", sub: "Footwear" },
-              { label: "Up to 40% OFF", sub: "Apparel" },
-              { label: "Buy 1 Get 1", sub: "Selected Items" },
-            ].map((deal) => (
-              <div
-                key={deal.label}
-                style={{
-                  padding: "14px 24px",
-                  border: "1px solid rgba(227,24,55,0.3)",
-                  borderRadius: 8,
-                  background: "rgba(227,24,55,0.08)",
-                  textAlign: "center",
-                }}
-              >
-                <div style={{ fontFamily: "'Anton', sans-serif", fontSize: "1.1rem", color: "#E31837", letterSpacing: "0.04em" }}>
-                  {deal.label}
-                </div>
-                <div style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", color: "rgba(255,255,255,0.5)", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                  {deal.sub}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Filter tabs */}
-      <div style={{ padding: "16px 24px", borderBottom: "1px solid rgba(255,255,255,0.06)", background: "#080808" }}>
-        <div style={{ maxWidth: 1400, margin: "0 auto", display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            {TABS.map((tab) => {
-              const active = activeTab === tab;
-              return (
-                <button
-                  key={tab}
-                  onClick={() => handleTabChange(tab)}
-                  style={{
-                    padding: "7px 18px",
-                    borderRadius: 4,
-                    border: active ? "1px solid #E31837" : "1px solid rgba(255,255,255,0.12)",
-                    background: active ? "rgba(227,24,55,0.1)" : "transparent",
-                    color: active ? "#E31837" : "rgba(255,255,255,0.6)",
-                    fontFamily: "'Kantumruy Pro', sans-serif",
-                    fontSize: "0.82rem",
-                    cursor: "pointer",
-                    transition: "all 0.2s",
-                  }}
-                >
-                  {tab}
-                  <span style={{ marginLeft: 6, fontSize: "0.72rem", color: active ? "rgba(227,24,55,0.7)" : "rgba(255,255,255,0.35)" }}>
-                    ({categoryCounts[tab]})
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <span style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.82rem", color: "rgba(255,255,255,0.4)" }}>
-            Showing {visible.length} of {filtered.length} items
-          </span>
-        </div>
-      </div>
-
-      {/* Products grid */}
-      <section style={{ padding: "40px 24px 80px" }}>
-        <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          {visible.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "80px 0", color: "rgba(255,255,255,0.4)", fontFamily: "'Kantumruy Pro', sans-serif" }}>
-              No sale items in this category right now.
-            </div>
-          ) : (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 20 }}>
-              {visible.map((product) => (
-                <ProductCard key={product.id} product={product} onClick={onProductClick} onAddToCart={onAddToCart} />
-              ))}
-            </div>
-          )}
-
-          {hasMore && (
-            <div style={{ textAlign: "center", marginTop: 40 }}>
-              <button
-                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-                style={{
-                  background: "transparent",
-                  border: "2px solid rgba(53,148,61,0.5)",
-                  borderRadius: 6,
-                  padding: "14px 48px",
-                  color: "#7CFC89",
-                  fontFamily: "'Kantumruy Pro', sans-serif",
-                  fontWeight: 600,
-                  fontSize: "0.9rem",
-                  cursor: "pointer",
-                  transition: "all 0.2s",
-                  letterSpacing: "0.06em",
-                }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#35943D"; (e.currentTarget as HTMLElement).style.color = "#fff"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; (e.currentTarget as HTMLElement).style.color = "#7CFC89"; }}
-              >
-                LOAD MORE ({filtered.length - visibleCount} remaining)
-              </button>
-            </div>
+          {activePromotion === "bogo" && (
+            <p
+              style={{
+                maxWidth: 700,
+                margin: "16px auto 0",
+                padding: "12px 16px",
+                borderRadius: 8,
+                background: "rgba(0,240,255,0.08)",
+                color: "rgba(255,255,255,0.78)",
+                fontFamily: "'Kantumruy Pro', sans-serif",
+                fontSize: "0.82rem",
+                lineHeight: 1.5,
+              }}
+            >
+              Buy one eligible product from this collection and receive a second
+              eligible product free. BOGO products retain their regular
+              displayed price.
+            </p>
           )}
         </div>
       </section>
 
-      {/* Urgency banner */}
-      <div
+      <section
+        aria-label="Promotion selector"
         style={{
-          background: "linear-gradient(90deg, #8B0000, #E31837, #8B0000)",
-          padding: "16px 24px",
-          textAlign: "center",
+          padding: "22px 24px",
+          borderBottom: "1px solid rgba(255,255,255,0.07)",
+          background: "#070909",
         }}
       >
-        <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.9rem", color: "#fff", letterSpacing: "0.08em" }}>
-          SALE ENDS SOON — Don't miss out on these exclusive deals!
-        </p>
+        <div
+          style={{
+            maxWidth: 1400,
+            margin: "0 auto",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+            gap: 10,
+          }}
+        >
+          {promotionTabs.map((promotion) => {
+            const active = promotion.id === activePromotion
+            const count =
+              promotion.id === "all"
+                ? saleProducts.length
+                : saleProducts.filter((product) =>
+                    product.promotions?.includes(promotion.id),
+                  ).length
+            return (
+              <button
+                key={promotion.id}
+                type="button"
+                onClick={() => selectPromotion(promotion.id)}
+                aria-pressed={active}
+                style={{
+                  padding: "15px 16px",
+                  borderRadius: 8,
+                  border: active
+                    ? "1px solid rgba(0,240,255,0.7)"
+                    : "1px solid rgba(255,255,255,0.1)",
+                  background: active
+                    ? "linear-gradient(135deg, rgba(0,240,255,0.15), rgba(0,240,255,0.05))"
+                    : "rgba(255,255,255,0.025)",
+                  color: active ? "#fff" : "rgba(255,255,255,0.68)",
+                  cursor: "pointer",
+                  textAlign: "left",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                <span
+                  style={{
+                    display: "block",
+                    marginBottom: 3,
+                    fontFamily: "'Anton', sans-serif",
+                    fontSize: "0.98rem",
+                    letterSpacing: "0.04em",
+                  }}
+                >
+                  {promotion.label}
+                  <span
+                    style={{
+                      marginLeft: 7,
+                      color: "#00F0FF",
+                      fontFamily: "'Kantumruy Pro', sans-serif",
+                      fontSize: "0.7rem",
+                    }}
+                  >
+                    {count}
+                  </span>
+                </span>
+                <span
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.7rem",
+                    color: "rgba(255,255,255,0.42)",
+                  }}
+                >
+                  {promotion.eyebrow}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </section>
+
+      <section
+        style={{
+          padding: "18px 24px",
+          borderBottom: "1px solid rgba(255,255,255,0.06)",
+          background: "#050505",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: 1400,
+            margin: "0 auto",
+            display: "flex",
+            gap: 8,
+            flexWrap: "wrap",
+          }}
+        >
+          {categoryTabs.map((category) => {
+            const active = category.id === activeCategory
+            return (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => setActiveCategory(category.id)}
+                aria-pressed={active}
+                style={{
+                  padding: "8px 16px",
+                  borderRadius: 999,
+                  border: active
+                    ? "1px solid #E31837"
+                    : "1px solid rgba(255,255,255,0.12)",
+                  background: active ? "rgba(227,24,55,0.12)" : "transparent",
+                  color: active ? "#FF5268" : "rgba(255,255,255,0.62)",
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.78rem",
+                  cursor: "pointer",
+                }}
+              >
+                {category.label} ({categoryCount(category.id)})
+              </button>
+            )
+          })}
+        </div>
+      </section>
+
+      <div style={{ padding: "42px 24px 84px" }}>
+        <div style={{ maxWidth: 1400, margin: "0 auto" }}>
+          {visibleSections.map((category) => {
+            const sectionProducts = promotionSaleProducts.filter(
+              (product) => product.category === category,
+            )
+            return (
+              <section
+                key={category}
+                aria-labelledby={`sale-${category.toLowerCase()}`}
+                style={{ marginBottom: 56 }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-end",
+                    justifyContent: "space-between",
+                    gap: 16,
+                    marginBottom: 22,
+                  }}
+                >
+                  <div>
+                    <p
+                      style={{
+                        marginBottom: 5,
+                        color: "#00F0FF",
+                        fontFamily: "'Kantumruy Pro', sans-serif",
+                        fontSize: "0.67rem",
+                        letterSpacing: "0.18em",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {activeDefinition.label}
+                    </p>
+                    <h2
+                      id={`sale-${category.toLowerCase()}`}
+                      style={{
+                        color: "#fff",
+                        fontFamily: "'Anton', sans-serif",
+                        fontSize: "clamp(1.8rem, 4vw, 2.5rem)",
+                        letterSpacing: "0.04em",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {category}
+                    </h2>
+                    <p
+                      style={{
+                        marginTop: 5,
+                        color: "rgba(255,255,255,0.45)",
+                        fontFamily: "'Kantumruy Pro', sans-serif",
+                        fontSize: "0.78rem",
+                      }}
+                    >
+                      {categoryDescriptions[category]}
+                    </p>
+                  </div>
+                  <span
+                    style={{
+                      color: "rgba(255,255,255,0.38)",
+                      fontFamily: "'Kantumruy Pro', sans-serif",
+                      fontSize: "0.76rem",
+                    }}
+                  >
+                    {sectionProducts.length}{" "}
+                    {sectionProducts.length === 1 ? "product" : "products"}
+                  </span>
+                </div>
+
+                {sectionProducts.length ? (
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns:
+                        "repeat(auto-fill, minmax(220px, 1fr))",
+                      gap: 20,
+                    }}
+                  >
+                    {sectionProducts.map((product) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        onClick={onProductClick}
+                        onAddToCart={onAddToCart}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div
+                    style={{
+                      padding: "42px 24px",
+                      borderRadius: 10,
+                      border: "1px dashed rgba(0,240,255,0.2)",
+                      background: "rgba(0,240,255,0.035)",
+                      color: "rgba(255,255,255,0.45)",
+                      textAlign: "center",
+                      fontFamily: "'Kantumruy Pro', sans-serif",
+                      fontSize: "0.86rem",
+                    }}
+                  >
+                    No eligible {category.toLowerCase()} are assigned to this
+                    promotion.
+                  </div>
+                )}
+              </section>
+            )
+          })}
+        </div>
       </div>
     </div>
-  );
+  )
 }

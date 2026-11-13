@@ -1,52 +1,116 @@
-import { useState, useEffect, useRef } from "react";
-import { useScrollReveal } from "../hooks/useScrollReveal";
-import { products, featuredProducts, saleProducts, sportCategories } from "../data/products";
-import type { Product } from "../data/products";
-import ProductCard from "../components/ProductCard";
-import heroBG from "@/imports/hero_BG.png";
-import nikeShoe from "@/imports/Nike_Hero_shoe.png";
-import adidasShoe from "@/imports/Addidas_Hero_Shoe.png";
-import pumaShirt from "@/imports/Puma_Hero_T_Shirt.png";
-import uaShirt from "@/imports/Under_Armour_Hero_Tshirt.png";
-import reebokShoe from "@/imports/Rebock_Hero_Shoe.png";
-import nikeLogo from "@/imports/Nike_logo-removebg-preview.png";
-import adidasLogo from "@/imports/Adidas_Hero_Logo.png";
-import pumaLogo from "@/imports/Puma_logo-removebg-preview.png";
-import uaLogo from "@/imports/Under_Armour_logo-removebg-preview.png";
-import reebokLogo from "@/imports/Rebock_logo-removebg-preview.png";
-import newBalanceLogo from "@/imports/New_Balance_logo.svg";
+import { useState, useEffect, useRef } from "react"
+import { useScrollReveal } from "../hooks/useScrollReveal"
+import {
+  products,
+  featuredProducts,
+  promotionProducts,
+  saleProducts,
+  sportCategories,
+} from "../data/products"
+import type { Product } from "../data/products"
+import ProductCard from "../components/ProductCard"
+import heroBG from "@/imports/hero_BG.png"
+import nikeShoe from "@/imports/Nike_Hero_shoe.png"
+import adidasShoe from "@/imports/Addidas_Hero_Shoe.png"
+import pumaShirt from "@/imports/Puma_Hero_T_Shirt.png"
+import uaShirt from "@/imports/Under_Armour_Hero_Tshirt.png"
+import reebokShoe from "@/imports/Rebock_Hero_Shoe.png"
+import nikeLogo from "@/imports/Nike_logo-removebg-preview.png"
+import adidasLogo from "@/imports/Adidas_Hero_Logo.png"
+import pumaLogo from "@/imports/Puma_logo-removebg-preview.png"
+import uaLogo from "@/imports/Under_Armour_logo-removebg-preview.png"
+import reebokLogo from "@/imports/Rebock_logo-removebg-preview.png"
+import newBalanceLogo from "@/imports/New_Balance_logo.svg"
 
-type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder";
+type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder"
 
 interface Props {
-  navigate: (page: Page, opts?: Record<string, unknown>) => void;
-  onProductClick: (product: Product) => void;
-  onAddToCart: (product: Product, size: string) => void;
-  onSearchSubmit: (query: string) => void;
-  heroReady?: boolean;
+  navigate: (page: Page, opts?: Record<string, unknown>) => void
+  onProductClick: (product: Product) => void
+  onAddToCart: (product: Product, size: string) => void
+  onSearchSubmit: (query: string) => void
+  heroReady?: boolean
 }
 
 const brandLogos = [
-  { name: "Nike", img: null as string | null, style: { fontFamily: "'Anton', sans-serif", fontSize: "1.4rem", fontStyle: "italic", letterSpacing: "0.05em" } },
-  { name: "adidas", img: null as string | null, style: { fontFamily: "'Anton', sans-serif", fontSize: "1.3rem", letterSpacing: "0.05em" } },
-  { name: "PUMA", img: null as string | null, style: { fontFamily: "'Anton', sans-serif", fontSize: "1.4rem", letterSpacing: "0.12em" } },
-  { name: "UNDER ARMOUR", img: null as string | null, style: { fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.78rem", letterSpacing: "0.15em", fontWeight: 700 } },
-  { name: "Reebok", img: null as string | null, style: { fontFamily: "'Anton', sans-serif", fontSize: "1.3rem", fontStyle: "italic", letterSpacing: "0.04em" } },
-];
+  {
+    name: "Nike",
+    img: null as string | null,
+    style: {
+      fontFamily: "'Anton', sans-serif",
+      fontSize: "1.4rem",
+      fontStyle: "italic",
+      letterSpacing: "0.05em",
+    },
+  },
+  {
+    name: "adidas",
+    img: null as string | null,
+    style: {
+      fontFamily: "'Anton', sans-serif",
+      fontSize: "1.3rem",
+      letterSpacing: "0.05em",
+    },
+  },
+  {
+    name: "PUMA",
+    img: null as string | null,
+    style: {
+      fontFamily: "'Anton', sans-serif",
+      fontSize: "1.4rem",
+      letterSpacing: "0.12em",
+    },
+  },
+  {
+    name: "UNDER ARMOUR",
+    img: null as string | null,
+    style: {
+      fontFamily: "'Kantumruy Pro', sans-serif",
+      fontSize: "0.78rem",
+      letterSpacing: "0.15em",
+      fontWeight: 700,
+    },
+  },
+  {
+    name: "Reebok",
+    img: null as string | null,
+    style: {
+      fontFamily: "'Anton', sans-serif",
+      fontSize: "1.3rem",
+      fontStyle: "italic",
+      letterSpacing: "0.04em",
+    },
+  },
+]
 
 const topBrandLogos = [
   { name: "Adidas", img: adidasLogo, className: "top-brand-logo-adidas" },
   { name: "Puma", img: pumaLogo, className: "top-brand-logo-puma" },
   { name: "Under Armour", img: uaLogo, className: "top-brand-logo-ua" },
   { name: "Reebok", img: reebokLogo, className: "top-brand-logo-reebok" },
-  { name: "New Balance", img: newBalanceLogo, className: "top-brand-logo-new-balance" },
-] as const;
+  {
+    name: "New Balance",
+    img: newBalanceLogo,
+    className: "top-brand-logo-new-balance",
+  },
+] as const
 
 const whyChoose = [
   {
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7CFC89" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" />
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#7CFC89"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <path d="M16 10a4 4 0 0 1-8 0" />
       </svg>
     ),
     title: "Top Brands & Authentic",
@@ -54,8 +118,20 @@ const whyChoose = [
   },
   {
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7CFC89" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="1" y="3" width="15" height="13" /><polygon points="16 8 20 8 23 11 23 16 16 16 16 8" /><circle cx="5.5" cy="18.5" r="2.5" /><circle cx="18.5" cy="18.5" r="2.5" />
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#7CFC89"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect x="1" y="3" width="15" height="13" />
+        <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+        <circle cx="5.5" cy="18.5" r="2.5" />
+        <circle cx="18.5" cy="18.5" r="2.5" />
       </svg>
     ),
     title: "Fast Shipping",
@@ -63,8 +139,18 @@ const whyChoose = [
   },
   {
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7CFC89" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#7CFC89"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <polyline points="23 4 23 10 17 10" />
+        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
       </svg>
     ),
     title: "Easy Returns",
@@ -72,7 +158,16 @@ const whyChoose = [
   },
   {
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7CFC89" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#7CFC89"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18l3-.06a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.93a16 16 0 0 0 6.1 6.1l1.88-1.88a2 2 0 0 1 2.1-.45c.907.34 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
       </svg>
     ),
@@ -81,33 +176,55 @@ const whyChoose = [
   },
   {
     icon: (
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7CFC89" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="28"
+        height="28"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#7CFC89"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
       </svg>
     ),
     title: "Exclusive Deals",
     desc: "Members-only discounts, early sale access and VIP rewards on every purchase.",
   },
-];
+]
 
-export default function HomePage({ navigate, onProductClick, onAddToCart, onSearchSubmit, heroReady = true }: Props) {
-  const [activeBrandFilter, setActiveBrandFilter] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [heroBannerIdx, setHeroBannerIdx] = useState(0);
+export default function HomePage({
+  navigate,
+  onProductClick,
+  onAddToCart,
+  onSearchSubmit,
+  heroReady = true,
+}: Props) {
+  const [activeBrandFilter, setActiveBrandFilter] = useState("All")
+  const [searchQuery, setSearchQuery] = useState("")
+  const [heroBannerIdx, setHeroBannerIdx] = useState(0)
   const heroTabs = [
     { label: "Shoes", category: "Shoes" },
     { label: "Clothing", category: "Apparel" },
     { label: "Accessories", category: "Accessories" },
-  ];
-  const brandFilters = ["All", "Nike", "Adidas", "Puma", "Under Armour", "Reebok"];
+  ]
+  const brandFilters = [
+    "All",
+    "Nike",
+    "Adidas",
+    "Puma",
+    "Under Armour",
+    "Reebok",
+  ]
 
-  const brandsReveal = useScrollReveal();
-  const featuredReveal = useScrollReveal();
-  const sportsReveal = useScrollReveal();
-  const dealsReveal = useScrollReveal();
-  const whyReveal = useScrollReveal();
-  const newArrivalsReveal = useScrollReveal();
-  const carouselRef = useRef<HTMLDivElement>(null);
+  const brandsReveal = useScrollReveal()
+  const featuredReveal = useScrollReveal()
+  const sportsReveal = useScrollReveal()
+  const dealsReveal = useScrollReveal()
+  const whyReveal = useScrollReveal()
+  const newArrivalsReveal = useScrollReveal()
+  const carouselRef = useRef<HTMLDivElement>(null)
 
   const heroBanners = [
     {
@@ -134,17 +251,43 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
       page: "men" as Page,
       overlay: "rgba(0,0,0,0.55)",
     },
-  ];
+  ]
 
   useEffect(() => {
-    const timer = setInterval(() => setHeroBannerIdx((i) => (i + 1) % heroBanners.length), 5000);
-    return () => clearInterval(timer);
-  }, []);
+    const timer = setInterval(
+      () => setHeroBannerIdx((i) => (i + 1) % heroBanners.length),
+      5000,
+    )
+    return () => clearInterval(timer)
+  }, [])
 
   const filteredFeatured =
     activeBrandFilter === "All"
       ? featuredProducts
-      : featuredProducts.filter((p) => p.brand === activeBrandFilter);
+      : featuredProducts.filter((p) => p.brand === activeBrandFilter)
+  const dealTiles = [
+    {
+      promotion: "summer-sale" as const,
+      label: "SUMMER SALE",
+      sub: "SEASON-READY SAVINGS",
+      bg: "linear-gradient(135deg, #07555c 0%, #06272b 100%)",
+      img: promotionProducts("summer-sale")[0]?.image,
+    },
+    {
+      promotion: "clearance" as const,
+      label: "CLEARANCE EVENT",
+      sub: "FINAL MARKDOWNS",
+      bg: "linear-gradient(135deg, #4e0e19 0%, #21060b 100%)",
+      img: promotionProducts("clearance")[0]?.image,
+    },
+    {
+      promotion: "bogo" as const,
+      label: "BUY 1 GET 1 FREE",
+      sub: "ELIGIBLE PRODUCTS",
+      bg: "linear-gradient(135deg, #17492c 0%, #071c11 100%)",
+      img: promotionProducts("bogo")[0]?.image,
+    },
+  ]
 
   return (
     <div className="animate-page-in" style={{ background: "#000" }}>
@@ -164,13 +307,19 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
           <img
             src={heroBG}
             alt="SportFusion hero stadium"
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 40%" }}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center 40%",
+            }}
           />
           <div
             style={{
               position: "absolute",
               inset: 0,
-              background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 35%, rgba(0,0,0,0.7) 80%, rgba(0,0,0,0.92) 100%)",
+              background:
+                "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 35%, rgba(0,0,0,0.7) 80%, rgba(0,0,0,0.92) 100%)",
             }}
           />
         </div>
@@ -205,7 +354,12 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
             }}
           >
             <span style={{ color: "#fff" }}>Fuel Your Game. </span>
-            <span style={{ color: "#7CFC89", textShadow: "0 0 40px rgba(124,252,137,0.4)" }}>
+            <span
+              style={{
+                color: "#7CFC89",
+                textShadow: "0 0 40px rgba(124,252,137,0.4)",
+              }}
+            >
               Own the Brand
             </span>
           </h1>
@@ -214,8 +368,8 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
           <form
             className="hero-search"
             onSubmit={(e) => {
-              e.preventDefault();
-              if (searchQuery.trim()) onSearchSubmit(searchQuery.trim());
+              e.preventDefault()
+              if (searchQuery.trim()) onSearchSubmit(searchQuery.trim())
             }}
             style={{
               display: "flex",
@@ -228,8 +382,19 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
             }}
           >
             <div className="hero-search-field">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ flexShrink: 0 }}
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
               </svg>
               <input
                 type="text"
@@ -238,18 +403,50 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                 placeholder="Search for your favourite sportswear..."
               />
             </div>
-            <button className="hero-search-submit" type="submit">Search</button>
+            <button className="hero-search-submit" type="submit">
+              Search
+            </button>
           </form>
 
           {/* ── BRAND LEADERBOARD ── */}
           <div className="hero-showcase">
             <div className="hero-brand-row">
               {([
-                { className: "hero-brand-nike", brand: "Nike", logo: nikeLogo, logoAlt: "Nike", delay: 0.38 },
-                { className: "hero-brand-adidas", brand: "Adidas", logo: adidasLogo, logoAlt: "Adidas", delay: 0.50 },
-                { className: "hero-brand-puma", brand: "Puma", logo: pumaLogo, logoAlt: "Puma", delay: 0.62 },
-                { className: "hero-brand-ua", brand: "Under Armour", logo: uaLogo, logoAlt: "Under Armour", delay: 0.74 },
-                { className: "hero-brand-reebok", brand: "Reebok", logo: reebokLogo, logoAlt: "Reebok", delay: 0.86 },
+                {
+                  className: "hero-brand-nike",
+                  brand: "Nike",
+                  logo: nikeLogo,
+                  logoAlt: "Nike",
+                  delay: 0.38,
+                },
+                {
+                  className: "hero-brand-adidas",
+                  brand: "Adidas",
+                  logo: adidasLogo,
+                  logoAlt: "Adidas",
+                  delay: 0.5,
+                },
+                {
+                  className: "hero-brand-puma",
+                  brand: "Puma",
+                  logo: pumaLogo,
+                  logoAlt: "Puma",
+                  delay: 0.62,
+                },
+                {
+                  className: "hero-brand-ua",
+                  brand: "Under Armour",
+                  logo: uaLogo,
+                  logoAlt: "Under Armour",
+                  delay: 0.74,
+                },
+                {
+                  className: "hero-brand-reebok",
+                  brand: "Reebok",
+                  logo: reebokLogo,
+                  logoAlt: "Reebok",
+                  delay: 0.86,
+                },
               ] as const).map((brand) => (
                 <button
                   type="button"
@@ -270,11 +467,41 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
 
             <div className="hero-product-stage">
               {([
-                { className: "hero-product-nike", brand: "Nike", img: nikeShoe, imgAlt: "Nike Hero shoe", delay: 0.46 },
-                { className: "hero-product-adidas", brand: "Adidas", img: adidasShoe, imgAlt: "Adidas Hero shoe", delay: 0.58 },
-                { className: "hero-product-puma", brand: "Puma", img: pumaShirt, imgAlt: "Puma Hero T-shirt", delay: 0.70 },
-                { className: "hero-product-ua", brand: "Under Armour", img: uaShirt, imgAlt: "Under Armour Hero T-shirt", delay: 0.82 },
-                { className: "hero-product-reebok", brand: "Reebok", img: reebokShoe, imgAlt: "Reebok Hero shoe", delay: 0.94 },
+                {
+                  className: "hero-product-nike",
+                  brand: "Nike",
+                  img: nikeShoe,
+                  imgAlt: "Nike Hero shoe",
+                  delay: 0.46,
+                },
+                {
+                  className: "hero-product-adidas",
+                  brand: "Adidas",
+                  img: adidasShoe,
+                  imgAlt: "Adidas Hero shoe",
+                  delay: 0.58,
+                },
+                {
+                  className: "hero-product-puma",
+                  brand: "Puma",
+                  img: pumaShirt,
+                  imgAlt: "Puma Hero T-shirt",
+                  delay: 0.7,
+                },
+                {
+                  className: "hero-product-ua",
+                  brand: "Under Armour",
+                  img: uaShirt,
+                  imgAlt: "Under Armour Hero T-shirt",
+                  delay: 0.82,
+                },
+                {
+                  className: "hero-product-reebok",
+                  brand: "Reebok",
+                  img: reebokShoe,
+                  imgAlt: "Reebok Hero shoe",
+                  delay: 0.94,
+                },
               ] as const).map((product) => (
                 <button
                   type="button"
@@ -297,7 +524,12 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
           {/* Explore tagline */}
           <p
             style={{
-              fontFamily: "'Anton', sans-serif", fontSize: "1.15rem", color: "#fff", fontStyle: "italic", marginBottom: 14, letterSpacing: "0.02em",
+              fontFamily: "'Anton', sans-serif",
+              fontSize: "1.15rem",
+              color: "#fff",
+              fontStyle: "italic",
+              marginBottom: 14,
+              letterSpacing: "0.02em",
               opacity: heroReady ? 1 : 0,
               transform: heroReady ? "translateY(0)" : "translateY(20px)",
               transition: "opacity 0.6s ease 1.0s, transform 0.6s ease 1.0s",
@@ -309,7 +541,10 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
           {/* Category tabs — each navigates to listing filtered by category */}
           <div
             style={{
-              display: "flex", justifyContent: "center", gap: 10, marginBottom: 24,
+              display: "flex",
+              justifyContent: "center",
+              gap: 10,
+              marginBottom: 24,
               opacity: heroReady ? 1 : 0,
               transform: heroReady ? "translateY(0)" : "translateY(18px)",
               transition: "opacity 0.6s ease 1.15s, transform 0.6s ease 1.15s",
@@ -334,23 +569,28 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                     transition: "background 0.2s",
                     backdropFilter: "blur(4px)",
                   }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.22)"; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(0,0,0,0.45)"; }}
+                  onMouseEnter={(e) => {
+                    ;(e.currentTarget as HTMLElement).style.background =
+                      "rgba(255,255,255,0.22)"
+                  }}
+                  onMouseLeave={(e) => {
+                    ;(e.currentTarget as HTMLElement).style.background =
+                      "rgba(0,0,0,0.45)"
+                  }}
                 >
                   {label}
                 </button>
-              );
+              )
             })}
           </div>
-
         </div>
-
       </section>
 
       {/* ── TAGLINE BAND ── */}
       <div
         style={{
-          background: "linear-gradient(90deg, #254A2B 0%, #35943D 50%, #254A2B 100%)",
+          background:
+            "linear-gradient(90deg, #254A2B 0%, #35943D 50%, #254A2B 100%)",
           padding: "18px 24px",
           textAlign: "center",
         }}
@@ -364,18 +604,51 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
           }}
         >
           ONE FUSION, ENDLESS MOTION.{" "}
-          <span style={{ color: "#C4F2B6", fontSize: "0.7em", letterSpacing: "0.08em", fontFamily: "'Kantumruy Pro', sans-serif", fontWeight: 400, fontStyle: "italic" }}>
+          <span
+            style={{
+              color: "#C4F2B6",
+              fontSize: "0.7em",
+              letterSpacing: "0.08em",
+              fontFamily: "'Kantumruy Pro', sans-serif",
+              fontWeight: 400,
+              fontStyle: "italic",
+            }}
+          >
             All Your Favourite Brands In One Place
           </span>
         </p>
       </div>
 
       {/* ── TOP BRANDS ROW ── */}
-      <section ref={brandsReveal.ref} style={{ padding: "60px 24px 48px", opacity: brandsReveal.revealed ? 1 : 0, transform: brandsReveal.revealed ? "none" : "translateY(32px)", transition: "opacity 0.6s ease, transform 0.6s ease" }}>
+      <section
+        ref={brandsReveal.ref}
+        style={{
+          padding: "60px 24px 48px",
+          opacity: brandsReveal.revealed ? 1 : 0,
+          transform: brandsReveal.revealed ? "none" : "translateY(32px)",
+          transition: "opacity 0.6s ease, transform 0.6s ease",
+        }}
+      >
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 32 }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "flex-end",
+              marginBottom: 32,
+            }}
+          >
             <div>
-              <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", letterSpacing: "0.2em", color: "#7CFC89", textTransform: "uppercase", marginBottom: 6 }}>
+              <p
+                style={{
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.72rem",
+                  letterSpacing: "0.2em",
+                  color: "#7CFC89",
+                  textTransform: "uppercase",
+                  marginBottom: 6,
+                }}
+              >
                 Trusted Partners
               </p>
               <h2
@@ -402,15 +675,27 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                 cursor: "pointer",
                 transition: "all 0.2s",
               }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#35943D"; (e.currentTarget as HTMLElement).style.color = "#fff"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "none"; (e.currentTarget as HTMLElement).style.color = "#7CFC89"; }}
+              onMouseEnter={(e) => {
+                ;(e.currentTarget as HTMLElement).style.background = "#35943D"
+                ;(e.currentTarget as HTMLElement).style.color = "#fff"
+              }}
+              onMouseLeave={(e) => {
+                ;(e.currentTarget as HTMLElement).style.background = "none"
+                ;(e.currentTarget as HTMLElement).style.color = "#7CFC89"
+              }}
             >
               All Brands →
             </button>
           </div>
 
           {/* Marquee */}
-          <div style={{ overflow: "hidden", padding: "8px 0", position: "relative" }}>
+          <div
+            style={{
+              overflow: "hidden",
+              padding: "8px 0",
+              position: "relative",
+            }}
+          >
             <div
               style={{
                 display: "flex",
@@ -438,8 +723,13 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                     transition: "all 0.2s",
                     minWidth: 220,
                   }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(53,148,61,0.08)"; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "none"; }}
+                  onMouseEnter={(e) => {
+                    ;(e.currentTarget as HTMLElement).style.background =
+                      "rgba(53,148,61,0.08)"
+                  }}
+                  onMouseLeave={(e) => {
+                    ;(e.currentTarget as HTMLElement).style.background = "none"
+                  }}
                 >
                   <img
                     className={`top-brand-logo ${brand.className}`}
@@ -454,11 +744,37 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
       </section>
 
       {/* ── FEATURED PRODUCTS ── */}
-      <section ref={featuredReveal.ref} style={{ padding: "20px 24px 60px", opacity: featuredReveal.revealed ? 1 : 0, transform: featuredReveal.revealed ? "none" : "translateY(32px)", transition: "opacity 0.65s ease 0.1s, transform 0.65s ease 0.1s" }}>
+      <section
+        ref={featuredReveal.ref}
+        style={{
+          padding: "20px 24px 60px",
+          opacity: featuredReveal.revealed ? 1 : 0,
+          transform: featuredReveal.revealed ? "none" : "translateY(32px)",
+          transition: "opacity 0.65s ease 0.1s, transform 0.65s ease 0.1s",
+        }}
+      >
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "flex-end",
+              marginBottom: 24,
+              flexWrap: "wrap",
+              gap: 12,
+            }}
+          >
             <div>
-              <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", letterSpacing: "0.2em", color: "#7CFC89", textTransform: "uppercase", marginBottom: 6 }}>
+              <p
+                style={{
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.72rem",
+                  letterSpacing: "0.2em",
+                  color: "#7CFC89",
+                  textTransform: "uppercase",
+                  marginBottom: 6,
+                }}
+              >
                 Hand-Picked For You
               </p>
               <h2
@@ -485,15 +801,29 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                 cursor: "pointer",
                 transition: "all 0.2s",
               }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#35943D"; (e.currentTarget as HTMLElement).style.color = "#fff"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "none"; (e.currentTarget as HTMLElement).style.color = "#7CFC89"; }}
+              onMouseEnter={(e) => {
+                ;(e.currentTarget as HTMLElement).style.background = "#35943D"
+                ;(e.currentTarget as HTMLElement).style.color = "#fff"
+              }}
+              onMouseLeave={(e) => {
+                ;(e.currentTarget as HTMLElement).style.background = "none"
+                ;(e.currentTarget as HTMLElement).style.color = "#7CFC89"
+              }}
             >
               View All →
             </button>
           </div>
 
           {/* Brand filter tabs */}
-          <div style={{ display: "flex", gap: 8, marginBottom: 28, overflowX: "auto", paddingBottom: 4 }}>
+          <div
+            style={{
+              display: "flex",
+              gap: 8,
+              marginBottom: 28,
+              overflowX: "auto",
+              paddingBottom: 4,
+            }}
+          >
             {brandFilters.map((f) => (
               <button
                 key={f}
@@ -501,9 +831,18 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                 style={{
                   padding: "7px 20px",
                   borderRadius: 4,
-                  border: activeBrandFilter === f ? "1px solid #35943D" : "1px solid rgba(255,255,255,0.12)",
-                  background: activeBrandFilter === f ? "rgba(53,148,61,0.15)" : "transparent",
-                  color: activeBrandFilter === f ? "#7CFC89" : "rgba(255,255,255,0.6)",
+                  border:
+                    activeBrandFilter === f
+                      ? "1px solid #35943D"
+                      : "1px solid rgba(255,255,255,0.12)",
+                  background:
+                    activeBrandFilter === f
+                      ? "rgba(53,148,61,0.15)"
+                      : "transparent",
+                  color:
+                    activeBrandFilter === f
+                      ? "#7CFC89"
+                      : "rgba(255,255,255,0.6)",
                   fontFamily: "'Kantumruy Pro', sans-serif",
                   fontWeight: activeBrandFilter === f ? 600 : 400,
                   fontSize: "0.82rem",
@@ -524,8 +863,16 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
               gap: 20,
             }}
           >
-            {(filteredFeatured.length ? filteredFeatured : featuredProducts).map((product) => (
-              <ProductCard key={product.id} product={product} onClick={onProductClick} onAddToCart={onAddToCart} />
+            {(filteredFeatured.length
+              ? filteredFeatured
+              : featuredProducts
+            ).map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onClick={onProductClick}
+                onAddToCart={onAddToCart}
+              />
             ))}
           </div>
         </div>
@@ -536,7 +883,8 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
         ref={sportsReveal.ref}
         style={{
           padding: "60px 24px",
-          background: "linear-gradient(180deg, #000 0%, #0d1a0d 50%, #000 100%)",
+          background:
+            "linear-gradient(180deg, #000 0%, #0d1a0d 50%, #000 100%)",
           opacity: sportsReveal.revealed ? 1 : 0,
           transform: sportsReveal.revealed ? "none" : "translateY(32px)",
           transition: "opacity 0.65s ease 0.05s, transform 0.65s ease 0.05s",
@@ -544,7 +892,16 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
       >
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 40 }}>
-            <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", letterSpacing: "0.2em", color: "#7CFC89", textTransform: "uppercase", marginBottom: 8 }}>
+            <p
+              style={{
+                fontFamily: "'Kantumruy Pro', sans-serif",
+                fontSize: "0.72rem",
+                letterSpacing: "0.2em",
+                color: "#7CFC89",
+                textTransform: "uppercase",
+                marginBottom: 8,
+              }}
+            >
               Find Your Sport
             </p>
             <h2
@@ -583,14 +940,18 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                   width: "100%",
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.transform = "scale(1.03)";
-                  (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 32px rgba(53,148,61,0.3)";
-                  (e.currentTarget as HTMLElement).style.borderColor = "#35943D";
+                  ;(e.currentTarget as HTMLElement).style.transform =
+                    "scale(1.03)"
+                  ;(e.currentTarget as HTMLElement).style.boxShadow =
+                    "0 8px 32px rgba(53,148,61,0.3)"
+                  ;(e.currentTarget as HTMLElement).style.borderColor =
+                    "#35943D"
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.transform = "scale(1)";
-                  (e.currentTarget as HTMLElement).style.boxShadow = "none";
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(53,148,61,0.15)";
+                  ;(e.currentTarget as HTMLElement).style.transform = "scale(1)"
+                  ;(e.currentTarget as HTMLElement).style.boxShadow = "none"
+                  ;(e.currentTarget as HTMLElement).style.borderColor =
+                    "rgba(53,148,61,0.15)"
                 }}
               >
                 <img
@@ -602,11 +963,22 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                   style={{
                     position: "absolute",
                     inset: 0,
-                    background: "linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.85) 100%)",
+                    background:
+                      "linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.85) 100%)",
                   }}
                 />
-                <div style={{ position: "absolute", bottom: 14, left: 0, right: 0, textAlign: "center" }}>
-                  <div style={{ fontSize: "1.5rem", marginBottom: 4 }}>{sport.icon}</div>
+                <div
+                  style={{
+                    position: "absolute",
+                    bottom: 14,
+                    left: 0,
+                    right: 0,
+                    textAlign: "center",
+                  }}
+                >
+                  <div style={{ fontSize: "1.5rem", marginBottom: 4 }}>
+                    {sport.icon}
+                  </div>
                   <div
                     style={{
                       fontFamily: "'Anton', sans-serif",
@@ -637,7 +1009,13 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
       {/* ── PROMO BANNER CAROUSEL ── */}
       <section style={{ padding: "0 24px 60px" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <div style={{ position: "relative", borderRadius: 12, overflow: "hidden" }}>
+          <div
+            style={{
+              position: "relative",
+              borderRadius: 12,
+              overflow: "hidden",
+            }}
+          >
             <div
               style={{
                 position: "relative",
@@ -720,8 +1098,16 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                     width: "fit-content",
                     transition: "all 0.2s",
                   }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 24px rgba(53,148,61,0.4)"; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}
+                  onMouseEnter={(e) => {
+                    ;(e.currentTarget as HTMLElement).style.transform =
+                      "translateY(-2px)"
+                    ;(e.currentTarget as HTMLElement).style.boxShadow =
+                      "0 8px 24px rgba(53,148,61,0.4)"
+                  }}
+                  onMouseLeave={(e) => {
+                    ;(e.currentTarget as HTMLElement).style.transform = "none"
+                    ;(e.currentTarget as HTMLElement).style.boxShadow = "none"
+                  }}
                 >
                   {heroBanners[heroBannerIdx].cta} →
                 </button>
@@ -729,9 +1115,22 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
             </div>
 
             {/* Carousel controls */}
-            <div style={{ position: "absolute", bottom: 20, right: 20, display: "flex", gap: 8, zIndex: 2 }}>
+            <div
+              style={{
+                position: "absolute",
+                bottom: 20,
+                right: 20,
+                display: "flex",
+                gap: 8,
+                zIndex: 2,
+              }}
+            >
               <button
-                onClick={() => setHeroBannerIdx((i) => (i - 1 + heroBanners.length) % heroBanners.length)}
+                onClick={() =>
+                  setHeroBannerIdx(
+                    (i) => (i - 1 + heroBanners.length) % heroBanners.length,
+                  )
+                }
                 style={{
                   width: 36,
                   height: 36,
@@ -745,13 +1144,20 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                   justifyContent: "center",
                   transition: "all 0.2s",
                 }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#35943D"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(0,0,0,0.6)"; }}
+                onMouseEnter={(e) => {
+                  ;(e.currentTarget as HTMLElement).style.background = "#35943D"
+                }}
+                onMouseLeave={(e) => {
+                  ;(e.currentTarget as HTMLElement).style.background =
+                    "rgba(0,0,0,0.6)"
+                }}
               >
                 ‹
               </button>
               <button
-                onClick={() => setHeroBannerIdx((i) => (i + 1) % heroBanners.length)}
+                onClick={() =>
+                  setHeroBannerIdx((i) => (i + 1) % heroBanners.length)
+                }
                 style={{
                   width: 36,
                   height: 36,
@@ -765,15 +1171,30 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                   justifyContent: "center",
                   transition: "all 0.2s",
                 }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#35943D"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(0,0,0,0.6)"; }}
+                onMouseEnter={(e) => {
+                  ;(e.currentTarget as HTMLElement).style.background = "#35943D"
+                }}
+                onMouseLeave={(e) => {
+                  ;(e.currentTarget as HTMLElement).style.background =
+                    "rgba(0,0,0,0.6)"
+                }}
               >
                 ›
               </button>
             </div>
 
             {/* Dots */}
-            <div style={{ position: "absolute", bottom: 24, left: "50%", transform: "translateX(-50%)", display: "flex", gap: 6, zIndex: 2 }}>
+            <div
+              style={{
+                position: "absolute",
+                bottom: 24,
+                left: "50%",
+                transform: "translateX(-50%)",
+                display: "flex",
+                gap: 6,
+                zIndex: 2,
+              }}
+            >
               {heroBanners.map((_, i) => (
                 <button
                   key={i}
@@ -782,7 +1203,8 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                     width: i === heroBannerIdx ? 24 : 6,
                     height: 6,
                     borderRadius: 3,
-                    background: i === heroBannerIdx ? "#7CFC89" : "rgba(255,255,255,0.3)",
+                    background:
+                      i === heroBannerIdx ? "#7CFC89" : "rgba(255,255,255,0.3)",
                     border: "none",
                     cursor: "pointer",
                     transition: "all 0.3s",
@@ -796,11 +1218,35 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
       </section>
 
       {/* ── LATEST DEALS ── */}
-      <section ref={dealsReveal.ref} style={{ padding: "20px 24px 60px", opacity: dealsReveal.revealed ? 1 : 0, transform: dealsReveal.revealed ? "none" : "translateY(32px)", transition: "opacity 0.65s ease, transform 0.65s ease" }}>
+      <section
+        ref={dealsReveal.ref}
+        style={{
+          padding: "20px 24px 60px",
+          opacity: dealsReveal.revealed ? 1 : 0,
+          transform: dealsReveal.revealed ? "none" : "translateY(32px)",
+          transition: "opacity 0.65s ease, transform 0.65s ease",
+        }}
+      >
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 28 }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "flex-end",
+              marginBottom: 28,
+            }}
+          >
             <div>
-              <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", letterSpacing: "0.2em", color: "#7CFC89", textTransform: "uppercase", marginBottom: 6 }}>
+              <p
+                style={{
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.72rem",
+                  letterSpacing: "0.2em",
+                  color: "#7CFC89",
+                  textTransform: "uppercase",
+                  marginBottom: 6,
+                }}
+              >
                 Limited Time Only
               </p>
               <h2
@@ -827,8 +1273,14 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                 cursor: "pointer",
                 transition: "all 0.2s",
               }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#35943D"; (e.currentTarget as HTMLElement).style.color = "#fff"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "none"; (e.currentTarget as HTMLElement).style.color = "#7CFC89"; }}
+              onMouseEnter={(e) => {
+                ;(e.currentTarget as HTMLElement).style.background = "#35943D"
+                ;(e.currentTarget as HTMLElement).style.color = "#fff"
+              }}
+              onMouseLeave={(e) => {
+                ;(e.currentTarget as HTMLElement).style.background = "none"
+                ;(e.currentTarget as HTMLElement).style.color = "#7CFC89"
+              }}
             >
               All Deals →
             </button>
@@ -844,14 +1296,10 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
             }}
             className="grid-cols-1 sm:grid-cols-3"
           >
-            {[
-              { label: "SUMMER SALE", sub: "UP TO 50% OFF", bg: "linear-gradient(135deg, #35943D 0%, #1a4a20 100%)", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=200&fit=crop&auto=format" },
-              { label: "CLEARANCE EVENT", sub: "SELECTED ITEMS", bg: "linear-gradient(135deg, #254A2B 0%, #0d1a0d 100%)", img: "https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=300&h=200&fit=crop&auto=format" },
-              { label: "BUY 1 GET 1 FREE", sub: "ON ALL APPAREL", bg: "linear-gradient(135deg, #1a6b20 0%, #0d300f 100%)", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&h=200&fit=crop&auto=format" },
-            ].map((tile) => (
+            {dealTiles.map((tile) => (
               <button
                 key={tile.label}
-                onClick={() => navigate("sale")}
+                onClick={() => navigate("sale", { promotion: tile.promotion })}
                 style={{
                   position: "relative",
                   borderRadius: 10,
@@ -863,10 +1311,32 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                   textAlign: "left",
                   transition: "all 0.25s ease",
                 }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 10px 32px rgba(53,148,61,0.3)"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.transform = "none"; (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}
+                onMouseEnter={(e) => {
+                  ;(e.currentTarget as HTMLElement).style.transform =
+                    "translateY(-3px)"
+                  ;(e.currentTarget as HTMLElement).style.boxShadow =
+                    "0 10px 32px rgba(53,148,61,0.3)"
+                }}
+                onMouseLeave={(e) => {
+                  ;(e.currentTarget as HTMLElement).style.transform = "none"
+                  ;(e.currentTarget as HTMLElement).style.boxShadow = "none"
+                }}
               >
-                <img src={tile.img} alt="" style={{ position: "absolute", right: 0, top: 0, height: "100%", width: "45%", objectFit: "cover", opacity: 0.2 }} />
+                {tile.img && (
+                  <img
+                    src={tile.img}
+                    alt=""
+                    style={{
+                      position: "absolute",
+                      right: 0,
+                      top: 0,
+                      height: "100%",
+                      width: "45%",
+                      objectFit: "contain",
+                      opacity: 0.28,
+                    }}
+                  />
+                )}
                 <div style={{ position: "relative", zIndex: 1 }}>
                   <div
                     style={{
@@ -914,7 +1384,12 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
             }}
           >
             {saleProducts.slice(0, 4).map((product) => (
-              <ProductCard key={product.id} product={product} onClick={onProductClick} onAddToCart={onAddToCart} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                onClick={onProductClick}
+                onAddToCart={onAddToCart}
+              />
             ))}
           </div>
         </div>
@@ -925,7 +1400,8 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
         ref={whyReveal.ref}
         style={{
           padding: "60px 24px 80px",
-          background: "linear-gradient(180deg, #000 0%, #060e06 50%, #000 100%)",
+          background:
+            "linear-gradient(180deg, #000 0%, #060e06 50%, #000 100%)",
           borderTop: "1px solid rgba(53,148,61,0.15)",
           borderBottom: "1px solid rgba(53,148,61,0.15)",
           opacity: whyReveal.revealed ? 1 : 0,
@@ -935,7 +1411,16 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
       >
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 48 }}>
-            <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", letterSpacing: "0.2em", color: "#7CFC89", textTransform: "uppercase", marginBottom: 8 }}>
+            <p
+              style={{
+                fontFamily: "'Kantumruy Pro', sans-serif",
+                fontSize: "0.72rem",
+                letterSpacing: "0.2em",
+                color: "#7CFC89",
+                textTransform: "uppercase",
+                marginBottom: 8,
+              }}
+            >
               The SportFusion Advantage
             </p>
             <h2
@@ -947,7 +1432,14 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
               }}
             >
               WHY CHOOSE{" "}
-              <span style={{ color: "#7CFC89", textShadow: "0 0 24px rgba(124,252,137,0.3)" }}>SPORTFUSION?</span>
+              <span
+                style={{
+                  color: "#7CFC89",
+                  textShadow: "0 0 24px rgba(124,252,137,0.3)",
+                }}
+              >
+                SPORTFUSION?
+              </span>
             </h2>
           </div>
 
@@ -970,14 +1462,19 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                   transition: "all 0.25s ease",
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(124,252,137,0.4)";
-                  (e.currentTarget as HTMLElement).style.background = "rgba(53,148,61,0.06)";
-                  (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
+                  ;(e.currentTarget as HTMLElement).style.borderColor =
+                    "rgba(124,252,137,0.4)"
+                  ;(e.currentTarget as HTMLElement).style.background =
+                    "rgba(53,148,61,0.06)"
+                  ;(e.currentTarget as HTMLElement).style.transform =
+                    "translateY(-4px)"
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(53,148,61,0.15)";
-                  (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.02)";
-                  (e.currentTarget as HTMLElement).style.transform = "none";
+                  ;(e.currentTarget as HTMLElement).style.borderColor =
+                    "rgba(53,148,61,0.15)"
+                  ;(e.currentTarget as HTMLElement).style.background =
+                    "rgba(255,255,255,0.02)"
+                  ;(e.currentTarget as HTMLElement).style.transform = "none"
                 }}
               >
                 <div
@@ -1023,11 +1520,35 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
       </section>
 
       {/* ── NEW ARRIVALS BAND ── */}
-      <section ref={newArrivalsReveal.ref} style={{ padding: "60px 24px", opacity: newArrivalsReveal.revealed ? 1 : 0, transform: newArrivalsReveal.revealed ? "none" : "translateY(32px)", transition: "opacity 0.65s ease, transform 0.65s ease" }}>
+      <section
+        ref={newArrivalsReveal.ref}
+        style={{
+          padding: "60px 24px",
+          opacity: newArrivalsReveal.revealed ? 1 : 0,
+          transform: newArrivalsReveal.revealed ? "none" : "translateY(32px)",
+          transition: "opacity 0.65s ease, transform 0.65s ease",
+        }}
+      >
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 28 }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "flex-end",
+              marginBottom: 28,
+            }}
+          >
             <div>
-              <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.72rem", letterSpacing: "0.2em", color: "#7CFC89", textTransform: "uppercase", marginBottom: 6 }}>
+              <p
+                style={{
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.72rem",
+                  letterSpacing: "0.2em",
+                  color: "#7CFC89",
+                  textTransform: "uppercase",
+                  marginBottom: 6,
+                }}
+              >
                 Just Dropped
               </p>
               <h2
@@ -1054,8 +1575,14 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
                 cursor: "pointer",
                 transition: "all 0.2s",
               }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#35943D"; (e.currentTarget as HTMLElement).style.color = "#fff"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "none"; (e.currentTarget as HTMLElement).style.color = "#7CFC89"; }}
+              onMouseEnter={(e) => {
+                ;(e.currentTarget as HTMLElement).style.background = "#35943D"
+                ;(e.currentTarget as HTMLElement).style.color = "#fff"
+              }}
+              onMouseLeave={(e) => {
+                ;(e.currentTarget as HTMLElement).style.background = "none"
+                ;(e.currentTarget as HTMLElement).style.color = "#7CFC89"
+              }}
             >
               See All New →
             </button>
@@ -1069,12 +1596,20 @@ export default function HomePage({ navigate, onProductClick, onAddToCart, onSear
               gap: 20,
             }}
           >
-            {products.filter((p) => p.isNew).slice(0, 6).map((product) => (
-              <ProductCard key={product.id} product={product} onClick={onProductClick} onAddToCart={onAddToCart} />
-            ))}
+            {products
+              .filter((p) => p.isNew)
+              .slice(0, 6)
+              .map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onClick={onProductClick}
+                  onAddToCart={onAddToCart}
+                />
+              ))}
           </div>
         </div>
       </section>
     </div>
-  );
+  )
 }
