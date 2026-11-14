@@ -1,8 +1,7 @@
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useMemo, useRef } from "react"
 import { useScrollReveal } from "../hooks/useScrollReveal"
 import {
   products,
-  featuredProducts,
   promotionProducts,
   saleProducts,
   sportCategories,
@@ -14,6 +13,10 @@ import {
   getSearchSuggestions,
   type SearchSuggestion,
 } from "../utils/productSearch"
+import {
+  featuredBrandOrder,
+  getCuratedFeaturedProducts,
+} from "../utils/featuredProducts"
 import heroBG from "@/imports/hero_BG.png"
 import nikeShoe from "@/imports/Nike_Hero_shoe.png"
 import adidasShoe from "@/imports/Addidas_Hero_Shoe.png"
@@ -215,14 +218,7 @@ export default function HomePage({
     { label: "Clothing", category: "Apparel" },
     { label: "Accessories", category: "Accessories" },
   ]
-  const brandFilters = [
-    "All",
-    "Nike",
-    "Adidas",
-    "Puma",
-    "Under Armour",
-    "Reebok",
-  ]
+  const brandFilters = ["All", ...featuredBrandOrder]
 
   const brandsReveal = useScrollReveal()
   const featuredReveal = useScrollReveal()
@@ -267,10 +263,10 @@ export default function HomePage({
     return () => clearInterval(timer)
   }, [])
 
-  const filteredFeatured =
-    activeBrandFilter === "All"
-      ? featuredProducts
-      : featuredProducts.filter((p) => p.brand === activeBrandFilter)
+  const filteredFeatured = useMemo(
+    () => getCuratedFeaturedProducts(products, activeBrandFilter),
+    [activeBrandFilter],
+  )
   const selectSearchSuggestion = (suggestion: SearchSuggestion) => {
     if (suggestion.promotion) {
       navigate("sale", { promotion: suggestion.promotion })
@@ -887,10 +883,7 @@ export default function HomePage({
               gap: 20,
             }}
           >
-            {(filteredFeatured.length
-              ? filteredFeatured
-              : featuredProducts
-            ).map((product) => (
+            {filteredFeatured.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
