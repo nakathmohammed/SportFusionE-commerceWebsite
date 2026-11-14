@@ -1,8 +1,8 @@
-import symbol from "@/imports/SPORTFUSION_S_SYMBOL.png";
-import fullReference from "@/imports/SPORTFUSION_FULL_REFERENCE.png";
+import symbol from "@/imports/SPORTFUSION_S_SYMBOL.png"
+import fullReference from "@/imports/SPORTFUSION_FULL_REFERENCE.png"
 
 interface Props {
-  variant: "header" | "loading" | "footer";
+  variant: "header" | "loading" | "footer"
 }
 
 export default function SportFusionLogo({ variant }: Props) {
@@ -21,7 +21,7 @@ export default function SportFusionLogo({ variant }: Props) {
           />
         </span>
       </div>
-    );
+    )
   }
 
   if (variant === "footer") {
@@ -31,9 +31,13 @@ export default function SportFusionLogo({ variant }: Props) {
         role="img"
         aria-label="SportFusion — Multiple Brands. One Destination."
       >
-        <img className="sportfusion-footer-reference" src={fullReference} alt="" />
+        <img
+          className="sportfusion-footer-reference"
+          src={fullReference}
+          alt=""
+        />
       </div>
-    );
+    )
   }
 
   return (
@@ -42,7 +46,13 @@ export default function SportFusionLogo({ variant }: Props) {
       role="img"
       aria-label="SportFusion"
     >
-      <img src={symbol} alt="" />
+      <img
+        src={symbol}
+        alt=""
+        decoding="sync"
+        fetchPriority="high"
+        draggable="false"
+      />
       <span className="sportfusion-copy" aria-hidden="true">
         <span className="sportfusion-wordmark">
           <span className="sf-logo-sport">SPORT</span>
@@ -61,5 +71,5 @@ export default function SportFusionLogo({ variant }: Props) {
         </span>
       </span>
     </div>
-  );
+  )
 }

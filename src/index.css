@@ -270,7 +270,8 @@ button:focus-visible > .top-brand-logo {
 .sf-intro-logo .sportfusion-logo-loading > img {
   position: relative;
   z-index: 1;
-  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
 }
 
 .sf-intro-logo .sportfusion-copy {
@@ -281,15 +282,19 @@ button:focus-visible > .top-brand-logo {
 .sf-intro-reveal .sportfusion-wordmark {
   clip-path: inset(0 100% 0 0);
   opacity: 0;
-  transform: translateX(38px) scaleX(1.14) skewX(-8deg);
+  transform: translate3d(38px, 0, 0) scaleX(1.14) skewX(-8deg);
   transform-origin: right center;
+  backface-visibility: hidden;
+  will-change: transform, opacity, clip-path;
   animation: introWordmarkPull 0.86s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
 }
 
 .sf-intro-reveal .sportfusion-rule {
   opacity: 0;
-  transform: translateX(24px) scaleX(0.58);
+  transform: translate3d(24px, 0, 0) scaleX(0.58);
   transform-origin: right center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
   animation: introRulePull 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
 }
 
@@ -301,15 +306,17 @@ button:focus-visible > .top-brand-logo {
 
 .sf-intro-reveal .sportfusion-logo-loading > img {
   opacity: 0;
-  transform: translateX(calc(100% + 18px)) scale(0.88);
-  filter: blur(3px);
-  animation: introEmblemEmerge 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.82s forwards;
+  transform: translate3d(calc(100% + 18px), 0, 0) scale(0.88);
+  will-change: transform, opacity;
+  animation: introEmblemEmerge 1.24s cubic-bezier(0.22, 0.72, 0.18, 1) 0.32s forwards;
 }
 
 .sf-intro-reveal .sportfusion-tagline {
   clip-path: inset(0 100% 0 0);
   opacity: 0;
-  transform: translateX(16px);
+  transform: translate3d(16px, 0, 0);
+  backface-visibility: hidden;
+  will-change: transform, opacity, clip-path;
   animation: introTaglinePull 0.62s cubic-bezier(0.22, 1, 0.36, 1) 1.08s forwards;
 }
 
@@ -322,26 +329,24 @@ button:focus-visible > .top-brand-logo {
   0% {
     clip-path: inset(0 100% 0 0);
     opacity: 0;
-    transform: translateX(38px) scaleX(1.14) skewX(-8deg);
-    filter: blur(4px);
+    transform: translate3d(38px, 0, 0) scaleX(1.14) skewX(-8deg);
   }
   34% { opacity: 1; }
   100% {
     clip-path: inset(0 0 0 0);
     opacity: 1;
-    transform: translateX(0) scaleX(1) skewX(-8deg);
-    filter: blur(0);
+    transform: translate3d(0, 0, 0) scaleX(1) skewX(-8deg);
   }
 }
 
 @keyframes introRulePull {
   from {
     opacity: 0;
-    transform: translateX(24px) scaleX(0.58);
+    transform: translate3d(24px, 0, 0) scaleX(0.58);
   }
   to {
     opacity: 1;
-    transform: translateX(0) scaleX(1);
+    transform: translate3d(0, 0, 0) scaleX(1);
   }
 }
 
@@ -350,25 +355,21 @@ button:focus-visible > .top-brand-logo {
 }
 
 @keyframes introEmblemEmerge {
-  0%, 18% {
+  0% {
     opacity: 0;
-    transform: translateX(calc(100% + 18px)) scale(0.88);
-    filter: blur(3px);
+    transform: translate3d(calc(100% + 18px), 0, 0) scale(0.88);
   }
-  42% {
-    opacity: 0.82;
-    transform: translateX(58%) scale(0.94);
-    filter: blur(1px);
+  36% {
+    opacity: 0.74;
+    transform: translate3d(64%, 0, 0) scale(0.93);
   }
-  76% {
-    opacity: 1;
-    transform: translateX(-5%) scale(1.015);
-    filter: blur(0);
+  72% {
+    opacity: 0.96;
+    transform: translate3d(18%, 0, 0) scale(0.98);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) scale(1);
-    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -376,12 +377,12 @@ button:focus-visible > .top-brand-logo {
   from {
     clip-path: inset(0 100% 0 0);
     opacity: 0;
-    transform: translateX(16px);
+    transform: translate3d(16px, 0, 0);
   }
   to {
     clip-path: inset(0 0 0 0);
     opacity: 1;
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -403,11 +404,14 @@ button:focus-visible > .top-brand-logo {
 
 .sf-intro-progress span {
   display: block;
-  width: 10%;
+  width: 100%;
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, #254A2B, #7CFC89);
   box-shadow: 0 0 14px rgba(124,252,137,0.45);
+  transform: scaleX(0.1);
+  transform-origin: left center;
+  will-change: transform;
 }
 
 .sf-intro-loading .sf-intro-progress,
@@ -420,13 +424,13 @@ button:focus-visible > .top-brand-logo {
 }
 
 @keyframes introProgress {
-  0% { width: 10%; }
-  54% { width: 55%; }
-  100% { width: 100%; }
+  0% { transform: scaleX(0.1); }
+  54% { transform: scaleX(0.55); }
+  100% { transform: scaleX(1); }
 }
 
 .sf-intro-ready .sf-intro-progress span {
-  width: 100%;
+  transform: scaleX(1);
   animation: none;
 }
 
