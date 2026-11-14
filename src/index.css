@@ -1504,25 +1504,33 @@ button:focus-visible > .top-brand-logo {
 }
 
 .sportfusion-logo-loading {
-  gap: 10px;
+  gap: 4px;
 }
 
 .sportfusion-logo-loading img {
-  width: clamp(86px, 13vw, 108px);
-  height: clamp(86px, 13vw, 108px);
+  display: block;
+  width: clamp(78px, 12vw, 100px);
+  height: auto;
+  aspect-ratio: 50 / 51;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.sportfusion-logo-loading .sportfusion-copy {
+  transform: translate3d(0, 4px, 0);
 }
 
 .sportfusion-logo-loading .sportfusion-wordmark {
-  font-size: clamp(1.85rem, 5vw, 2.9rem);
+  font-size: clamp(1.6rem, 4.35vw, 2.5rem);
 }
 
 .sportfusion-logo-loading .sportfusion-tagline {
-  font-size: clamp(0.72rem, 1.55vw, 1rem);
+  font-size: clamp(0.62rem, 1.35vw, 0.86rem);
 }
 
 .sportfusion-logo-loading .sportfusion-rule {
-  height: 8px;
-  margin-top: 3px;
+  height: 6px;
+  margin-top: 2px;
 }
 
 .sportfusion-logo-footer {
