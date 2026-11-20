@@ -1,17 +1,17 @@
-import { brands, products } from "../data/products";
-import { Product } from "../data/products";
-import ProductCard from "../components/ProductCard";
-import nikeLogo from "@/imports/Nike_logo-removebg-preview.png";
-import adidasLogo from "@/imports/Addidas_logo-removebg-preview.png";
-import pumaLogo from "@/imports/Puma_logo-removebg-preview.png";
-import uaLogo from "@/imports/Under_Armour_logo-removebg-preview.png";
-import reebokLogo from "@/imports/Rebock_logo-removebg-preview.png";
+import { brands, products } from "../data/products"
+import { Product } from "../data/products"
+import ProductCard from "../components/ProductCard"
+import nikeLogo from "@/imports/Nike_logo-removebg-preview.png"
+import adidasLogo from "@/imports/Addidas_logo-removebg-preview.png"
+import pumaLogo from "@/imports/Puma_logo-removebg-preview.png"
+import uaLogo from "@/imports/Under_Armour_logo-removebg-preview.png"
+import reebokLogo from "@/imports/Rebock_logo-removebg-preview.png"
 
-type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder";
+type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder"
 
 interface Props {
-  navigate: (page: Page, opts?: Record<string, unknown>) => void;
-  onProductClick: (product: Product) => void;
+  navigate: (page: Page, opts?: Record<string, unknown>) => void
+  onProductClick: (product: Product) => void
 }
 
 const brandLogos: Record<string, string | null> = {
@@ -21,7 +21,7 @@ const brandLogos: Record<string, string | null> = {
   underarmour: uaLogo,
   reebok: reebokLogo,
   newbalance: null,
-};
+}
 
 export default function BrandsPage({ navigate, onProductClick }: Props) {
   return (
@@ -72,12 +72,23 @@ export default function BrandsPage({ navigate, onProductClick }: Props) {
       </div>
 
       {/* Brand cards */}
-      <section style={{ padding: "48px 24px" }}>
+      <section className="sf-page-section" style={{ padding: "48px 24px" }}>
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 20 }}>
+          <div
+            className="sf-brand-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+              gap: 20,
+            }}
+          >
             {brands.map((brand) => {
-              const logoSrc = brandLogos[brand.id];
-              const brandProducts = products.filter((p) => p.brand.toLowerCase().replace(" ", "") === brand.id || p.brand.toLowerCase() === brand.name.toLowerCase());
+              const logoSrc = brandLogos[brand.id]
+              const brandProducts = products.filter(
+                (p) =>
+                  p.brand.toLowerCase().replace(" ", "") === brand.id ||
+                  p.brand.toLowerCase() === brand.name.toLowerCase(),
+              )
 
               return (
                 <div
@@ -91,24 +102,47 @@ export default function BrandsPage({ navigate, onProductClick }: Props) {
                     cursor: "pointer",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "#35943D";
-                    (e.currentTarget as HTMLElement).style.boxShadow = "0 12px 40px rgba(53,148,61,0.2)";
-                    (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
+                    ;(e.currentTarget as HTMLElement).style.borderColor =
+                      "#35943D"
+                    ;(e.currentTarget as HTMLElement).style.boxShadow =
+                      "0 12px 40px rgba(53,148,61,0.2)"
+                    ;(e.currentTarget as HTMLElement).style.transform =
+                      "translateY(-4px)"
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(53,148,61,0.15)";
-                    (e.currentTarget as HTMLElement).style.boxShadow = "none";
-                    (e.currentTarget as HTMLElement).style.transform = "none";
+                    ;(e.currentTarget as HTMLElement).style.borderColor =
+                      "rgba(53,148,61,0.15)"
+                    ;(e.currentTarget as HTMLElement).style.boxShadow = "none"
+                    ;(e.currentTarget as HTMLElement).style.transform = "none"
                   }}
                 >
                   {/* Brand hero */}
-                  <div style={{ position: "relative", aspectRatio: "3/1.4", background: "#0a0a0a", overflow: "hidden" }}>
+                  <div
+                    style={{
+                      position: "relative",
+                      aspectRatio: "3/1.4",
+                      background: "#0a0a0a",
+                      overflow: "hidden",
+                    }}
+                  >
                     <img
                       src={brand.heroImage}
                       alt={brand.name}
-                      style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.5 }}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        opacity: 0.5,
+                      }}
                     />
-                    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.3))" }} />
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        background:
+                          "linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.3))",
+                      }}
+                    />
                     <div
                       style={{
                         position: "absolute",
@@ -146,7 +180,14 @@ export default function BrandsPage({ navigate, onProductClick }: Props) {
 
                   {/* Brand info */}
                   <div style={{ padding: "20px" }}>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        marginBottom: 8,
+                      }}
+                    >
                       <h3
                         style={{
                           fontFamily: "'Anton', sans-serif",
@@ -186,7 +227,8 @@ export default function BrandsPage({ navigate, onProductClick }: Props) {
                       onClick={() => navigate("listing", { brand: brand.name })}
                       style={{
                         width: "100%",
-                        background: "linear-gradient(135deg, rgba(53,148,61,0.2), rgba(37,74,43,0.2))",
+                        background:
+                          "linear-gradient(135deg, rgba(53,148,61,0.2), rgba(37,74,43,0.2))",
                         border: "1px solid rgba(53,148,61,0.3)",
                         borderRadius: 6,
                         padding: "10px",
@@ -198,8 +240,17 @@ export default function BrandsPage({ navigate, onProductClick }: Props) {
                         transition: "all 0.2s",
                         letterSpacing: "0.06em",
                       }}
-                      onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#35943D"; (e.currentTarget as HTMLElement).style.color = "#fff"; }}
-                      onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "linear-gradient(135deg, rgba(53,148,61,0.2), rgba(37,74,43,0.2))"; (e.currentTarget as HTMLElement).style.color = "#7CFC89"; }}
+                      onMouseEnter={(e) => {
+                        ;(e.currentTarget as HTMLElement).style.background =
+                          "#35943D"
+                        ;(e.currentTarget as HTMLElement).style.color = "#fff"
+                      }}
+                      onMouseLeave={(e) => {
+                        ;(e.currentTarget as HTMLElement).style.background =
+                          "linear-gradient(135deg, rgba(53,148,61,0.2), rgba(37,74,43,0.2))"
+                        ;(e.currentTarget as HTMLElement).style.color =
+                          "#7CFC89"
+                      }}
                     >
                       SHOP {brand.name.toUpperCase()} →
                     </button>
@@ -207,7 +258,14 @@ export default function BrandsPage({ navigate, onProductClick }: Props) {
 
                   {/* Mini product strip */}
                   {brandProducts.length > 0 && (
-                    <div style={{ display: "flex", gap: 4, padding: "0 12px 12px", overflowX: "auto" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        gap: 4,
+                        padding: "0 12px 12px",
+                        overflowX: "auto",
+                      }}
+                    >
                       {brandProducts.slice(0, 3).map((p) => (
                         <button
                           key={p.id}
@@ -224,13 +282,21 @@ export default function BrandsPage({ navigate, onProductClick }: Props) {
                             cursor: "pointer",
                           }}
                         >
-                          <img src={p.image} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                          <img
+                            src={p.image}
+                            alt={p.name}
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              objectFit: "cover",
+                            }}
+                          />
                         </button>
                       ))}
                     </div>
                   )}
                 </div>
-              );
+              )
             })}
           </div>
         </div>
@@ -244,10 +310,25 @@ export default function BrandsPage({ navigate, onProductClick }: Props) {
           textAlign: "center",
         }}
       >
-        <h2 style={{ fontFamily: "'Anton', sans-serif", fontSize: "2rem", color: "#fff", letterSpacing: "0.06em", marginBottom: 8 }}>
+        <h2
+          style={{
+            fontFamily: "'Anton', sans-serif",
+            fontSize: "2rem",
+            color: "#fff",
+            letterSpacing: "0.06em",
+            marginBottom: 8,
+          }}
+        >
           CAN'T FIND YOUR BRAND?
         </h2>
-        <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.9rem", color: "rgba(255,255,255,0.75)", marginBottom: 20 }}>
+        <p
+          style={{
+            fontFamily: "'Kantumruy Pro', sans-serif",
+            fontSize: "0.9rem",
+            color: "rgba(255,255,255,0.75)",
+            marginBottom: 20,
+          }}
+        >
           We're always adding new brands. Subscribe to get notified.
         </p>
         <button
@@ -268,5 +349,5 @@ export default function BrandsPage({ navigate, onProductClick }: Props) {
         </button>
       </div>
     </div>
-  );
+  )
 }

@@ -76,6 +76,23 @@ body {
   overflow-x: hidden;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
 .font-anton { font-family: 'Anton', sans-serif; }
 .font-crimson { font-family: 'Crimson Text', serif; }
 .font-kantumruy { font-family: 'Kantumruy Pro', sans-serif; }
@@ -171,6 +188,44 @@ button:focus-visible > .top-brand-logo {
 .dropdown-panel {
   animation: slideDown 0.25s ease forwards;
   overflow: hidden;
+}
+
+.sf-mobile-brands {
+  padding-top: 18px;
+}
+
+.sf-mobile-brands > span {
+  display: block;
+  margin-bottom: 10px;
+  color: rgba(255,255,255,0.38);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.sf-mobile-brands > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sf-mobile-brands button {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid rgba(124,252,137,0.16);
+  border-radius: 5px;
+  background: rgba(53,148,61,0.06);
+  color: rgba(255,255,255,0.78);
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.sf-desktop-nav {
+  display: flex !important;
+}
+
+.sf-mobile-menu-toggle {
+  display: none !important;
 }
 
 .sf-intro {
@@ -1192,6 +1247,49 @@ button:focus-visible > .top-brand-logo {
   background: radial-gradient(ellipse at center top, rgba(49,71,41,0.4) 0%, rgba(0,0,0,0.85) 70%);
 }
 
+/* Shared responsive storefront layouts */
+.sf-product-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.sf-product-card {
+  min-width: 0;
+}
+
+.sf-product-card img {
+  max-width: 100%;
+}
+
+.sf-listing-mobile-toolbar,
+.sf-filter-backdrop,
+.sf-filter-close,
+.sf-filter-apply {
+  display: none;
+}
+
+.sf-filter-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sf-brand-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.sf-sports-page-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.sf-sport-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
+
+.sf-deals-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
 .hero-showcase {
   position: relative;
   z-index: 1;
@@ -1595,12 +1693,473 @@ button:focus-visible > .top-brand-logo {
 }
 
 @media (max-width: 1100px) {
+  .sportfusion-logo-header,
+  .sportfusion-reference-crop {
+    width: 174px;
+  }
+
+  .sportfusion-logo-header .sportfusion-reference-art {
+    left: -50px;
+    top: -66px;
+    width: 280px;
+  }
+
+  .sf-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .sf-sport-grid,
+  .sf-brand-grid,
+  .sf-sports-page-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .sf-detail-grid {
+    gap: 34px !important;
+  }
+
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+@media (max-width: 1023px) {
+  .sf-desktop-nav {
+    display: none !important;
+  }
+
+  .sf-mobile-menu-toggle {
+    display: inline-flex !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .sf-catalog-layout,
+  .sf-listing-layout {
+    flex-direction: column !important;
+  }
+
+  .sf-catalog-sidebar {
+    position: static !important;
+    width: 100% !important;
+    max-height: none;
+  }
+
+  .sf-listing-filter-strip {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sf-listing-filter-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sf-listing-filter-strip > div {
+    width: max-content;
+    min-width: 100%;
+    flex-wrap: nowrap !important;
+  }
+
+  .sf-listing-mobile-toolbar {
+    position: sticky;
+    top: 64px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 20px;
+    border-bottom: 1px solid rgba(124,252,137,0.15);
+    background: rgba(4,8,5,0.96);
+    backdrop-filter: blur(14px);
+  }
+
+  .sf-listing-mobile-toolbar > button {
+    display: inline-flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid rgba(124,252,137,0.38);
+    border-radius: 6px;
+    background: rgba(53,148,61,0.1);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .sf-listing-mobile-toolbar strong {
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: #35943D;
+    color: #fff;
+    font-size: 0.62rem;
+  }
+
+  .sf-listing-mobile-toolbar > span {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.78rem;
+  }
+
+  .sf-filter-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2998;
+    display: block;
+    width: 100%;
+    border: 0;
+    background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(4px);
+  }
+
+  .sf-listing-sidebar {
+    position: fixed !important;
+    z-index: 2999;
+    top: 0 !important;
+    bottom: 0;
+    left: 0;
+    width: min(360px, 90vw) !important;
+    max-height: 100dvh;
+    overflow-y: auto !important;
+    border-radius: 0 12px 12px 0 !important;
+    background: #071008 !important;
+    transform: translateX(-105%);
+    transition: transform 0.28s ease;
+  }
+
+  .sf-listing-sidebar.is-open {
+    transform: translateX(0);
+    box-shadow: 20px 0 70px rgba(0,0,0,0.7);
+  }
+
+  .sf-filter-close {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    color: #fff;
+    font-size: 1.4rem;
+  }
+
+  .sf-filter-apply {
+    position: sticky;
+    bottom: 0;
+    display: block;
+    width: calc(100% - 32px);
+    min-height: 46px;
+    margin: 16px;
+    border: 0;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #35943D, #254A2B);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .sf-detail-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 32px !important;
+  }
+
+  .sf-detail-gallery {
+    width: min(100%, 680px);
+    margin-inline: auto;
+  }
+
+  .sf-category-strip {
+    overflow-x: auto;
+    padding-inline: 16px !important;
+    scrollbar-width: none;
+  }
+
+  .sf-category-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sf-category-strip-inner {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .sf-category-strip-inner > div:last-child {
+    padding-left: 16px;
+    padding-right: 2px;
+  }
+
+  .sf-chip-strip {
+    overflow-x: auto;
+    padding-inline: 16px !important;
+    scrollbar-width: none;
+  }
+
+  .sf-chip-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sf-chip-strip-inner {
+    width: max-content;
+    min-width: 100%;
+    flex-wrap: nowrap !important;
+  }
+}
+
 @media (max-width: 640px) {
+  .sf-header-inner {
+    padding-inline: 12px !important;
+  }
+
+  .sf-header-inner > div {
+    height: 58px !important;
+  }
+
+  .sportfusion-logo-header,
+  .sportfusion-reference-crop {
+    width: 136px;
+    height: 38px;
+  }
+
+  .sportfusion-logo-header .sportfusion-reference-art {
+    left: -39px;
+    top: -53px;
+    width: 219px;
+  }
+
+  .sf-header-actions {
+    gap: 0 !important;
+  }
+
+  .sf-header-actions > button {
+    min-width: 38px;
+    min-height: 42px;
+    padding: 9px !important;
+  }
+
+  .sf-mobile-menu {
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+    padding: 10px 16px 20px !important;
+  }
+
+  .sf-home-hero {
+    min-height: auto !important;
+    padding-block: 24px 16px;
+  }
+
+  .sf-home-hero-content {
+    padding: 48px 16px 0 !important;
+  }
+
+  .sf-home-hero-content h1 {
+    font-size: clamp(2rem, 10.5vw, 3rem) !important;
+    margin-bottom: 16px !important;
+  }
+
+  .sf-home-hero-content .hero-search {
+    margin-bottom: 20px !important;
+  }
+
+  .sf-home-hero-tabs {
+    width: 100%;
+    gap: 7px !important;
+  }
+
+  .sf-home-hero-tabs > button {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 8px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .sf-home-section {
+    padding-inline: 16px !important;
+    padding-top: 42px !important;
+    padding-bottom: 42px !important;
+  }
+
+  .sf-home-section > div > div:first-child {
+    gap: 12px;
+  }
+
+  .sf-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .sf-product-card-info {
+    padding: 11px 10px 13px !important;
+  }
+
+  .sf-product-card-image img {
+    padding: clamp(10px, 4vw, 18px) !important;
+  }
+
+  .sf-product-card-wishlist {
+    width: 34px !important;
+    height: 34px !important;
+    opacity: 1 !important;
+  }
+
+  .sf-product-card-actions {
+    transform: translateY(0) !important;
+  }
+
+  .sf-product-card-actions button {
+    min-height: 38px;
+    font-size: 0.62rem !important;
+  }
+
+  .sf-product-card-info > div:nth-child(2) {
+    font-size: 0.78rem !important;
+  }
+
+  .sf-product-card-info > div:nth-child(3) {
+    margin-bottom: 7px !important;
+  }
+
+  .sf-sport-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .sf-brand-grid,
+  .sf-sports-page-grid,
+  .sf-deals-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .sf-promo-section {
+    padding-top: 0 !important;
+  }
+
+  .sf-promo-banner {
+    min-height: 320px !important;
+  }
+
+  .sf-promo-banner-content {
+    min-height: 320px !important;
+    padding: 48px 24px 76px !important;
+  }
+
+  .sf-promo-banner-content h2 {
+    font-size: clamp(2rem, 12vw, 3rem) !important;
+  }
+
+  .sf-audience-hero {
+    height: clamp(300px, 90vw, 410px) !important;
+  }
+
+  .sf-men-hero {
+    height: clamp(300px, 92vw, 430px) !important;
+  }
+
+  .sf-audience-hero-content {
+    padding: 0 20px !important;
+  }
+
+  .sf-audience-hero-content h1 {
+    font-size: clamp(2.8rem, 16vw, 4.2rem) !important;
+  }
+
+  .sf-audience-hero-content p {
+    max-width: 88%;
+    font-size: 1rem !important;
+  }
+
+  .sf-audience-hero-actions {
+    right: 16px !important;
+    bottom: 20px !important;
+    left: 16px !important;
+  }
+
+  .sf-audience-hero-actions > button,
+  .sf-audience-hero-content button {
+    min-height: 44px;
+    padding: 11px 18px !important;
+  }
+
+  .sf-catalog-section {
+    padding: 20px 12px 56px !important;
+  }
+
+  .sf-catalog-layout {
+    gap: 18px !important;
+  }
+
+  .sf-listing-layout {
+    padding: 20px 12px 60px !important;
+  }
+
+  .sf-listing-mobile-toolbar {
+    top: 58px;
+    padding-inline: 12px;
+  }
+
+  .sf-detail-shell {
+    padding: 24px 16px 48px !important;
+  }
+
+  .sf-detail-info {
+    gap: 18px !important;
+  }
+
+  .sf-detail-actions > button {
+    width: 100%;
+    flex: 1 0 100% !important;
+  }
+
+  .sf-detail-tabs {
+    margin-top: 40px !important;
+    overflow-x: auto;
+  }
+
+  .sf-detail-tabs > div:first-child {
+    width: max-content;
+  }
+
+  .sf-detail-tabs > div:first-child button {
+    padding-inline: 18px !important;
+  }
+
+  .sf-sale-hero {
+    padding: 52px 18px 46px !important;
+  }
+
+  .sf-sale-promotions {
+    padding-inline: 16px !important;
+  }
+
+  .sf-sale-promotion-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .sf-page-section {
+    padding: 36px 16px 56px !important;
+  }
+
+  .sf-support-content {
+    padding: 40px 16px 60px !important;
+  }
+
+  .sf-support-content > div {
+    padding-inline: 18px !important;
+  }
+
+  .sf-track-form {
+    flex-direction: column;
+    gap: 8px !important;
+  }
+
+  .sf-track-form input,
+  .sf-track-form button {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid rgba(53,148,61,0.3) !important;
+    border-radius: 6px !important;
+  }
+
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px !important;
@@ -1699,6 +2258,67 @@ button:focus-visible > .top-brand-logo {
 
   .sf-wishlist-image img {
     height: 94px;
+    object-fit: contain;
+    background: linear-gradient(145deg, rgba(0,240,255,0.2), rgba(0,240,255,0.08));
+  }
+}
+
+@media (max-width: 380px) {
+  .sportfusion-logo-header,
+  .sportfusion-reference-crop {
+    width: 104px;
+  }
+
+  .sportfusion-logo-header .sportfusion-reference-art {
+    left: -30px;
+    top: -44px;
+    width: 168px;
+  }
+
+  .sf-header-actions > button {
+    min-width: 34px;
+    padding: 7px !important;
+  }
+
+  .sf-product-grid {
+    gap: 9px !important;
+  }
+
+  .sf-product-card-info > div:first-child {
+    font-size: 0.6rem !important;
+  }
+
+  .sf-product-card-info > div:last-child {
+    gap: 4px !important;
+  }
+
+  .sf-product-card-info > div:last-child span:first-child {
+    font-size: 0.95rem !important;
+  }
+}
+
+@media (max-width: 335px) {
+  .sf-product-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .sf-product-card-image {
+    max-height: 280px;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .sf-product-card-wishlist {
+    opacity: 1 !important;
+  }
+
+  .sf-product-card-actions {
+    transform: translateY(0) !important;
+  }
+
+  .card-hover:hover,
+  .sf-product-card:hover {
+    transform: none !important;
   }
 }
 

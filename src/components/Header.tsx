@@ -169,7 +169,10 @@ export default function Header({
           transition: "background 0.3s ease",
         }}
       >
-        <div style={{ maxWidth: 1400, margin: "0 auto", padding: "0 24px" }}>
+        <div
+          className="sf-header-inner"
+          style={{ maxWidth: 1400, margin: "0 auto", padding: "0 24px" }}
+        >
           <div
             style={{
               display: "flex",
@@ -203,7 +206,7 @@ export default function Header({
                 marginLeft: 32,
                 flex: 1,
               }}
-              className="hidden lg:flex"
+              className="sf-desktop-nav"
             >
               {navLink("Home", "home")}
               {navLink("Men", "men")}
@@ -245,6 +248,7 @@ export default function Header({
 
             {/* Right icons */}
             <div
+              className="sf-header-actions"
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -390,7 +394,7 @@ export default function Header({
               {/* Mobile menu */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 text-white hover:text-[#7CFC89] transition-colors lg:hidden"
+                className="sf-mobile-menu-toggle p-2 text-white hover:text-[#7CFC89] transition-colors"
               >
                 {mobileMenuOpen ? (
                   <svg
@@ -679,7 +683,7 @@ export default function Header({
         {/* Mobile menu */}
         {mobileMenuOpen && (
           <div
-            className="dropdown-panel lg:hidden"
+            className="dropdown-panel sf-mobile-menu lg:hidden"
             style={{
               background: "rgba(5,5,5,0.99)",
               borderTop: "1px solid rgba(53,148,61,0.2)",
@@ -719,6 +723,22 @@ export default function Header({
                 {label}
               </button>
             ))}
+            <div className="sf-mobile-brands">
+              <span>Shop by brand</span>
+              <div>
+                {brands.map((brand) => (
+                  <button
+                    key={brand.id}
+                    onClick={() => {
+                      navigate("listing", { brand: brand.name })
+                      setMobileMenuOpen(false)
+                    }}
+                  >
+                    {brand.name}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         )}
       </header>

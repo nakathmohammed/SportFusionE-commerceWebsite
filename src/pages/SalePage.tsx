@@ -103,6 +103,7 @@ export default function SalePage({
       style={{ background: "#000", minHeight: "100vh" }}
     >
       <section
+        className="sf-sale-hero"
         style={{
           position: "relative",
           overflow: "hidden",
@@ -202,6 +203,7 @@ export default function SalePage({
       </section>
 
       <section
+        className="sf-sale-promotions"
         aria-label="Promotion selector"
         style={{
           padding: "22px 24px",
@@ -210,6 +212,7 @@ export default function SalePage({
         }}
       >
         <div
+          className="sf-sale-promotion-grid"
           style={{
             maxWidth: 1400,
             margin: "0 auto",
@@ -284,6 +287,7 @@ export default function SalePage({
       </section>
 
       <section
+        className="sf-chip-strip"
         style={{
           padding: "18px 24px",
           borderBottom: "1px solid rgba(255,255,255,0.06)",
@@ -398,6 +402,7 @@ export default function SalePage({
 
                 {sectionProducts.length ? (
                   <div
+                    className="sf-product-grid"
                     style={{
                       display: "grid",
                       gridTemplateColumns:

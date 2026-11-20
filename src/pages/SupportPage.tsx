@@ -1,13 +1,17 @@
-type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder";
+type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder"
 
-type SupportType = "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder";
+type SupportType = "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder"
 
 interface Props {
-  type: SupportType;
-  navigate: (page: Page) => void;
+  type: SupportType
+  navigate: (page: Page) => void
 }
 
-const content: Record<SupportType, { title: string; sub: string; sections: { heading: string; body: string }[] }> = {
+const content: Record<SupportType, {
+  title: string
+  sub: string
+  sections: { heading: string body: string }[]
+}> = {
   about: {
     title: "ABOUT US",
     sub: "The story behind SportFusion",
@@ -136,11 +140,11 @@ const content: Record<SupportType, { title: string; sub: string; sections: { hea
       },
       {
         heading: "Apparel — Men",
-        body: "XS: Chest 34–36\" | S: 36–38\" | M: 38–40\" | L: 40–42\" | XL: 42–44\" | XXL: 44–46\". Measurements are body measurements, not garment measurements.",
+        body: 'XS: Chest 34–36" | S: 36–38" | M: 38–40" | L: 40–42" | XL: 42–44" | XXL: 44–46". Measurements are body measurements, not garment measurements.',
       },
       {
         heading: "Apparel — Women",
-        body: "XS: Bust 32\" Waist 24\" | S: 34\" / 26\" | M: 36\" / 28\" | L: 38\" / 30\" | XL: 40\" / 32\". For performance fits, size up if between sizes.",
+        body: 'XS: Bust 32" Waist 24" | S: 34" / 26" | M: 36" / 28" | L: 38" / 30" | XL: 40" / 32". For performance fits, size up if between sizes.',
       },
       {
         heading: "Kids Sizing",
@@ -174,18 +178,21 @@ const content: Record<SupportType, { title: string; sub: string; sections: { hea
       },
     ],
   },
-};
+}
 
-const accent = "#7CFC89";
-const accentDim = "rgba(124,252,137,0.15)";
+const accent = "#7CFC89"
+const accentDim = "rgba(124,252,137,0.15)"
 
 export default function SupportPage({ type, navigate }: Props) {
-  const page = content[type];
-  const isContact = type === "contact";
-  const isTrack = type === "trackorder";
+  const page = content[type]
+  const isContact = type === "contact"
+  const isTrack = type === "trackorder"
 
   return (
-    <div className="animate-page-in" style={{ background: "#000", minHeight: "80vh" }}>
+    <div
+      className="animate-page-in"
+      style={{ background: "#000", minHeight: "80vh" }}
+    >
       {/* Hero strip */}
       <div
         style={{
@@ -232,7 +239,10 @@ export default function SupportPage({ type, navigate }: Props) {
       </div>
 
       {/* Content */}
-      <div style={{ maxWidth: 860, margin: "0 auto", padding: "56px 24px 80px" }}>
+      <div
+        className="sf-support-content"
+        style={{ maxWidth: 860, margin: "0 auto", padding: "56px 24px 80px" }}
+      >
         {/* Interactive section for track order */}
         {isTrack && (
           <div
@@ -244,10 +254,22 @@ export default function SupportPage({ type, navigate }: Props) {
               marginBottom: 40,
             }}
           >
-            <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.8rem", color: accent, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 16 }}>
+            <p
+              style={{
+                fontFamily: "'Kantumruy Pro', sans-serif",
+                fontSize: "0.8rem",
+                color: accent,
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                marginBottom: 16,
+              }}
+            >
               Track Your Parcel
             </p>
-            <div style={{ display: "flex", gap: 0, marginBottom: 12 }}>
+            <div
+              className="sf-track-form"
+              style={{ display: "flex", gap: 0, marginBottom: 12 }}
+            >
               <input
                 type="text"
                 placeholder="Order number (e.g. SF-123456)"
@@ -295,27 +317,75 @@ export default function SupportPage({ type, navigate }: Props) {
               marginBottom: 40,
             }}
           >
-            <p style={{ fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.8rem", color: accent, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 16 }}>
+            <p
+              style={{
+                fontFamily: "'Kantumruy Pro', sans-serif",
+                fontSize: "0.8rem",
+                color: accent,
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                marginBottom: 16,
+              }}
+            >
               Send Us a Message
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <input
                 type="text"
                 placeholder="Your name"
-                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(53,148,61,0.25)", borderRadius: 6, padding: "11px 14px", color: "#fff", fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.85rem", outline: "none" }}
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(53,148,61,0.25)",
+                  borderRadius: 6,
+                  padding: "11px 14px",
+                  color: "#fff",
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.85rem",
+                  outline: "none",
+                }}
               />
               <input
                 type="email"
                 placeholder="Your email address"
-                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(53,148,61,0.25)", borderRadius: 6, padding: "11px 14px", color: "#fff", fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.85rem", outline: "none" }}
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(53,148,61,0.25)",
+                  borderRadius: 6,
+                  padding: "11px 14px",
+                  color: "#fff",
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.85rem",
+                  outline: "none",
+                }}
               />
               <textarea
                 placeholder="How can we help you?"
                 rows={5}
-                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(53,148,61,0.25)", borderRadius: 6, padding: "11px 14px", color: "#fff", fontFamily: "'Kantumruy Pro', sans-serif", fontSize: "0.85rem", outline: "none", resize: "vertical" }}
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(53,148,61,0.25)",
+                  borderRadius: 6,
+                  padding: "11px 14px",
+                  color: "#fff",
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontSize: "0.85rem",
+                  outline: "none",
+                  resize: "vertical",
+                }}
               />
               <button
-                style={{ background: "linear-gradient(135deg, #35943D, #254A2B)", border: "none", borderRadius: 6, padding: "13px 28px", color: "#fff", fontFamily: "'Kantumruy Pro', sans-serif", fontWeight: 600, fontSize: "0.85rem", cursor: "pointer", alignSelf: "flex-start" }}
+                style={{
+                  background: "linear-gradient(135deg, #35943D, #254A2B)",
+                  border: "none",
+                  borderRadius: 6,
+                  padding: "13px 28px",
+                  color: "#fff",
+                  fontFamily: "'Kantumruy Pro', sans-serif",
+                  fontWeight: 600,
+                  fontSize: "0.85rem",
+                  cursor: "pointer",
+                  alignSelf: "flex-start",
+                }}
               >
                 Send Message
               </button>
@@ -361,7 +431,16 @@ export default function SupportPage({ type, navigate }: Props) {
         </div>
 
         {/* Back nav */}
-        <div style={{ marginTop: 56, paddingTop: 28, borderTop: "1px solid rgba(255,255,255,0.07)", display: "flex", gap: 12, flexWrap: "wrap" }}>
+        <div
+          style={{
+            marginTop: 56,
+            paddingTop: 28,
+            borderTop: "1px solid rgba(255,255,255,0.07)",
+            display: "flex",
+            gap: 12,
+            flexWrap: "wrap",
+          }}
+        >
           <button
             onClick={() => navigate("home")}
             style={{
@@ -377,8 +456,14 @@ export default function SupportPage({ type, navigate }: Props) {
               letterSpacing: "0.06em",
               transition: "all 0.2s",
             }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#35943D"; (e.currentTarget as HTMLElement).style.color = "#fff"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = accentDim; (e.currentTarget as HTMLElement).style.color = accent; }}
+            onMouseEnter={(e) => {
+              ;(e.currentTarget as HTMLElement).style.background = "#35943D"
+              ;(e.currentTarget as HTMLElement).style.color = "#fff"
+            }}
+            onMouseLeave={(e) => {
+              ;(e.currentTarget as HTMLElement).style.background = accentDim
+              ;(e.currentTarget as HTMLElement).style.color = accent
+            }}
           >
             Back to Home
           </button>
@@ -396,13 +481,22 @@ export default function SupportPage({ type, navigate }: Props) {
               letterSpacing: "0.06em",
               transition: "all 0.2s",
             }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "#fff"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.3)"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.5)"; (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.12)"; }}
+            onMouseEnter={(e) => {
+              ;(e.currentTarget as HTMLElement).style.color = "#fff"
+              ;(e.currentTarget as HTMLElement).style.borderColor =
+                "rgba(255,255,255,0.3)"
+            }}
+            onMouseLeave={(e) => {
+              ;(e.currentTarget as HTMLElement).style.color =
+                "rgba(255,255,255,0.5)"
+              ;(e.currentTarget as HTMLElement).style.borderColor =
+                "rgba(255,255,255,0.12)"
+            }}
           >
             Browse Products
           </button>
         </div>
       </div>
     </div>
-  );
+  )
 }

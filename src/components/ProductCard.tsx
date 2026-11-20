@@ -30,6 +30,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
 
   return (
     <div
+      className="sf-product-card"
       onClick={() => onClick(product)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -52,6 +53,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
     >
       {/* Image */}
       <div
+        className="sf-product-card-image"
         style={{
           position: "relative",
           overflow: "hidden",
@@ -138,6 +140,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
 
         {/* Wishlist */}
         <button
+          className="sf-product-card-wishlist"
           onClick={(e) => {
             e.stopPropagation()
             toggleWishlist(product)
@@ -179,6 +182,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
 
         {/* Quick add hover */}
         <div
+          className="sf-product-card-actions"
           style={{
             position: "absolute",
             bottom: 0,
@@ -244,6 +248,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
 
       {/* Info */}
       <div
+        className="sf-product-card-info"
         style={{
           padding: "14px 14px 16px",
           display: "flex",

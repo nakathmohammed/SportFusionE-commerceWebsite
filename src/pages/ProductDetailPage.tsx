@@ -224,12 +224,16 @@ export default function ProductDetailPage({
         </div>
 
         {/* Main product section */}
-        <div style={{ maxWidth: 1400, margin: "0 auto", padding: "40px 24px" }}>
+        <div
+          className="sf-detail-shell"
+          style={{ maxWidth: 1400, margin: "0 auto", padding: "40px 24px" }}
+        >
           <div
+            className="sf-detail-grid"
             style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56 }}
           >
             {/* ── IMAGE PANEL ── */}
-            <div>
+            <div className="sf-detail-gallery">
               {/* Main image */}
               <div
                 style={{
@@ -362,7 +366,10 @@ export default function ProductDetailPage({
               </div>
 
               {/* Thumbnail row */}
-              <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
+              <div
+                className="sf-detail-thumbnails"
+                style={{ display: "flex", gap: 10, marginTop: 12 }}
+              >
                 {thumbs.map((thumb, i) => {
                   const active = activeThumbnail === i
                   const labels = ["Front", "Top", "Detail"]
@@ -428,7 +435,10 @@ export default function ProductDetailPage({
             </div>
 
             {/* ── INFO PANEL ── */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+            <div
+              className="sf-detail-info"
+              style={{ display: "flex", flexDirection: "column", gap: 22 }}
+            >
               {/* Brand + name */}
               <div>
                 <div
@@ -818,7 +828,10 @@ export default function ProductDetailPage({
               </div>
 
               {/* CTA buttons */}
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <div
+                className="sf-detail-actions"
+                style={{ display: "flex", gap: 12, flexWrap: "wrap" }}
+              >
                 <button
                   onClick={handleAddToCart}
                   style={{
@@ -908,6 +921,7 @@ export default function ProductDetailPage({
 
           {/* Tabs */}
           <div
+            className="sf-detail-tabs"
             style={{
               marginTop: 60,
               borderTop: "1px solid rgba(255,255,255,0.06)",

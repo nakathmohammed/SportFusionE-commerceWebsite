@@ -1,12 +1,12 @@
-import { sportCategories } from "../data/products";
+import { sportCategories } from "../data/products"
 
-type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail";
+type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail"
 
 interface Props {
-  navigate: (page: Page, opts?: Record<string, unknown>) => void;
+  navigate: (page: Page, opts?: Record<string, unknown>) => void
 }
 
-const sportDetails: Record<string, { desc: string; bg: string }> = {
+const sportDetails: Record<string, { desc: string bg: string }> = {
   running: {
     desc: "Hit the pavement with top running shoes and performance gear from Nike, Adidas and Puma.",
     bg: "linear-gradient(135deg, #0a1a00 0%, #000 100%)",
@@ -27,7 +27,7 @@ const sportDetails: Record<string, { desc: string; bg: string }> = {
     desc: "Step up to the plate in pro-grade cleats and performance gear for every position on the diamond.",
     bg: "linear-gradient(135deg, #1a0003 0%, #000 100%)",
   },
-};
+}
 
 export default function SportsPage({ navigate }: Props) {
   return (
@@ -76,14 +76,19 @@ export default function SportsPage({ navigate }: Props) {
             margin: "0 auto",
           }}
         >
-          From the track to the court — gear built for every game, every athlete.
+          From the track to the court — gear built for every game, every
+          athlete.
         </p>
       </div>
 
       {/* Sport grid */}
-      <section style={{ padding: "48px 24px 80px" }}>
+      <section
+        className="sf-page-section"
+        style={{ padding: "48px 24px 80px" }}
+      >
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
           <div
+            className="sf-sports-page-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
@@ -91,13 +96,11 @@ export default function SportsPage({ navigate }: Props) {
             }}
           >
             {sportCategories.map((sport) => {
-              const detail = sportDetails[sport.id];
+              const detail = sportDetails[sport.id]
               return (
                 <button
                   key={sport.id}
-                  onClick={() =>
-                    navigate("listing", { sport: sport.name })
-                  }
+                  onClick={() => navigate("listing", { sport: sport.name })}
                   style={{
                     position: "relative",
                     borderRadius: 12,
@@ -111,17 +114,27 @@ export default function SportsPage({ navigate }: Props) {
                     width: "100%",
                   }}
                   onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
-                    (e.currentTarget as HTMLElement).style.boxShadow = "0 16px 48px rgba(53,148,61,0.25)";
-                    (e.currentTarget as HTMLElement).style.borderColor = "#35943D";
+                    ;(e.currentTarget as HTMLElement).style.transform =
+                      "translateY(-4px)"
+                    ;(e.currentTarget as HTMLElement).style.boxShadow =
+                      "0 16px 48px rgba(53,148,61,0.25)"
+                    ;(e.currentTarget as HTMLElement).style.borderColor =
+                      "#35943D"
                   }}
                   onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.transform = "none";
-                    (e.currentTarget as HTMLElement).style.boxShadow = "none";
-                    (e.currentTarget as HTMLElement).style.borderColor = "rgba(53,148,61,0.15)";
+                    ;(e.currentTarget as HTMLElement).style.transform = "none"
+                    ;(e.currentTarget as HTMLElement).style.boxShadow = "none"
+                    ;(e.currentTarget as HTMLElement).style.borderColor =
+                      "rgba(53,148,61,0.15)"
                   }}
                 >
-                  <div style={{ position: "relative", aspectRatio: "16/9", overflow: "hidden" }}>
+                  <div
+                    style={{
+                      position: "relative",
+                      aspectRatio: "16/9",
+                      overflow: "hidden",
+                    }}
+                  >
                     <img
                       src={sport.image}
                       alt={sport.name}
@@ -136,10 +149,18 @@ export default function SportsPage({ navigate }: Props) {
                       style={{
                         position: "absolute",
                         inset: 0,
-                        background: "linear-gradient(180deg, transparent 20%, rgba(0,0,0,0.65) 100%)",
+                        background:
+                          "linear-gradient(180deg, transparent 20%, rgba(0,0,0,0.65) 100%)",
                       }}
                     />
-                    <div style={{ position: "absolute", top: 12, right: 12, fontSize: "2rem" }}>
+                    <div
+                      style={{
+                        position: "absolute",
+                        top: 12,
+                        right: 12,
+                        fontSize: "2rem",
+                      }}
+                    >
                       {sport.icon}
                     </div>
                   </div>
@@ -166,7 +187,13 @@ export default function SportsPage({ navigate }: Props) {
                     >
                       {detail?.desc}
                     </p>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                      }}
+                    >
                       <span
                         style={{
                           fontFamily: "'Kantumruy Pro', sans-serif",
@@ -194,7 +221,7 @@ export default function SportsPage({ navigate }: Props) {
                     </div>
                   </div>
                 </button>
-              );
+              )
             })}
           </div>
         </div>
@@ -203,7 +230,8 @@ export default function SportsPage({ navigate }: Props) {
       {/* Brands strip */}
       <div
         style={{
-          background: "linear-gradient(90deg, #254A2B 0%, #366E3C 50%, #254A2B 100%)",
+          background:
+            "linear-gradient(90deg, #254A2B 0%, #366E3C 50%, #254A2B 100%)",
           padding: "28px 24px",
           textAlign: "center",
         }}
@@ -220,30 +248,44 @@ export default function SportsPage({ navigate }: Props) {
           >
             TOP BRANDS FOR EVERY SPORT
           </p>
-          <div style={{ display: "flex", gap: 32, justifyContent: "center", flexWrap: "wrap" }}>
-            {["Nike", "Adidas", "Puma", "Under Armour", "Reebok"].map((name) => (
-              <button
-                key={name}
-                onClick={() => navigate("listing", { brand: name })}
-                style={{
-                  fontFamily: "'Anton', sans-serif",
-                  fontSize: "1.1rem",
-                  color: "rgba(255,255,255,0.75)",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  letterSpacing: "0.08em",
-                  transition: "color 0.2s",
-                }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "#fff"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.75)"; }}
-              >
-                {name.toUpperCase()}
-              </button>
-            ))}
+          <div
+            style={{
+              display: "flex",
+              gap: 32,
+              justifyContent: "center",
+              flexWrap: "wrap",
+            }}
+          >
+            {["Nike", "Adidas", "Puma", "Under Armour", "Reebok"].map(
+              (name) => (
+                <button
+                  key={name}
+                  onClick={() => navigate("listing", { brand: name })}
+                  style={{
+                    fontFamily: "'Anton', sans-serif",
+                    fontSize: "1.1rem",
+                    color: "rgba(255,255,255,0.75)",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    letterSpacing: "0.08em",
+                    transition: "color 0.2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    ;(e.currentTarget as HTMLElement).style.color = "#fff"
+                  }}
+                  onMouseLeave={(e) => {
+                    ;(e.currentTarget as HTMLElement).style.color =
+                      "rgba(255,255,255,0.75)"
+                  }}
+                >
+                  {name.toUpperCase()}
+                </button>
+              ),
+            )}
           </div>
         </div>
       </div>
     </div>
-  );
+  )
 }

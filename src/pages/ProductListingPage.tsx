@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import { brands, products } from "../data/products"
 import type { Product } from "../data/products"
 import ProductCard from "../components/ProductCard"
@@ -295,6 +295,20 @@ export default function ProductListingPage({
   const [priceMax, setPriceMax] = useState(300)
   const [saleOnly, setSaleOnly] = useState(filter?.sale || false)
   const [sortBy, setSortBy] = useState("featured")
+  const [filtersOpen, setFiltersOpen] = useState(false)
+
+  useEffect(() => {
+    if (!filtersOpen) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setFiltersOpen(false)
+    }
+    document.body.style.overflow = "hidden"
+    window.addEventListener("keydown", closeOnEscape)
+    return () => {
+      document.body.style.overflow = ""
+      window.removeEventListener("keydown", closeOnEscape)
+    }
+  }, [filtersOpen])
 
   const toggleBrand = (b: string) =>
     setSelectedBrands((prev) => {
@@ -449,6 +463,7 @@ export default function ProductListingPage({
     >
       {/* ── Page header ── */}
       <div
+        className="sf-listing-filter-strip"
         style={{
           padding: "44px 24px 28px",
           background: activeBrand
@@ -767,8 +782,22 @@ export default function ProductListingPage({
         </div>
       </div>
 
+      <div className="sf-listing-mobile-toolbar">
+        <button
+          type="button"
+          onClick={() => setFiltersOpen(true)}
+          aria-expanded={filtersOpen}
+          aria-controls="catalog-filters"
+        >
+          <span>Filters</span>
+          {hasFilter && <strong>Active</strong>}
+        </button>
+        <span>{filtered.length} products</span>
+      </div>
+
       {/* ── MAIN: sidebar + grid ── */}
       <div
+        className="sf-listing-layout"
         style={{
           maxWidth: 1400,
           margin: "0 auto",
@@ -779,7 +808,17 @@ export default function ProductListingPage({
         }}
       >
         {/* ════ LEFT SIDEBAR ════ */}
+        {filtersOpen && (
+          <button
+            className="sf-filter-backdrop"
+            type="button"
+            onClick={() => setFiltersOpen(false)}
+            aria-label="Close filters"
+          />
+        )}
         <aside
+          id="catalog-filters"
+          className={`sf-listing-sidebar${filtersOpen ? " is-open" : ""}`}
           style={{
             width: 220,
             flexShrink: 0,
@@ -813,22 +852,32 @@ export default function ProductListingPage({
             >
               FILTERS
             </span>
-            {hasFilter && (
+            <div className="sf-filter-header-actions">
+              {hasFilter && (
+                <button
+                  onClick={clearAll}
+                  style={{
+                    fontFamily: "'Kantumruy Pro', sans-serif",
+                    fontSize: "0.7rem",
+                    color: "#E31837",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    padding: 0,
+                  }}
+                >
+                  Clear all
+                </button>
+              )}
               <button
-                onClick={clearAll}
-                style={{
-                  fontFamily: "'Kantumruy Pro', sans-serif",
-                  fontSize: "0.7rem",
-                  color: "#E31837",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  padding: 0,
-                }}
+                className="sf-filter-close"
+                type="button"
+                onClick={() => setFiltersOpen(false)}
+                aria-label="Close filters"
               >
-                Clear all
+                ×
               </button>
-            )}
+            </div>
           </div>
 
           {/* ── BRAND (multi-select checkboxes) ── */}
@@ -996,6 +1045,13 @@ export default function ProductListingPage({
               </span>
             </div>
           </div>
+          <button
+            className="sf-filter-apply"
+            type="button"
+            onClick={() => setFiltersOpen(false)}
+          >
+            Show {filtered.length} products
+          </button>
         </aside>
 
         {/* ════ PRODUCT GRID ════ */}
@@ -1164,6 +1220,7 @@ export default function ProductListingPage({
             </div>
           ) : (
             <div
+              className="sf-product-grid"
               style={{
                 display: "grid",
                 gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",

@@ -303,6 +303,7 @@ export default function HomePage({
     <div className="animate-page-in" style={{ background: "#000" }}>
       {/* ── HERO SECTION ── */}
       <section
+        className="sf-home-hero"
         style={{
           position: "relative",
           minHeight: "100vh",
@@ -336,6 +337,7 @@ export default function HomePage({
 
         {/* Hero content */}
         <div
+          className="sf-home-hero-content"
           style={{
             position: "relative",
             zIndex: 1,
@@ -560,6 +562,7 @@ export default function HomePage({
 
           {/* Category tabs — each navigates to listing filtered by category */}
           <div
+            className="sf-home-hero-tabs"
             style={{
               display: "flex",
               justifyContent: "center",
@@ -641,6 +644,7 @@ export default function HomePage({
 
       {/* ── TOP BRANDS ROW ── */}
       <section
+        className="sf-home-section sf-home-brands"
         ref={brandsReveal.ref}
         style={{
           padding: "60px 24px 48px",
@@ -765,6 +769,7 @@ export default function HomePage({
 
       {/* ── FEATURED PRODUCTS ── */}
       <section
+        className="sf-home-section"
         ref={featuredReveal.ref}
         style={{
           padding: "20px 24px 60px",
@@ -877,6 +882,7 @@ export default function HomePage({
           </div>
 
           <div
+            className="sf-product-grid sf-featured-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
@@ -897,6 +903,7 @@ export default function HomePage({
 
       {/* ── SPORTS CATEGORIES ── */}
       <section
+        className="sf-home-section"
         ref={sportsReveal.ref}
         style={{
           padding: "60px 24px",
@@ -934,6 +941,7 @@ export default function HomePage({
           </div>
 
           <div
+            className="sf-sport-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
@@ -1024,7 +1032,10 @@ export default function HomePage({
       </section>
 
       {/* ── PROMO BANNER CAROUSEL ── */}
-      <section style={{ padding: "0 24px 60px" }}>
+      <section
+        className="sf-home-section sf-promo-section"
+        style={{ padding: "0 24px 60px" }}
+      >
         <div style={{ maxWidth: 1400, margin: "0 auto" }}>
           <div
             style={{
@@ -1034,6 +1045,7 @@ export default function HomePage({
             }}
           >
             <div
+              className="sf-promo-banner"
               style={{
                 position: "relative",
                 minHeight: 400,
@@ -1054,6 +1066,7 @@ export default function HomePage({
                 }}
               />
               <div
+                className="sf-promo-banner-content"
                 style={{
                   position: "absolute",
                   inset: 0,
@@ -1236,6 +1249,7 @@ export default function HomePage({
 
       {/* ── LATEST DEALS ── */}
       <section
+        className="sf-home-section"
         ref={dealsReveal.ref}
         style={{
           padding: "20px 24px 60px",
@@ -1305,13 +1319,13 @@ export default function HomePage({
 
           {/* Promo tiles */}
           <div
+            className="sf-deals-grid"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(3, 1fr)",
               gap: 16,
               marginBottom: 32,
             }}
-            className="grid-cols-1 sm:grid-cols-3"
           >
             {dealTiles.map((tile) => (
               <button
