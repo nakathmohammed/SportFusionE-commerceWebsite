@@ -1581,24 +1581,18 @@ button:focus-visible > .top-brand-logo {
 
 .sportfusion-logo-header {
   width: 200px;
-  height: 43px;
+  height: auto;
+  aspect-ratio: 378 / 82;
 }
 
-.sportfusion-reference-crop {
-  position: relative;
-  display: block;
-  width: 200px;
-  height: 43px;
-  overflow: hidden;
+.sportfusion-logo-header .sportfusion-header-art {
+  width: 100%;
+  height: auto;
 }
 
-.sportfusion-logo-header .sportfusion-reference-art {
-  position: absolute;
-  left: -57px;
-  top: -76px;
-  width: 322px;
-  height: 215px;
-  max-width: none;
+.sf-header-row,
+.sf-header-logo-button {
+  align-items: center;
 }
 
 .sportfusion-logo-loading {
@@ -1693,15 +1687,8 @@ button:focus-visible > .top-brand-logo {
 }
 
 @media (max-width: 1100px) {
-  .sportfusion-logo-header,
-  .sportfusion-reference-crop {
+  .sportfusion-logo-header {
     width: 174px;
-  }
-
-  .sportfusion-logo-header .sportfusion-reference-art {
-    left: -50px;
-    top: -66px;
-    width: 280px;
   }
 
   .sf-product-grid {
@@ -1745,16 +1732,16 @@ button:focus-visible > .top-brand-logo {
     max-height: none;
   }
 
-  .sf-listing-filter-strip {
+  .sf-catalog-filter-strip {
     overflow-x: auto;
     scrollbar-width: none;
   }
 
-  .sf-listing-filter-strip::-webkit-scrollbar {
+  .sf-catalog-filter-strip::-webkit-scrollbar {
     display: none;
   }
 
-  .sf-listing-filter-strip > div {
+  .sf-catalog-filter-options {
     width: max-content;
     min-width: 100%;
     flex-wrap: nowrap !important;
@@ -1915,16 +1902,8 @@ button:focus-visible > .top-brand-logo {
     height: 58px !important;
   }
 
-  .sportfusion-logo-header,
-  .sportfusion-reference-crop {
+  .sportfusion-logo-header {
     width: 136px;
-    height: 38px;
-  }
-
-  .sportfusion-logo-header .sportfusion-reference-art {
-    left: -39px;
-    top: -53px;
-    width: 219px;
   }
 
   .sf-header-actions {
@@ -2264,15 +2243,8 @@ button:focus-visible > .top-brand-logo {
 }
 
 @media (max-width: 380px) {
-  .sportfusion-logo-header,
-  .sportfusion-reference-crop {
+  .sportfusion-logo-header {
     width: 104px;
-  }
-
-  .sportfusion-logo-header .sportfusion-reference-art {
-    left: -30px;
-    top: -44px;
-    width: 168px;
   }
 
   .sf-header-actions > button {

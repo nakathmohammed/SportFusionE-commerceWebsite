@@ -1,5 +1,6 @@
 import symbol from "@/imports/SPORTFUSION_S_SYMBOL.png"
 import fullReference from "@/imports/SPORTFUSION_FULL_REFERENCE.png"
+import headerLogo from "../assets/sportfusion-header-logo.png"
 
 interface Props {
   variant: "header" | "loading" | "footer"
@@ -13,13 +14,7 @@ export default function SportFusionLogo({ variant }: Props) {
         role="img"
         aria-label="SportFusion"
       >
-        <span className="sportfusion-reference-crop">
-          <img
-            className="sportfusion-reference-art"
-            src={fullReference}
-            alt=""
-          />
-        </span>
+        <img className="sportfusion-header-art" src={headerLogo} alt="" />
       </div>
     )
   }

@@ -19,6 +19,7 @@ import SalePage from "./pages/SalePage"
 import ProductListingPage from "./pages/ProductListingPage"
 import ProductDetailPage from "./pages/ProductDetailPage"
 import SupportPage from "./pages/SupportPage"
+import { APPROVED_SPORTS } from "./constants/catalog"
 
 export type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail" | "about" | "contact" | "faq" | "shipping" | "returns" | "sizeguide" | "trackorder"
 
@@ -53,14 +54,7 @@ const pagePaths: Partial<Record<Page, string>> = {
 }
 
 const brandSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-")
-const supportedSports = [
-  "Baseball",
-  "Basketball",
-  "Football",
-  "Golf",
-  "Running",
-  "Tennis",
-]
+const supportedSports = APPROVED_SPORTS
 const sportSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-")
 
 const getRouteFromLocation = (): { nav: NavState product: Product | null } => {

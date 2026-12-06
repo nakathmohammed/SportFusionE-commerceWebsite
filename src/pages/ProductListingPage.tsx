@@ -3,6 +3,7 @@ import { brands, products } from "../data/products"
 import type { Product } from "../data/products"
 import ProductCard from "../components/ProductCard"
 import { searchProducts } from "../utils/productSearch"
+import { APPROVED_CATEGORIES, APPROVED_SPORTS } from "../constants/catalog"
 
 type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail"
 
@@ -29,9 +30,10 @@ const GENDERS = [
 
 const TYPES = [
   { value: "all", label: "All Types" },
-  { value: "Shoes", label: "Shoes" },
-  { value: "Apparel", label: "Apparel" },
-  { value: "Accessories", label: "Accessories" },
+  ...APPROVED_CATEGORIES.map((category) => ({
+    value: category,
+    label: category,
+  })),
 ]
 
 const BRANDS = [
@@ -43,14 +45,7 @@ const BRANDS = [
   "New Balance",
 ] as const
 
-const SPORTS = [
-  "Baseball",
-  "Basketball",
-  "Football",
-  "Golf",
-  "Running",
-  "Tennis",
-] as const
+const SPORTS = APPROVED_SPORTS
 
 const normalizeCatalogValue = (value: string | undefined) =>
   value
@@ -286,14 +281,9 @@ export default function ProductListingPage({
     () =>
       products.filter((product) => {
         if (activeBrand && product.brand !== activeBrand.name) return false
-        if (
-          activeSport &&
-          product.sport?.toLowerCase() !== activeSport.toLowerCase()
-        )
-          return false
         return true
       }),
-    [activeBrand, activeSport],
+    [activeBrand],
   )
   const searchResults = useMemo(
     () =>
@@ -325,7 +315,6 @@ export default function ProductListingPage({
   const [selectedBrands, setSelectedBrands] = useState<Set<string>>(new Set())
   const [selectedSport, setSelectedSport] = useState(activeSport || "all")
   const [selectedSizes, setSelectedSizes] = useState<Set<string>>(new Set())
-  const [selectedColors, setSelectedColors] = useState<Set<string>>(new Set())
   const [priceMax, setPriceMax] = useState(300)
   const [saleOnly, setSaleOnly] = useState(filter?.sale || false)
   const [sortBy, setSortBy] = useState("featured")
@@ -358,20 +347,12 @@ export default function ProductListingPage({
       return next
     })
 
-  const toggleColor = (color: string) =>
-    setSelectedColors((previous) => {
-      const next = new Set(previous)
-      next.has(color) ? next.delete(color) : next.add(color)
-      return next
-    })
-
   const clearAll = () => {
     setGender(initialGender)
     setType(initialType)
     setSelectedBrands(new Set())
     setSelectedSport(activeSport || "all")
     setSelectedSizes(new Set())
-    setSelectedColors(new Set())
     setPriceMax(300)
     setSaleOnly(false)
     setSortBy("featured")
@@ -412,12 +393,6 @@ export default function ProductListingPage({
         !p.sizes?.some((size) => selectedSizes.has(size))
       )
         return false
-      // Colour (any selected colour can match)
-      if (
-        selectedColors.size > 0 &&
-        !p.colors?.some((color) => selectedColors.has(color))
-      )
-        return false
       // Max price
       if (p.price > priceMax) return false
       // Sale only
@@ -441,7 +416,6 @@ export default function ProductListingPage({
     selectedBrands,
     selectedSport,
     selectedSizes,
-    selectedColors,
     priceMax,
     saleOnly,
     sortBy,
@@ -454,23 +428,11 @@ export default function ProductListingPage({
     gender !== "all" ||
     type !== "all" ||
     selectedBrands.size > 0 ||
-    (!activeSport && selectedSport !== "all") ||
+    selectedSport !== (activeSport || "all") ||
     selectedSizes.size > 0 ||
-    selectedColors.size > 0 ||
     saleOnly ||
     priceMax < 300
 
-  const availableSports = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          searchScopedProducts
-            .map((product) => product.sport)
-            .filter(Boolean) as string[],
-        ),
-      ).sort(),
-    [searchScopedProducts],
-  )
   const availableSizes = useMemo(
     () =>
       Array.from(
@@ -478,16 +440,48 @@ export default function ProductListingPage({
       ).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })),
     [searchScopedProducts],
   )
-  const availableColors = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          searchScopedProducts.flatMap((product) => product.colors ?? []),
-        ),
-      ).sort(),
-    [searchScopedProducts],
-  )
 
+  const sportCounts = useMemo(() => {
+    const base = searchScopedProducts.filter((product) => {
+      if (gender !== "all" && product.gender !== gender) return false
+      if (type !== "all" && product.category !== type) return false
+      if (
+        selectedBrands.size > 0 &&
+        !Array.from(selectedBrands).some(
+          (brand) =>
+            normalizeCatalogValue(brand) ===
+            normalizeCatalogValue(product.brand),
+        )
+      )
+        return false
+      if (
+        selectedSizes.size > 0 &&
+        !product.sizes?.some((size) => selectedSizes.has(size))
+      )
+        return false
+      if (product.price > priceMax) return false
+      if (saleOnly && !product.isSale) return false
+      return true
+    })
+
+    return {
+      all: base.length,
+      ...Object.fromEntries(
+        SPORTS.map((sport) => [
+          sport,
+          base.filter((product) => product.sport === sport).length,
+        ]),
+      ),
+    }
+  }, [
+    gender,
+    type,
+    selectedBrands,
+    selectedSizes,
+    priceMax,
+    saleOnly,
+    searchScopedProducts,
+  ])
   // Per-brand counts across current gender+type+price (not brand) filters — for sidebar badges
   const brandCounts = useMemo(() => {
     const base = searchScopedProducts.filter((p) => {
@@ -501,11 +495,6 @@ export default function ProductListingPage({
       if (
         selectedSizes.size > 0 &&
         !p.sizes?.some((size) => selectedSizes.has(size))
-      )
-        return false
-      if (
-        selectedColors.size > 0 &&
-        !p.colors?.some((color) => selectedColors.has(color))
       )
         return false
       if (p.price > priceMax) return false
@@ -522,7 +511,6 @@ export default function ProductListingPage({
     type,
     selectedSport,
     selectedSizes,
-    selectedColors,
     priceMax,
     saleOnly,
     searchScopedProducts,
@@ -532,8 +520,8 @@ export default function ProductListingPage({
     ? `RESULTS FOR "${filter.search.toUpperCase()}"`
     : activeBrand
       ? `${activeBrand.name.toUpperCase()}`
-      : activeSport
-        ? `${activeSport.toUpperCase()} GEAR`
+      : selectedSport !== "all"
+        ? `${selectedSport.toUpperCase()} GEAR`
         : "ALL PRODUCTS"
 
   return (
@@ -698,6 +686,7 @@ export default function ProductListingPage({
 
       {/* ── TOP FILTER STRIP: Gender · Type · Sale ── */}
       <div
+        className="sf-catalog-filter-strip"
         style={{
           padding: "12px 24px",
           borderBottom: "1px solid rgba(255,255,255,0.05)",
@@ -705,6 +694,7 @@ export default function ProductListingPage({
         }}
       >
         <div
+          className="sf-catalog-filter-options"
           style={{
             maxWidth: 1400,
             margin: "0 auto",
@@ -800,38 +790,34 @@ export default function ProductListingPage({
           >
             SPORT:
           </span>
-          {(activeSport ? [activeSport] : ["all", ...availableSports]).map(
-            (sport) => (
-              <button
-                key={sport}
-                onClick={() => {
-                  if (!activeSport) setSelectedSport(sport)
-                }}
-                style={{
-                  padding: "5px 13px",
-                  borderRadius: 20,
-                  border:
-                    selectedSport === sport
-                      ? "1px solid #35943D"
-                      : "1px solid rgba(255,255,255,0.1)",
-                  background:
-                    selectedSport === sport
-                      ? "rgba(53,148,61,0.18)"
-                      : "transparent",
-                  color:
-                    selectedSport === sport
-                      ? "#7CFC89"
-                      : "rgba(255,255,255,0.52)",
-                  fontFamily: "'Kantumruy Pro', sans-serif",
-                  fontSize: "0.77rem",
-                  cursor: activeSport ? "default" : "pointer",
-                  transition: "all 0.15s",
-                }}
-              >
-                {sport === "all" ? "All Sports" : sport}
-              </button>
-            ),
-          )}
+          {["all", ...SPORTS].map((sport) => (
+            <button
+              key={sport}
+              onClick={() => setSelectedSport(sport)}
+              style={{
+                padding: "5px 13px",
+                borderRadius: 20,
+                border:
+                  selectedSport === sport
+                    ? "1px solid #35943D"
+                    : "1px solid rgba(255,255,255,0.1)",
+                background:
+                  selectedSport === sport
+                    ? "rgba(53,148,61,0.18)"
+                    : "transparent",
+                color:
+                  selectedSport === sport
+                    ? "#7CFC89"
+                    : "rgba(255,255,255,0.52)",
+                fontFamily: "'Kantumruy Pro', sans-serif",
+                fontSize: "0.77rem",
+                cursor: "pointer",
+                transition: "all 0.15s",
+              }}
+            >
+              {sport === "all" ? "All Sports" : sport} ({sportCounts[sport]})
+            </button>
+          ))}
 
           {/* Sale checkbox */}
           <label
@@ -998,10 +984,6 @@ export default function ProductListingPage({
                             selectedSport.toLowerCase()) &&
                         (selectedSizes.size === 0 ||
                           p.sizes?.some((size) => selectedSizes.has(size))) &&
-                        (selectedColors.size === 0 ||
-                          p.colors?.some((color) =>
-                            selectedColors.has(color),
-                          )) &&
                         p.price <= priceMax &&
                         (!saleOnly || p.isSale),
                     ).length
@@ -1060,46 +1042,6 @@ export default function ProductListingPage({
                     >
                       {size}
                     </button>
-                  )
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* ── COLOUR ── */}
-          {availableColors.length > 0 && (
-            <div
-              style={{
-                padding: "16px 18px",
-                borderBottom: "1px solid rgba(255,255,255,0.05)",
-              }}
-            >
-              <SLabel>Colour</SLabel>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                {availableColors.map((color) => {
-                  const checked = selectedColors.has(color)
-                  return (
-                    <button
-                      key={color}
-                      type="button"
-                      title={`Filter by ${color}`}
-                      aria-label={`Filter by colour ${color}`}
-                      aria-pressed={checked}
-                      onClick={() => toggleColor(color)}
-                      style={{
-                        width: 30,
-                        height: 30,
-                        borderRadius: "50%",
-                        border: checked
-                          ? "3px solid #7CFC89"
-                          : "2px solid rgba(255,255,255,0.22)",
-                        background: color,
-                        cursor: "pointer",
-                        boxShadow: checked
-                          ? "0 0 0 2px #071008, 0 0 12px rgba(124,252,137,0.45)"
-                          : "none",
-                      }}
-                    />
                   )
                 })}
               </div>
@@ -1220,13 +1162,6 @@ export default function ProductListingPage({
                   key={size}
                   label={`Size ${size}`}
                   onRemove={() => toggleSize(size)}
-                />
-              ))}
-              {Array.from(selectedColors).map((color) => (
-                <FilterPill
-                  key={color}
-                  label={`Colour ${color}`}
-                  onRemove={() => toggleColor(color)}
                 />
               ))}
               {saleOnly && (

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react"
 import { brands, products } from "../data/products"
 import SearchSuggestions from "./SearchSuggestions"
 import SportFusionLogo from "./SportFusionLogo"
+import { APPROVED_CATEGORIES, APPROVED_SPORTS } from "../constants/catalog"
 import {
   getSearchSuggestions,
   type SearchSuggestion,
@@ -21,20 +22,18 @@ interface Props {
   onAccountClick: () => void
 }
 
-const sportItems = [
-  "Baseball",
-  "Running",
-  "Basketball",
-  "Football",
-  "Tennis",
-  "Golf",
-]
+const sportItems = APPROVED_SPORTS
 
-const categoryItems = [
-  { label: "Shoes", glyph: "👟" },
-  { label: "Apparel", glyph: "👕" },
-  { label: "Accessories", glyph: "🎒" },
-]
+const categoryGlyphs = {
+  Shoes: "👟",
+  Apparel: "👕",
+  Accessories: "🎒",
+} as const
+
+const categoryItems = APPROVED_CATEGORIES.map((label) => ({
+  label,
+  glyph: categoryGlyphs[label],
+}))
 
 export default function Header({
   currentPage,
@@ -170,6 +169,7 @@ export default function Header({
           style={{ maxWidth: 1400, margin: "0 auto", padding: "0 24px" }}
         >
           <div
+            className="sf-header-row"
             style={{
               display: "flex",
               alignItems: "center",
@@ -179,6 +179,7 @@ export default function Header({
           >
             {/* Logo */}
             <button
+              className="sf-header-logo-button"
               onClick={() => handleNav("home")}
               style={{
                 display: "flex",
