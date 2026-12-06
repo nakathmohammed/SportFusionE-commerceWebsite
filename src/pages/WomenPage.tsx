@@ -2,6 +2,7 @@ import { useState, useMemo } from "react"
 import { products } from "../data/products"
 import type { Product } from "../data/products"
 import ProductCard from "../components/ProductCard"
+import womensCollectionBanner from "../assets/womens-collection-2026-banner.png"
 
 type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "listing" | "detail"
 
@@ -220,134 +221,66 @@ export default function WomenPage({
   return (
     <div className="animate-page-in" style={{ background: "#000" }}>
       {/* ── Hero ── */}
-      <div
-        className="sf-audience-hero"
-        style={{
-          position: "relative",
-          height: "clamp(320px, 50vw, 520px)",
-          overflow: "hidden",
-          background: "#0a0a0a",
-        }}
-      >
+      <div className="sf-women-hero">
         <img
-          src="https://images.unsplash.com/photo-1711598850173-0b0a0f69b4f4?w=1600&h=600&fit=crop&auto=format"
-          alt="Women's Collection"
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "center 30%",
-          }}
+          className="sf-women-hero-image"
+          src={womensCollectionBanner}
+          alt="Women's Collection 2026 — Move Without Limits"
         />
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 60%, transparent 100%)",
-          }}
-        />
-        <div
-          className="sf-audience-hero-content"
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: "0 60px",
-          }}
-        >
-          <span
+        <div className="sf-women-hero-actions">
+          <button
+            onClick={() => navigate("listing", { gender: "women" })}
             style={{
-              fontFamily: "'Kantumruy Pro', sans-serif",
-              fontSize: "0.72rem",
-              letterSpacing: "0.3em",
-              color: "#7CFC89",
-              textTransform: "uppercase",
-              marginBottom: 12,
-            }}
-          >
-            Women's Collection 2026
-          </span>
-          <h1
-            style={{
-              fontFamily: "'Anton', sans-serif",
-              fontSize: "clamp(3rem, 8vw, 6rem)",
+              background: "linear-gradient(135deg, #35943D, #254A2B)",
+              border: "none",
+              borderRadius: 6,
+              padding: "14px 32px",
               color: "#fff",
-              lineHeight: 0.95,
-              letterSpacing: "0.02em",
-              marginBottom: 14,
+              fontFamily: "'Kantumruy Pro', sans-serif",
+              fontWeight: 700,
+              fontSize: "0.9rem",
+              cursor: "pointer",
+              transition: "all 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              ;(e.currentTarget as HTMLElement).style.transform =
+                "translateY(-2px)"
+              ;(e.currentTarget as HTMLElement).style.boxShadow =
+                "0 6px 20px rgba(53,148,61,0.4)"
+            }}
+            onMouseLeave={(e) => {
+              ;(e.currentTarget as HTMLElement).style.transform = "none"
+              ;(e.currentTarget as HTMLElement).style.boxShadow = "none"
             }}
           >
-            WOMEN'S
-          </h1>
-          <p
+            Shop Women's
+          </button>
+          <button
+            onClick={() => navigate("sale")}
             style={{
-              fontFamily: "'Crimson Text', serif",
-              fontSize: "1.3rem",
-              fontStyle: "italic",
-              color: "rgba(255,255,255,0.85)",
-              marginBottom: 28,
+              background: "transparent",
+              border: "2px solid rgba(255,255,255,0.5)",
+              borderRadius: 6,
+              padding: "14px 32px",
+              color: "#fff",
+              fontFamily: "'Kantumruy Pro', sans-serif",
+              fontWeight: 600,
+              fontSize: "0.9rem",
+              cursor: "pointer",
+              transition: "all 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              ;(e.currentTarget as HTMLElement).style.borderColor = "#7CFC89"
+              ;(e.currentTarget as HTMLElement).style.color = "#7CFC89"
+            }}
+            onMouseLeave={(e) => {
+              ;(e.currentTarget as HTMLElement).style.borderColor =
+                "rgba(255,255,255,0.5)"
+              ;(e.currentTarget as HTMLElement).style.color = "#fff"
             }}
           >
-            Move without limits. Perform at your best.
-          </p>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <button
-              onClick={() => navigate("listing", { gender: "women" })}
-              style={{
-                background: "linear-gradient(135deg, #35943D, #254A2B)",
-                border: "none",
-                borderRadius: 6,
-                padding: "14px 32px",
-                color: "#fff",
-                fontFamily: "'Kantumruy Pro', sans-serif",
-                fontWeight: 700,
-                fontSize: "0.9rem",
-                cursor: "pointer",
-                transition: "all 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                ;(e.currentTarget as HTMLElement).style.transform =
-                  "translateY(-2px)"
-                ;(e.currentTarget as HTMLElement).style.boxShadow =
-                  "0 6px 20px rgba(53,148,61,0.4)"
-              }}
-              onMouseLeave={(e) => {
-                ;(e.currentTarget as HTMLElement).style.transform = "none"
-                ;(e.currentTarget as HTMLElement).style.boxShadow = "none"
-              }}
-            >
-              Shop Women's
-            </button>
-            <button
-              onClick={() => navigate("sale")}
-              style={{
-                background: "transparent",
-                border: "2px solid rgba(255,255,255,0.5)",
-                borderRadius: 6,
-                padding: "14px 32px",
-                color: "#fff",
-                fontFamily: "'Kantumruy Pro', sans-serif",
-                fontWeight: 600,
-                fontSize: "0.9rem",
-                cursor: "pointer",
-                transition: "all 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                ;(e.currentTarget as HTMLElement).style.borderColor = "#7CFC89"
-                ;(e.currentTarget as HTMLElement).style.color = "#7CFC89"
-              }}
-              onMouseLeave={(e) => {
-                ;(e.currentTarget as HTMLElement).style.borderColor =
-                  "rgba(255,255,255,0.5)"
-                ;(e.currentTarget as HTMLElement).style.color = "#fff"
-              }}
-            >
-              View Sale
-            </button>
-          </div>
+            View Sale
+          </button>
         </div>
       </div>
 
