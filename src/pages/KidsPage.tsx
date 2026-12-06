@@ -298,7 +298,7 @@ export default function KidsPage({
               marginBottom: 12,
             }}
           >
-            Kids' Collection 2024
+            Kids' Collection 2026
           </span>
           <h1
             style={{

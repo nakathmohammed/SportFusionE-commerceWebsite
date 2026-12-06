@@ -247,7 +247,7 @@ export default function HomePage({
     },
     {
       bg: "https://images.unsplash.com/photo-1656880058461-9d2d09d5ca6d?w=1400&h=600&fit=crop&auto=format",
-      tag: "Men's 2024",
+      tag: "Men's 2026",
       headline: "GEAR UP.\nPLAY STRONG.",
       cta: "Shop Men",
       page: "men" as Page,

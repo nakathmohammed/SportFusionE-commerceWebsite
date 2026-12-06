@@ -26,18 +26,14 @@ const sportItems = [
   "Running",
   "Basketball",
   "Football",
-  "Training",
-  "Soccer",
   "Tennis",
   "Golf",
-  "Yoga",
 ]
 
 const categoryItems = [
   { label: "Shoes", glyph: "👟" },
   { label: "Apparel", glyph: "👕" },
   { label: "Accessories", glyph: "🎒" },
-  { label: "Equipment", glyph: "🏋️" },
 ]
 
 export default function Header({
@@ -735,6 +731,38 @@ export default function Header({
                     }}
                   >
                     {brand.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="sf-mobile-brands">
+              <span>Shop by sport</span>
+              <div>
+                {sportItems.map((sport) => (
+                  <button
+                    key={sport}
+                    onClick={() => {
+                      navigate("listing", { sport })
+                      setMobileMenuOpen(false)
+                    }}
+                  >
+                    {sport}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="sf-mobile-brands">
+              <span>Shop by category</span>
+              <div>
+                {categoryItems.map((category) => (
+                  <button
+                    key={category.label}
+                    onClick={() => {
+                      navigate("listing", { category: category.label })
+                      setMobileMenuOpen(false)
+                    }}
+                  >
+                    {category.label}
                   </button>
                 ))}
               </div>

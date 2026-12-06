@@ -43,6 +43,29 @@ const BRANDS = [
   "New Balance",
 ] as const
 
+const SPORTS = [
+  "Baseball",
+  "Basketball",
+  "Football",
+  "Golf",
+  "Running",
+  "Tennis",
+] as const
+
+const normalizeCatalogValue = (value: string | undefined) =>
+  value
+    ?.trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "") ?? ""
+
+const findCanonicalValue = <T extends string,>(
+  value: string | undefined,
+  options: readonly T[],
+) =>
+  options.find(
+    (option) => normalizeCatalogValue(option) === normalizeCatalogValue(value),
+  )
+
 const brandAccent: Record<string, string> = {
   Nike: "#FF6B35",
   Adidas: "#aaaaaa",
@@ -245,10 +268,20 @@ export default function ProductListingPage({
   onAddToCart,
   filter,
 }: Props) {
+  const initialGender =
+    findCanonicalValue(filter?.gender, GENDERS.map((option) => option.value)) ??
+    "all"
+  const initialType =
+    findCanonicalValue(filter?.category, TYPES.map((option) => option.value)) ??
+    "all"
   const activeBrand = filter?.brand
-    ? brands.find((brand) => brand.name === filter.brand)
+    ? brands.find(
+        (brand) =>
+          normalizeCatalogValue(brand.name) ===
+          normalizeCatalogValue(filter.brand),
+      )
     : undefined
-  const activeSport = filter?.sport
+  const activeSport = findCanonicalValue(filter?.sport, SPORTS)
   const scopedProducts = useMemo(
     () =>
       products.filter((product) => {
@@ -287,11 +320,12 @@ export default function ProductListingPage({
     searchResults.length > 0 &&
     searchResults.every((result) => !result.exact)
   // Initialise from incoming filter opts (e.g. navigating from Sports page)
-  const [gender, setGender] = useState(filter?.gender || "all")
-  const [type, setType] = useState(filter?.category || "all")
+  const [gender, setGender] = useState(initialGender)
+  const [type, setType] = useState(initialType)
   const [selectedBrands, setSelectedBrands] = useState<Set<string>>(new Set())
   const [selectedSport, setSelectedSport] = useState(activeSport || "all")
   const [selectedSizes, setSelectedSizes] = useState<Set<string>>(new Set())
+  const [selectedColors, setSelectedColors] = useState<Set<string>>(new Set())
   const [priceMax, setPriceMax] = useState(300)
   const [saleOnly, setSaleOnly] = useState(filter?.sale || false)
   const [sortBy, setSortBy] = useState("featured")
@@ -324,12 +358,20 @@ export default function ProductListingPage({
       return next
     })
 
+  const toggleColor = (color: string) =>
+    setSelectedColors((previous) => {
+      const next = new Set(previous)
+      next.has(color) ? next.delete(color) : next.add(color)
+      return next
+    })
+
   const clearAll = () => {
-    setGender("all")
-    setType("all")
+    setGender(initialGender)
+    setType(initialType)
     setSelectedBrands(new Set())
     setSelectedSport(activeSport || "all")
     setSelectedSizes(new Set())
+    setSelectedColors(new Set())
     setPriceMax(300)
     setSaleOnly(false)
     setSortBy("featured")
@@ -338,11 +380,26 @@ export default function ProductListingPage({
   const filtered = useMemo(() => {
     let list = searchScopedProducts.filter((p) => {
       // Gender
-      if (gender !== "all" && p.gender !== gender) return false
+      if (
+        gender !== "all" &&
+        normalizeCatalogValue(p.gender) !== normalizeCatalogValue(gender)
+      )
+        return false
       // Type / category
-      if (type !== "all" && p.category !== type) return false
+      if (
+        type !== "all" &&
+        normalizeCatalogValue(p.category) !== normalizeCatalogValue(type)
+      )
+        return false
       // Brands (multi-select — empty = all)
-      if (selectedBrands.size > 0 && !selectedBrands.has(p.brand)) return false
+      if (
+        selectedBrands.size > 0 &&
+        !Array.from(selectedBrands).some(
+          (brand) =>
+            normalizeCatalogValue(brand) === normalizeCatalogValue(p.brand),
+        )
+      )
+        return false
       // Sport
       if (
         selectedSport !== "all" &&
@@ -353,6 +410,12 @@ export default function ProductListingPage({
       if (
         selectedSizes.size > 0 &&
         !p.sizes?.some((size) => selectedSizes.has(size))
+      )
+        return false
+      // Colour (any selected colour can match)
+      if (
+        selectedColors.size > 0 &&
+        !p.colors?.some((color) => selectedColors.has(color))
       )
         return false
       // Max price
@@ -378,6 +441,7 @@ export default function ProductListingPage({
     selectedBrands,
     selectedSport,
     selectedSizes,
+    selectedColors,
     priceMax,
     saleOnly,
     sortBy,
@@ -392,6 +456,7 @@ export default function ProductListingPage({
     selectedBrands.size > 0 ||
     (!activeSport && selectedSport !== "all") ||
     selectedSizes.size > 0 ||
+    selectedColors.size > 0 ||
     saleOnly ||
     priceMax < 300
 
@@ -413,6 +478,15 @@ export default function ProductListingPage({
       ).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })),
     [searchScopedProducts],
   )
+  const availableColors = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          searchScopedProducts.flatMap((product) => product.colors ?? []),
+        ),
+      ).sort(),
+    [searchScopedProducts],
+  )
 
   // Per-brand counts across current gender+type+price (not brand) filters — for sidebar badges
   const brandCounts = useMemo(() => {
@@ -429,6 +503,11 @@ export default function ProductListingPage({
         !p.sizes?.some((size) => selectedSizes.has(size))
       )
         return false
+      if (
+        selectedColors.size > 0 &&
+        !p.colors?.some((color) => selectedColors.has(color))
+      )
+        return false
       if (p.price > priceMax) return false
       if (saleOnly && !p.isSale) return false
       return true
@@ -443,6 +522,7 @@ export default function ProductListingPage({
     type,
     selectedSport,
     selectedSizes,
+    selectedColors,
     priceMax,
     saleOnly,
     searchScopedProducts,
@@ -918,6 +998,10 @@ export default function ProductListingPage({
                             selectedSport.toLowerCase()) &&
                         (selectedSizes.size === 0 ||
                           p.sizes?.some((size) => selectedSizes.has(size))) &&
+                        (selectedColors.size === 0 ||
+                          p.colors?.some((color) =>
+                            selectedColors.has(color),
+                          )) &&
                         p.price <= priceMax &&
                         (!saleOnly || p.isSale),
                     ).length
@@ -976,6 +1060,46 @@ export default function ProductListingPage({
                     >
                       {size}
                     </button>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* ── COLOUR ── */}
+          {availableColors.length > 0 && (
+            <div
+              style={{
+                padding: "16px 18px",
+                borderBottom: "1px solid rgba(255,255,255,0.05)",
+              }}
+            >
+              <SLabel>Colour</SLabel>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {availableColors.map((color) => {
+                  const checked = selectedColors.has(color)
+                  return (
+                    <button
+                      key={color}
+                      type="button"
+                      title={`Filter by ${color}`}
+                      aria-label={`Filter by colour ${color}`}
+                      aria-pressed={checked}
+                      onClick={() => toggleColor(color)}
+                      style={{
+                        width: 30,
+                        height: 30,
+                        borderRadius: "50%",
+                        border: checked
+                          ? "3px solid #7CFC89"
+                          : "2px solid rgba(255,255,255,0.22)",
+                        background: color,
+                        cursor: "pointer",
+                        boxShadow: checked
+                          ? "0 0 0 2px #071008, 0 0 12px rgba(124,252,137,0.45)"
+                          : "none",
+                      }}
+                    />
                   )
                 })}
               </div>
@@ -1096,6 +1220,13 @@ export default function ProductListingPage({
                   key={size}
                   label={`Size ${size}`}
                   onRemove={() => toggleSize(size)}
+                />
+              ))}
+              {Array.from(selectedColors).map((color) => (
+                <FilterPill
+                  key={color}
+                  label={`Colour ${color}`}
+                  onRemove={() => toggleColor(color)}
                 />
               ))}
               {saleOnly && (

@@ -49,7 +49,6 @@ const categoryAliases: Record<string, Product["category"]> = {
   clothes: "Apparel",
   accessory: "Accessories",
   accessories: "Accessories",
-  equipment: "Equipment",
 }
 
 const ignoredTerms = new Set([

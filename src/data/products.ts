@@ -445,7 +445,7 @@ export interface Product {
   brand: string
   price: number
   originalPrice?: number
-  category: "Shoes" | "Apparel" | "Accessories" | "Equipment"
+  category: "Shoes" | "Apparel" | "Accessories"
   gender: "men" | "women" | "kids" | "unisex"
   sport?: string
   ageGroup?: "toddler" | "little" | "big"

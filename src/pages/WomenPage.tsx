@@ -268,7 +268,7 @@ export default function WomenPage({
               marginBottom: 12,
             }}
           >
-            Women's Collection 2024
+            Women's Collection 2026
           </span>
           <h1
             style={{

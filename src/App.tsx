@@ -59,10 +59,7 @@ const supportedSports = [
   "Football",
   "Golf",
   "Running",
-  "Soccer",
   "Tennis",
-  "Training",
-  "Yoga",
 ]
 const sportSlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-")
 
@@ -112,7 +109,10 @@ const getRouteFromLocation = (): { nav: NavState product: Product | null } => {
 
   if (path === "/products") {
     const params = new URLSearchParams(window.location.search)
-    const opts = Object.fromEntries(params.entries())
+    const opts: Record<string, string | boolean> = Object.fromEntries(
+      params.entries(),
+    )
+    if (params.has("sale")) opts.sale = params.get("sale") === "true"
     return { nav: { page: "listing", opts }, product: null }
   }
 
