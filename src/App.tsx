@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useMemo } from "react"
+import { useState, useCallback, useEffect, useMemo, useRef } from "react"
 import { brands, products, Product, PromotionId } from "./data/products"
 import LoadingScreen from "./components/LoadingScreen"
 import Header from "./components/Header"
@@ -32,6 +32,14 @@ export interface CartItem {
 interface NavState {
   page: Page
   opts?: Record<string, unknown>
+}
+
+interface ShoppingOrigin {
+  url: string
+  scrollY: number
+  productId: number
+  reopenWishlist: boolean
+  detailDepth: number
 }
 
 let toastCounter = 0
@@ -143,14 +151,31 @@ const getNavigationUrl = (page: Page, opts?: Record<string, unknown>) => {
   return pagePaths[page] ?? "/"
 }
 
+const scrollImmediately = (top: number) => {
+  const root = document.documentElement
+  const previousBehavior = root.style.scrollBehavior
+  root.style.scrollBehavior = "auto"
+  window.scrollTo({ top })
+  root.style.scrollBehavior = previousBehavior
+}
+
 export default function App() {
   const initialRoute = getRouteFromLocation()
+  const initialBrowseNav: NavState =
+    initialRoute.nav.page === "detail" && initialRoute.product
+      ? {
+          page: "listing",
+          opts: { brand: initialRoute.product.brand },
+        }
+      : initialRoute.nav
   const [introVisible, setIntroVisible] = useState(true)
   const [appReady, setAppReady] = useState(false)
-  const [navState, setNavState] = useState<NavState>(initialRoute.nav)
+  const [navState, setNavState] = useState<NavState>(initialBrowseNav)
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(
     initialRoute.product,
   )
+  const selectedProductRef = useRef<Product | null>(initialRoute.product)
+  const shoppingOriginRef = useRef<ShoppingOrigin | null>(null)
   const [pageKey, setPageKey] = useState(0)
 
   // Cart
@@ -204,6 +229,14 @@ export default function App() {
     )
   }, [wishlistIds])
 
+  useEffect(() => {
+    const previous = window.history.scrollRestoration
+    window.history.scrollRestoration = "manual"
+    return () => {
+      window.history.scrollRestoration = previous
+    }
+  }, [])
+
   const toggleWishlist = useCallback(
     (product: Product) => {
       const next = new Set(wishlistIds)
@@ -247,31 +280,103 @@ export default function App() {
   )
 
   const navigate = useCallback((page: Page, opts?: Record<string, unknown>) => {
+    selectedProductRef.current = null
+    shoppingOriginRef.current = null
+    setSelectedProduct(null)
     setNavState({ page, opts })
     setPageKey((k) => k + 1)
     window.history.pushState({}, "", getNavigationUrl(page, opts))
     window.scrollTo({ top: 0, behavior: "smooth" })
   }, [])
 
-  const handleProductClick = useCallback((product: Product) => {
-    setSelectedProduct(product)
-    setNavState({ page: "detail" })
-    setPageKey((k) => k + 1)
-    window.history.pushState({}, "", `/products/${product.id}`)
-    window.scrollTo({ top: 0, behavior: "smooth" })
+  const restoreShoppingOrigin = useCallback((origin: ShoppingOrigin) => {
+    selectedProductRef.current = null
+    shoppingOriginRef.current = null
+    setSelectedProduct(null)
+    setWishlistOpen(origin.reopenWishlist)
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const maxScroll = Math.max(
+          0,
+          document.documentElement.scrollHeight - window.innerHeight,
+        )
+        if (origin.scrollY <= maxScroll + 2) {
+          scrollImmediately(origin.scrollY)
+          return
+        }
+
+        document
+          .querySelector<HTMLElement>(`[data-product-id="${origin.productId}"]`)
+          ?.scrollIntoView({ block: "center" })
+      })
+    })
   }, [])
+
+  const handleProductClick = useCallback(
+    (product: Product) => {
+      if (!selectedProductRef.current) {
+        shoppingOriginRef.current = {
+          url: `${window.location.pathname}${window.location.search}${window.location.hash}`,
+          scrollY: window.scrollY,
+          productId: product.id,
+          reopenWishlist: wishlistOpen,
+          detailDepth: 1,
+        }
+      } else if (shoppingOriginRef.current) {
+        shoppingOriginRef.current.detailDepth += 1
+      }
+
+      selectedProductRef.current = product
+      setSelectedProduct(product)
+      setWishlistOpen(false)
+      window.history.pushState({}, "", `/products/${product.id}`)
+      scrollImmediately(0)
+    },
+    [wishlistOpen],
+  )
+
+  const handleBackToShopping = useCallback(() => {
+    const origin = shoppingOriginRef.current
+    if (origin) {
+      window.history.go(-origin.detailDepth)
+      return
+    }
+
+    const product = selectedProductRef.current
+    if (product) navigate("listing", { brand: product.brand })
+    else navigate("home")
+  }, [navigate])
 
   useEffect(() => {
     const handlePopState = () => {
       const route = getRouteFromLocation()
+      const origin = shoppingOriginRef.current
+      const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`
+
+      if (route.product) {
+        selectedProductRef.current = route.product
+        setSelectedProduct(route.product)
+        if (origin) origin.detailDepth = Math.max(1, origin.detailDepth - 1)
+        scrollImmediately(0)
+        return
+      }
+
+      if (selectedProductRef.current && origin && currentUrl === origin.url) {
+        restoreShoppingOrigin(origin)
+        return
+      }
+
+      selectedProductRef.current = null
+      shoppingOriginRef.current = null
       setNavState(route.nav)
-      setSelectedProduct(route.product)
+      setSelectedProduct(null)
       setPageKey((key) => key + 1)
       window.scrollTo({ top: 0 })
     }
     window.addEventListener("popstate", handlePopState)
     return () => window.removeEventListener("popstate", handlePopState)
-  }, [])
+  }, [restoreShoppingOrigin])
 
   const handleAddToCart = useCallback(
     (product: Product, size: string, qty = 1) => {
@@ -406,24 +511,6 @@ export default function App() {
             onAddToCart={handleAddToCart}
           />
         )
-      case "detail":
-        if (!selectedProduct) {
-          navigate("home")
-          return null
-        }
-        return (
-          <ProductDetailPage
-            key={pageKey}
-            product={selectedProduct}
-            navigate={navigate}
-            onProductClick={handleProductClick}
-            onAddToCart={handleAddToCart}
-            onBuyNow={(p, s, q) => {
-              handleAddToCart(p, s, q)
-              setCartOpen(true)
-            }}
-          />
-        )
       case "about":
         return <SupportPage key={pageKey} type="about" navigate={navigate} />
       case "contact":
@@ -474,7 +561,7 @@ export default function App() {
         }}
       >
         <Header
-          currentPage={navState.page}
+          currentPage={selectedProduct ? "detail" : navState.page}
           activeSport={filter?.sport}
           navigate={navigate}
           cartCount={cartCount}
@@ -484,7 +571,27 @@ export default function App() {
           onWishlistClick={() => setWishlistOpen(true)}
           onAccountClick={() => setAccountOpen(true)}
         />
-        <main style={{ flex: 1 }}>{renderPage()}</main>
+        <main style={{ flex: 1 }}>
+          <div
+            aria-hidden={selectedProduct ? true : undefined}
+            style={{ display: selectedProduct ? "none" : "block" }}
+          >
+            {renderPage()}
+          </div>
+          {selectedProduct && (
+            <ProductDetailPage
+              product={selectedProduct}
+              navigate={navigate}
+              onBack={handleBackToShopping}
+              onProductClick={handleProductClick}
+              onAddToCart={handleAddToCart}
+              onBuyNow={(p, s, q) => {
+                handleAddToCart(p, s, q)
+                setCartOpen(true)
+              }}
+            />
+          )}
+        </main>
         <Footer navigate={navigate} />
       </div>
 

@@ -8,6 +8,7 @@ type Page = "home" | "men" | "women" | "kids" | "sports" | "brands" | "sale" | "
 interface Props {
   product: Product
   navigate: (page: Page, opts?: Record<string, unknown>) => void
+  onBack: () => void
   onProductClick: (product: Product) => void
   onAddToCart: (product: Product, size: string, qty?: number) => void
   onBuyNow: (product: Product, size: string, qty: number) => void
@@ -55,6 +56,7 @@ const SIZE_GUIDE = {
 export default function ProductDetailPage({
   product,
   navigate,
+  onBack,
   onProductClick,
   onAddToCart,
   onBuyNow,
@@ -179,6 +181,7 @@ export default function ProductDetailPage({
           }}
         >
           <div
+            className="sf-detail-breadcrumb"
             style={{
               maxWidth: 1400,
               margin: "0 auto",
@@ -189,6 +192,18 @@ export default function ProductDetailPage({
               fontSize: "0.78rem",
             }}
           >
+            <button
+              className="sf-back-to-shopping"
+              type="button"
+              onClick={onBack}
+              aria-label="Back to Shopping"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              <span>Back to Shopping</span>
+            </button>
+            <span className="sf-detail-breadcrumb-divider" aria-hidden="true" />
             <button
               onClick={() => navigate("home")}
               style={{

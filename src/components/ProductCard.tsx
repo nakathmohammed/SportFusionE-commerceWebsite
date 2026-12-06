@@ -31,6 +31,7 @@ export default function ProductCard({ product, onClick, onAddToCart }: Props) {
   return (
     <div
       className="sf-product-card"
+      data-product-id={product.id}
       onClick={() => onClick(product)}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
