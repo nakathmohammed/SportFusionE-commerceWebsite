@@ -3,17 +3,11 @@
 
 A modern sportswear e-commerce website concept that brings multiple sportswear brands together in one centralised shopping platform.
 
-## Live Website
+## Figma Prototype Live Website
 
-Visit the published website:
+Explore the original design and prototype, Visit the published website:
 
 https://stable-tomato-61409658.figma.site
-
-## Figma Prototype
-
-Explore the original design and prototype:
-
-https://www.figma.com/make/uA157tLuohYjYmD1Cct34o/SportFusion-E-commerce-Website
 
 ## Project Overview
 
